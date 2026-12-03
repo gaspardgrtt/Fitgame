@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Fitness">
 <meta name="theme-color" content="#F5F6F8">
 <style>html{background:#F5F6F8}html[data-ui="dark"]{background:#0B0B0D}body{margin:0}[hidden]{display:none!important}</style>
-<script>try{var s=(JSON.parse(localStorage.getItem('carnet-fonte.v1')||'{}').settings)||{},m=s.redV?(s.theme||'dark'):'dark',d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.ui=d?'dark':'light';document.documentElement.dataset.pal=s.palette||'rouge';var F={synthwave:1,cyber:1,aurore:1,volcan:1,matrix:1,galaxie:1,glace:2,sakura:2}[s.palette];if(F){d=F===1;document.documentElement.dataset.ui=d?'dark':'light';document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8';}if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('pwa');document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8'}catch(e){}</script>
+<script>try{var s=(JSON.parse(localStorage.getItem('carnet-fonte.v1')||'{}').settings)||{},m=s.redV?(s.theme||'dark'):'dark',d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.ui=d?'dark':'light';document.documentElement.dataset.pal=s.palette||'rouge';var F={whoop:1,synthwave:1,cyber:1,aurore:1,volcan:1,matrix:1,galaxie:1,glace:2,sakura:2}[s.palette];if(F){d=F===1;document.documentElement.dataset.ui=d?'dark':'light';document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8';}if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('pwa');document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8'}catch(e){}</script>
 </head>
 <body>
 <title>Fitness</title>
@@ -715,6 +715,33 @@ h1,h2,h3,.ex-name{letter-spacing:-.02em}
 :root[data-pal="synthwave"] .card,:root[data-pal="synthwave"] .list,:root[data-pal="synthwave"] .rings3{box-shadow:0 0 26px -14px rgba(255,63,164,.6)}
 @media (prefers-reduced-motion:reduce){:root[data-pal] body::after{animation:none}}
 
+/* ───── Épuré (inspiré d'iOS) et Performance (inspiré des bracelets sport) ───── */
+:root[data-pal="ios"]{--bg:#F2F2F7;--surface:#FFFFFF;--surface-2:#F2F2F7;--surface-3:#E5E5EA;--line:#E5E5EA;--line-strong:#D1D1D6;--fg:#000000;--muted:#8E8E93;--faint:#AEAEB2;--accent:#007AFF;--accent-press:#0062CC;--accent-soft:rgba(0,122,255,.10);--grad:linear-gradient(#007AFF,#007AFF);--glow:none;--shadow:none;--shadow-pop:0 10px 30px rgba(0,0,0,.12);--nav-solid:#F9F9F9;--bar-bg:rgba(242,242,247,.86);--g1:0,122,255;--g2:0,122,255}
+:root[data-ui="dark"][data-pal="ios"]{--bg:#000000;--surface:#1C1C1E;--surface-2:#2C2C2E;--surface-3:#3A3A3C;--line:rgba(84,84,88,.45);--line-strong:rgba(84,84,88,.7);--fg:#FFFFFF;--muted:#8E8E93;--faint:#636366;--accent:#0A84FF;--accent-press:#0070E0;--accent-soft:rgba(10,132,255,.18);--grad:linear-gradient(#0A84FF,#0A84FF);--glow:none;--shadow:none;--nav-solid:#1C1C1E;--bar-bg:rgba(0,0,0,.86)}
+:root[data-pal="ios"] body{background:var(--bg)}
+:root[data-pal="ios"] body::before,:root[data-pal="ios"] body::after{display:none}
+:root[data-pal="ios"] :is(.card,.list,.tpl,.rings3,.stats4 > div,.kv > div,.ed-item,.last-perf,.trend,.sring,.cardio-tile,.stats3 > div){background:var(--surface);box-shadow:none;border-color:transparent}
+:root[data-pal="ios"] .list > .item,:root[data-pal="ios"] .hist-card{border-top-color:var(--line)}
+:root[data-pal="ios"] .btn.primary{box-shadow:none}
+:root[data-pal="ios"] .btn:not(.primary):not(.ghost):not(.tint){background:var(--surface);border-color:transparent}
+:root[data-pal="ios"] .reco{border-color:transparent}
+:root[data-pal="ios"] .goal-bar i,:root[data-pal="ios"] .mini i,:root[data-pal="ios"] .rest-track i{background:var(--accent);box-shadow:none}
+:root[data-pal="ios"] .cardio-tile::before{display:none}
+
+:root[data-pal="whoop"],:root[data-ui="dark"][data-pal="whoop"],:root[data-ui="light"][data-pal="whoop"]{color-scheme:dark;--bg:#000000;--surface:#111214;--surface-2:#191A1D;--surface-3:#26282C;--line:rgba(255,255,255,.05);--line-strong:rgba(255,255,255,.1);--fg:#FFFFFF;--muted:#8B8F98;--faint:#565A62;--accent:#00F19F;--accent-press:#00C784;--accent-soft:rgba(0,241,159,.12);--grad:linear-gradient(#00F19F,#00F19F);--glow:none;--shadow:none;--nav-solid:#0A0A0B;--bar-bg:rgba(0,0,0,.88);--g1:0,241,159;--g2:0,147,231}
+:root[data-pal="whoop"] body{background:#000}
+:root[data-pal="whoop"] body::before,:root[data-pal="whoop"] body::after{display:none}
+:root[data-pal="whoop"] :is(.card,.list,.tpl,.rings3,.stats4 > div,.kv > div,.ed-item,.last-perf,.trend,.sring,.cardio-tile,.stats3 > div){background:var(--surface);box-shadow:none;border-color:transparent;border-radius:14px}
+:root[data-pal="whoop"] h2,:root[data-pal="whoop"] .section-head h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+:root[data-pal="whoop"] .eyebrow,:root[data-pal="whoop"] .stat-l,:root[data-pal="whoop"] .sring-l{text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+:root[data-pal="whoop"] h1{font-weight:700;letter-spacing:-.01em}
+:root[data-pal="whoop"] .btn.primary{color:#00110A;box-shadow:none;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+:root[data-pal="whoop"] .wd-d.on,:root[data-pal="whoop"] .cal-d.on,:root[data-pal="whoop"] .check.on,:root[data-pal="whoop"] .set-row.done .vbtn{color:#00110A}
+:root[data-pal="whoop"] .goal-bar i,:root[data-pal="whoop"] .mini i,:root[data-pal="whoop"] .rest-track i{background:var(--accent);box-shadow:0 0 12px rgba(0,241,159,.5)}
+:root[data-pal="whoop"] .reco{border-color:transparent}
+:root[data-pal="whoop"] .cardio-tile::before{display:none}
+:root[data-pal="whoop"] .btn:not(.primary):not(.ghost):not(.tint){background:var(--surface-2);border-color:transparent}
+
 /* ───── Barre d'onglets en verre liquide ───── */
 .nav{overflow:hidden;isolation:isolate}
 .nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(255,255,255,.12),rgba(255,255,255,0) 30%);mix-blend-mode:soft-light}
@@ -1175,7 +1202,7 @@ function setTab(t) { tab = t; stack = []; render(); appScroll(0); }
 
 /* ───────────── Render root ───────────── */
 const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-const PALETTES = [['rouge', 'Rouge', '#EE4A53', '#D52D3B', false, '#0B0B0D'], ['ocean', 'Océan', '#5AA8FF', '#1F6FEB', false, '#0B0B0D'], ['emeraude', 'Émeraude', '#3EDC9A', '#0F9D6B', false, '#0B0B0D'], ['violet', 'Violet', '#A47CFF', '#6D3BF5', false, '#0B0B0D'], ['sunset', 'Sunset', '#FFB04D', '#EE6A12', false, '#0B0B0D'], ['minuit', 'Minuit', '#67E8F9', '#0891B2', 'amb', '#040A13'], ['or', 'Noir & or', '#F5D27A', '#C8922E', 'amb', '#0B0906'], ['ete', 'Été', '#FFB04D', '#14C8BE', true, '#03131A'], ['noel', 'Noël', '#D42A2A', '#1E9650', true, '#05120C'], ['printemps', 'Printemps', '#FF8CC0', '#5AD296', true, '#150912'], ['valentin', 'St-Valentin', '#FF7AA8', '#C8102E', true, '#16060B'], ['synthwave', 'Synthwave', '#FF8BD0', '#A23BFF', 'univ', '#12062B', 'dark'], ['cyber', 'Néon Tokyo', '#00E5FF', '#FF2BD6', 'univ', '#07060D', 'dark'], ['aurore', 'Aurore', '#3DFFB0', '#7C5CFF', 'univ', '#04111A', 'dark'], ['volcan', 'Volcan', '#FFC24D', '#E8290B', 'univ', '#0D0605', 'dark'], ['matrix', 'Matrix', '#7CFFAE', '#00B348', 'univ', '#020703', 'dark'], ['galaxie', 'Galaxie', '#E0B0FF', '#8B5CF6', 'univ', '#05040F', 'dark'], ['glace', 'Glace', '#7DD3FC', '#0284C7', 'univ', '#EAF6FF', 'light'], ['sakura', 'Sakura', '#FF9EC0', '#E8457A', 'univ', '#FFF3F6', 'light']];
+const PALETTES = [['rouge', 'Rouge', '#EE4A53', '#D52D3B', false, '#0B0B0D'], ['ocean', 'Océan', '#5AA8FF', '#1F6FEB', false, '#0B0B0D'], ['emeraude', 'Émeraude', '#3EDC9A', '#0F9D6B', false, '#0B0B0D'], ['violet', 'Violet', '#A47CFF', '#6D3BF5', false, '#0B0B0D'], ['sunset', 'Sunset', '#FFB04D', '#EE6A12', false, '#0B0B0D'], ['minuit', 'Minuit', '#67E8F9', '#0891B2', 'amb', '#040A13'], ['or', 'Noir & or', '#F5D27A', '#C8922E', 'amb', '#0B0906'], ['ete', 'Été', '#FFB04D', '#14C8BE', true, '#03131A'], ['noel', 'Noël', '#D42A2A', '#1E9650', true, '#05120C'], ['printemps', 'Printemps', '#FF8CC0', '#5AD296', true, '#150912'], ['valentin', 'St-Valentin', '#FF7AA8', '#C8102E', true, '#16060B'], ['synthwave', 'Synthwave', '#FF8BD0', '#A23BFF', 'univ', '#12062B', 'dark'], ['cyber', 'Néon Tokyo', '#00E5FF', '#FF2BD6', 'univ', '#07060D', 'dark'], ['aurore', 'Aurore', '#3DFFB0', '#7C5CFF', 'univ', '#04111A', 'dark'], ['volcan', 'Volcan', '#FFC24D', '#E8290B', 'univ', '#0D0605', 'dark'], ['matrix', 'Matrix', '#7CFFAE', '#00B348', 'univ', '#020703', 'dark'], ['galaxie', 'Galaxie', '#E0B0FF', '#8B5CF6', 'univ', '#05040F', 'dark'], ['glace', 'Glace', '#7DD3FC', '#0284C7', 'univ', '#EAF6FF', 'light'], ['sakura', 'Sakura', '#FF9EC0', '#E8457A', 'univ', '#FFF3F6', 'light'], ['ios', 'Épuré', '#5AC8FA', '#007AFF', 'univ', '#F2F2F7'], ['whoop', 'Performance', '#00F19F', '#0093E7', 'univ', '#000000', 'dark']];
 function applyTheme() {
   if (!S.settings.redV) { S.settings.redV = 1; S.settings.theme = 'dark'; }
   const m = S.settings.theme || 'dark', forced = (PALETTES.find(p => p[0] === S.settings.palette) || [])[6];
@@ -1193,7 +1220,7 @@ function appearanceSheet() {
   const forcedNote = (PALETTES.find(p => p[0] === pal) || [])[6] ? `<p class="xs muted" style="margin-top:6px">Le thème « ${(PALETTES.find(p => p[0] === pal) || [])[1]} » impose son mode. Le réglage ci-dessus s'applique aux autres thèmes.</p>` : '';
   modal(`<h2>Apparence</h2><div class="field" style="margin-top:14px"><label>Mode</label><div class="seg" role="group" aria-label="Mode">${[['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Automatique']].map(([k, l]) => `<button class="${mode === k ? 'on' : ''}" data-a="theme" data-k="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div>${forcedNote}</div>
   <div class="field" style="margin-top:18px"><label>Couleurs</label><p class="xs muted" style="margin:-2px 0 4px">Change seulement les boutons et les accents.</p>${sw(PALETTES.filter(p => p[4] === false))}</div>
-  <div class="field" style="margin-top:18px"><label>Univers ✨</label><p class="xs muted" style="margin:-2px 0 4px">Thèmes complets avec fond travaillé. Ils ont leur propre mode clair ou sombre.</p>${sw(PALETTES.filter(p => p[4] === 'univ'))}</div>
+  <div class="field" style="margin-top:18px"><label>Univers ✨</label><p class="xs muted" style="margin:-2px 0 4px">Thèmes complets. La plupart imposent leur mode ; Épuré suit ton réglage clair / sombre.</p>${sw(PALETTES.filter(p => p[4] === 'univ'))}</div>
   <div class="field" style="margin-top:18px"><label>Ambiances</label><p class="xs muted" style="margin:-2px 0 4px">Change aussi tout le fond de l'app.</p>${sw(PALETTES.filter(p => p[4] === 'amb'))}</div>
   <div class="field" style="margin-top:18px"><label>Saisons</label>${sw(PALETTES.filter(p => p[4] === true))}</div>
   <button class="btn primary block" style="margin-top:20px" data-a="close">Terminé</button>`);
