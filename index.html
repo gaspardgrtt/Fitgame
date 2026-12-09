@@ -850,7 +850,6 @@ h1,h2,h3,.ex-name{letter-spacing:-.02em}
 .cm-av{flex:none;width:28px;height:28px;display:grid;place-items:center}
 .cm-b{padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.45;background:var(--surface-2);border-bottom-left-radius:6px;overflow-wrap:anywhere}
 .cm.me .cm-b{background:var(--accent);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
-.cm.typing .cm-b{display:flex;gap:4px;padding:14px}
 .cm.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bob 1s ease-in-out infinite}
 .cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
 .coach-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -859,6 +858,20 @@ h1,h2,h3,.ex-name{letter-spacing:-.02em}
 .coach-in .input{flex:1;min-width:0}
 .coach-in .btn{width:48px;padding:0;flex:none}
 .goal-opts{display:flex;flex-wrap:wrap;gap:6px}
+
+.cm-new{animation:cmIn .28s var(--ease) both}
+@keyframes cmIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.cm.me{animation:cmIn .22s var(--ease) both}
+.caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--accent);animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cm.typing .cm-b{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.cm.typing .dots{display:flex;gap:4px}
+.think-t{font-size:13px;color:var(--muted);font-style:italic;white-space:nowrap}
+.think-t.in{animation:cmIn .3s var(--ease) both}
+.cm-av.think .mascot{animation:thinkTilt 1.2s ease-in-out infinite}
+@keyframes thinkTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+.cm-act{animation:cmIn .3s var(--ease) both}
+.cm-b .btn{display:flex;width:fit-content}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -2526,15 +2539,42 @@ function coachOpen(q) {
   if (q) coachAsk(q);
 }
 function chPush(m) { CH.log.push(m); chSave(); const lg = $('#coach-log'); if (lg) { lg.insertAdjacentHTML('beforeend', chMsgHtml(m)); lg.scrollTop = lg.scrollHeight; } }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Réponse de Max : apparaît mot à mot, comme s'il écrivait
+async function chType(m) {
+  CH.log.push(m); chSave();
+  const lg = $('#coach-log'); if (!lg) return;
+  lg.insertAdjacentHTML('beforeend', `<div class="cm bot cm-new"><span class="cm-av">${mascot(26)}</span><div class="cm-b"></div></div>`);
+  const b = lg.lastElementChild.querySelector('.cm-b'), toks = md(m.t).split(/(<[^>]+>|\s+)/).filter(Boolean);
+  const words = toks.filter(t => !/^\s+$|^</.test(t)).length, step = Math.max(12, Math.min(45, 1600 / Math.max(1, words)));
+  let k = 0;
+  for (let i = 0; i < toks.length; i++) {
+    if (!b.isConnected) return;
+    if (/^\s+$|^</.test(toks[i])) continue;
+    b.innerHTML = toks.slice(0, i + 1).join('') + '<span class="caret"></span>';
+    if (++k % 2 === 0) { const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 90; if (near) lg.scrollTop = lg.scrollHeight; }
+    await wait(step);
+  }
+  b.innerHTML = md(m.t) + (m.act ? `<button class="btn sm primary cm-act" style="margin-top:8px" data-a="${m.act.a}"${m.act.q ? ` data-q="${esc(m.act.q)}"` : ''}>${esc(m.act.l)}</button>` : '');
+  lg.scrollTop = lg.scrollHeight;
+}
+const THINK = ['Max réfléchit…', 'Max regarde tes séances…', 'Max analyse ta récup…', 'Max prépare sa réponse…'];
 async function coachAsk(q) {
   q = String(q || '').trim(); if (!q || CH.busy) return;
   chPush({ me: 1, t: q }); CH.busy = true;
-  const lg = $('#coach-log'); if (lg) { lg.insertAdjacentHTML('beforeend', `<div class="cm bot typing" id="coach-typing"><span class="cm-av">${mascot(26)}</span><div class="cm-b"><i></i><i></i><i></i></div></div>`); lg.scrollTop = lg.scrollHeight; }
+  const send = $('[data-a="coach-send"]'); if (send) send.disabled = true;
+  const lg = $('#coach-log');
+  if (lg) { lg.insertAdjacentHTML('beforeend', `<div class="cm bot typing" id="coach-typing"><span class="cm-av think">${mascot(26)}</span><div class="cm-b"><span class="dots"><i></i><i></i><i></i></span><span class="think-t" id="think-t">${THINK[0]}</span></div></div>`); lg.scrollTop = lg.scrollHeight; }
+  let n = 0; const rot = setInterval(() => { const t = $('#think-t'); if (!t) return; n = (n + 1) % THINK.length; t.classList.remove('in'); void t.offsetWidth; t.textContent = THINK[n]; t.classList.add('in'); }, 1100);
+  const t0 = Date.now();
   let ans = localAnswer(q), out = null;
   if (!ans.strict && CH.ai !== false && navigator.onLine !== false) out = await coachAI(q, ans);
+  const minT = 900 + Math.min(900, (out || ans.t).length * 2);
+  if (Date.now() - t0 < minT) await wait(minT - (Date.now() - t0));
+  clearInterval(rot);
   const ty = $('#coach-typing'); if (ty) ty.remove();
-  CH.busy = false;
-  chPush(out ? { t: out, act: ans.act } : { t: ans.t, act: ans.act });
+  await chType(out ? { t: out, act: ans.act } : { t: ans.t, act: ans.act });
+  CH.busy = false; if (send) send.disabled = false;
 }
 async function coachAI(q, local) {
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 30000);
