@@ -872,6 +872,9 @@ h1,h2,h3,.ex-name{letter-spacing:-.02em}
 @keyframes thinkTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
 .cm-act{animation:cmIn .3s var(--ease) both}
 .cm-b .btn{display:flex;width:fit-content}
+.rec-rows{display:flex;flex-direction:column;gap:14px;margin-top:4px}.rec-r{display:flex;flex-direction:column;gap:5px;font-size:14px}.rec-can{font-weight:650}
+.tech summary{font-weight:700;cursor:pointer;min-height:28px;display:flex;align-items:center;justify-content:space-between;list-style:none}.tech summary::-webkit-details-marker{display:none}.tech summary::after{content:'+';color:var(--muted);font-size:20px}.tech[open] summary::after{content:'–'}
+.tk{display:flex;flex-direction:column;gap:2px;padding:9px 0;font-size:14.5px;line-height:1.45}.tk b{font-size:12.5px;color:var(--accent)}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -925,7 +928,7 @@ const I = {
 };
 
 /* ───────────── Reference data ───────────── */
-const MUSCLES = [['pecs','Pectoraux'],['dos','Dos'],['epaules','Épaules'],['biceps','Biceps'],['triceps','Triceps'],['jambes','Jambes'],['abdos','Abdominaux'],['cardio','Cardio']];
+const MUSCLES = [['pecs','Pectoraux'],['dos','Dos'],['epaules','Épaules'],['biceps','Biceps'],['triceps','Triceps'],['avantbras','Avant-bras'],['jambes','Jambes'],['abdos','Abdominaux'],['cardio','Cardio']];
 const STRENGTH = MUSCLES.filter(([k]) => k !== 'cardio');
 const EQUIP = [['halteres','Haltères'],['barre','Barre'],['poulies','Poulies'],['machine','Machines'],['pdc','Poids du corps'],['exterieur','Extérieur']];
 const MUSCLE_L = Object.fromEntries(MUSCLES), EQUIP_L = Object.fromEntries(EQUIP);
@@ -958,10 +961,10 @@ const BUILTIN = [
   ...B('dos','halteres',['Rowing haltère un bras','Rowing haltères buste penché','Rowing haltères sur banc incliné','Shrugs aux haltères']),
   ...B('dos','machine',['Rowing machine','Tirage vertical machine convergent','Rowing T-bar machine','Tractions assistées (machine)','Banc à lombaires (machine)']),
   ...B('epaules','barre',['Développé militaire','Développé militaire assis','Tirage menton','Landmine press']),
-  ...B('epaules','halteres',['Développé épaules aux haltères','Arnold press','Élévations latérales','Élévations latérales assis','Élévations frontales','Oiseau aux haltères','Rotation externe haltère']),
-  ...B('epaules','poulies',['Élévations latérales à la poulie','Face pull','Oiseau à la poulie','Élévations frontales à la poulie','Tirage menton à la poulie']),
-  ...B('epaules','machine',['Presse épaules machine','Reverse pec deck','Élévations latérales machine','Développé militaire à la Smith']),
-  ...B('biceps','barre',['Curl barre','Curl barre EZ','Curl pupitre barre EZ','Curl barre prise inversée','Curl poignets (avant-bras)']),
+  ...B('epaules','halteres',['Développé épaules aux haltères','Arnold press','Élévations latérales','Élévations latérales assis','Élévations frontales','Oiseau aux haltères','Oiseau sur banc incliné','Rowing coudes ouverts (arrière d’épaule)','Y raise sur banc incliné','Rotation externe haltère']),
+  ...B('epaules','poulies',['Élévations latérales à la poulie','Face pull','Face pull assis','Oiseau à la poulie','Oiseau unilatéral à la poulie','Écarté inversé poulies croisées','Tirage coudes ouverts à la poulie (arrière d’épaule)','Élévations frontales à la poulie','Tirage menton à la poulie']),
+  ...B('epaules','machine',['Presse épaules machine','Reverse pec deck','Reverse pec deck unilatéral','Élévations latérales machine','Développé militaire à la Smith']),
+  ...B('biceps','barre',['Curl barre','Curl barre EZ','Curl pupitre barre EZ','Curl barre prise inversée']),
   ...B('biceps','halteres',['Curl haltères','Curl marteau','Curl incliné','Curl concentré','Curl araignée','Curl Zottman','Curl pupitre haltère']),
   ...B('biceps','poulies',['Curl à la poulie basse','Curl poulie haute (biceps)','Curl marteau à la corde','Curl unilatéral à la poulie (bayesian)']),
   ...B('biceps','machine',['Curl pupitre machine','Curl biceps machine']),
@@ -970,6 +973,11 @@ const BUILTIN = [
   ...B('triceps','halteres',['Extension nuque haltère','Kickback haltère','Barre au front aux haltères']),
   ...B('triceps','pdc',['Dips (triceps)','Pompes diamant','Dips sur banc']),
   ...B('triceps','machine',['Dips machine','Extension triceps machine']),
+  ...B('avantbras','barre',['Curl poignets (avant-bras)','Extension poignets à la barre','Curl poignets derrière le dos']),
+  ...B('avantbras','halteres',['Curl poignets aux haltères','Extension poignets aux haltères','Curl inversé aux haltères','Pronation / supination haltère','Marche du fermier']),
+  ...B('avantbras','poulies',['Curl poignets à la poulie','Extension poignets à la poulie','Curl inversé à la poulie']),
+  ...B('avantbras','machine',['Enrouleur de poignets','Pince à main (gripper)']),
+  ...B('avantbras','pdc',['Suspension à la barre (secondes)','Pincé de disques (secondes)']),
   ...B('jambes','barre',['Squat','Front squat','Soulevé de terre roumain','Hip thrust','Squat à la Smith','Fentes à la barre','Soulevé de terre jambes tendues','Squat pause']),
   ...B('jambes','halteres',['Fentes marchées','Fentes bulgares','Goblet squat','Fentes avant','Fentes arrière','Step-up','Soulevé de terre roumain aux haltères','Mollets debout aux haltères']),
   ...B('jambes','poulies',['Kickback fessiers à la poulie','Abduction à la poulie','Pull-through à la poulie']),
@@ -1223,7 +1231,7 @@ const PRESETS = [
   { key: 'pec-triceps', name: 'Pectoraux / Triceps', items: [P('Développé couché', 4, '6-8', 150), P('Développé incliné aux haltères', 3, '8-10', 120), P('Écarté poulie vis-à-vis', 3, '12-15', 60), P('Dips (buste penché)', 3, '8-12', 90), P('Barre au front', 3, '8-10', 90), P('Extension triceps à la corde', 3, '12-15', 60)] },
   { key: 'epaules-dos', name: 'Épaules / Dos', items: [P('Tractions pronation', 4, '6-10', 120), P('Rowing barre', 4, '8-10', 120), P('Tirage horizontal à la poulie', 3, '10-12', 90), P('Développé militaire', 4, '6-8', 120), P('Élévations latérales', 4, '12-15', 60), P('Face pull', 3, '15', 60), P('Oiseau aux haltères', 3, '12-15', 60)] }
 ];
-const PRESET_MATCH = { 'biceps-abdos': n => /bicep/.test(n) && /abdo/.test(n), 'pec-triceps': n => /pec/.test(n) && /tricep/.test(n), 'epaules-dos': n => /epaule/.test(n) && /dos/.test(n) };
+const PRESET_MATCH = { 'biceps-abdos': n => /bicep/.test(n) && /abdo/.test(n) && !/(^|-)dos(-|$)/.test(n), 'pec-triceps': n => /pec/.test(n) && /tricep/.test(n) && !/epaule/.test(n), 'epaules-dos': n => /epaule/.test(n) && /dos/.test(n) };
 function clearPresetExercises() {
   const used = new Set(S.workouts.map(w => w.templateId));
   PRESETS.forEach(p => {
@@ -1813,7 +1821,7 @@ setTimeout(() => {
 function tplMuscles(t) {
   const m = new Set(t.items.map(i => (exById(i.exId) || {}).muscle).filter(Boolean));
   const n = slug(t.name);
-  [['pec', 'pecs'], ['dos', 'dos'], ['epaule', 'epaules'], ['bicep', 'biceps'], ['tricep', 'triceps'], ['jambe', 'jambes'], ['leg', 'jambes'], ['cuisse', 'jambes'], ['fessier', 'jambes'], ['abdo', 'abdos']].forEach(([k, v]) => { if (n.includes(k)) m.add(v); });
+  [['pec', 'pecs'], ['dos', 'dos'], ['epaule', 'epaules'], ['avant-bras', 'avantbras'], ['bicep', 'biceps'], ['tricep', 'triceps'], ['jambe', 'jambes'], ['leg', 'jambes'], ['cuisse', 'jambes'], ['fessier', 'jambes'], ['abdo', 'abdos']].forEach(([k, v]) => { if (n.includes(k)) m.add(v); });
   return m;
 }
 function bodyArt(m, col) {
@@ -1826,6 +1834,7 @@ function bodyArt(m, col) {
   <path class="${c('pecs')}" d="M31.4 21.5c-3-1-6.5-.6-8.4 1-.4 3 .2 6 1.8 7.4 2.6.7 5.2.2 6.6-1.6z"/><path class="${c('pecs')}" d="M32.6 21.5c3-1 6.5-.6 8.4 1 .4 3-.2 6-1.8 7.4-2.6.7-5.2.2-6.6-1.6z"/>
   <ellipse class="${c('biceps')}" cx="15.4" cy="31" rx="2.5" ry="5"/><ellipse class="${c('biceps')}" cx="48.6" cy="31" rx="2.5" ry="5"/>
   <ellipse class="${c('triceps')}" cx="12.4" cy="31.5" rx="1.5" ry="4.6"/><ellipse class="${c('triceps')}" cx="51.6" cy="31.5" rx="1.5" ry="4.6"/>
+  <ellipse class="${c('avantbras')}" cx="11.4" cy="41.2" rx="1.9" ry="3.9"/><ellipse class="${c('avantbras')}" cx="52.6" cy="41.2" rx="1.9" ry="3.9"/>
   <rect class="${c('abdos')}" x="27.8" y="31" width="3.6" height="3.4" rx="1"/><rect class="${c('abdos')}" x="32.6" y="31" width="3.6" height="3.4" rx="1"/><rect class="${c('abdos')}" x="27.8" y="35.6" width="3.6" height="3.4" rx="1"/><rect class="${c('abdos')}" x="32.6" y="35.6" width="3.6" height="3.4" rx="1"/><rect class="${c('abdos')}" x="27.8" y="40.2" width="3.6" height="3.4" rx="1"/><rect class="${c('abdos')}" x="32.6" y="40.2" width="3.6" height="3.4" rx="1"/>
   <path class="${c('jambes')}" d="M24.5 49h6l-.8 18h-4.6z"/><path class="${c('jambes')}" d="M33.5 49h6l-.6 18h-4.6z"/><path class="${c('jambes')}" d="M25.4 70h3.6l-.4 8h-2.8z"/><path class="${c('jambes')}" d="M35 70h3.6l-.4 8h-2.8z"/>
   </svg>`;
@@ -1895,7 +1904,7 @@ function viewEditor(t) {
 /* ───────────── Library ───────────── */
 function libFiltered() {
   const q = slug(ui.libQ || ''), cardio = ui.libMode === 'cardio';
-  return allExercises().filter(e => (cardio ? e.muscle === 'cardio' : e.muscle !== 'cardio') && (cardio || !ui.libMuscle || e.muscle === ui.libMuscle) && (!ui.libEquip || e.equip === ui.libEquip) && (!q || slug(e.name).includes(q))).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  return allExercises().filter(e => (cardio ? e.muscle === 'cardio' : e.muscle !== 'cardio') && (cardio || !ui.libMuscle || (ui.libMuscle === 'rear' ? isRearId(e.id) : e.muscle === ui.libMuscle)) && (!ui.libEquip || e.equip === ui.libEquip) && (!q || (slug(e.name) + ' ' + slug(MUSCLE_L[e.muscle] || '') + (isRearId(e.id) ? ' arriere-d-epaule arriere-epaule' : '')).includes(q))).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 }
 function cardioGrid(list) {
   const picking = !!ui.pick;
@@ -1915,7 +1924,7 @@ function viewLibrary(t) {
   let h = `<div class="topbar"><button class="icon-btn" data-a="${picking ? 'pick-cancel' : 'back'}" aria-label="Retour">${picking ? I.x : I.back}</button><span class="title">${picking ? (ui.pick.replace ? 'Remplacer « ' + esc(ui.pick.replace.name) + ' »' : 'Choisir des exercices') : 'Bibliothèque'}</span><button class="btn sm" data-a="ex-new">${I.plus} Créer</button></div>
   <div class="stack" style="margin-top:8px"><div class="seg lib-mode" role="group" aria-label="Type"><button class="${cardio ? '' : 'on'}" data-a="lib-mode" data-k="muscu">${I.dumbbell.replace('<svg', '<svg width="16" height="16"')} Musculation</button><button class="${cardio ? 'on' : ''}" data-a="lib-mode" data-k="cardio">❤️ Cardio</button></div>
   <div class="search">${I.search}<input class="input" id="lib-q" data-bind="lib-q" placeholder="${cardio ? 'Rechercher une activité' : 'Rechercher un exercice'}" value="${esc(ui.libQ)}" autocomplete="off"></div>
-  ${cardio ? '' : `<div class="chips" role="group" aria-label="Groupe musculaire"><button class="chip ${!ui.libMuscle ? 'on' : ''}" data-a="lib-m" data-k="">Tous</button>${STRENGTH.map(([k, l]) => `<button class="chip ${ui.libMuscle === k ? 'on' : ''}" data-a="lib-m" data-k="${k}">${l}</button>`).join('')}</div>`}
+  ${cardio ? '' : `<div class="chips" role="group" aria-label="Groupe musculaire"><button class="chip ${!ui.libMuscle ? 'on' : ''}" data-a="lib-m" data-k="">Tous</button>${STRENGTH.map(([k, l]) => `<button class="chip ${ui.libMuscle === k ? 'on' : ''}" data-a="lib-m" data-k="${k}">${l}</button>${k === 'epaules' ? `<button class="chip ${ui.libMuscle === 'rear' ? 'on' : ''}" data-a="lib-m" data-k="rear">Arrière d’épaule</button>` : ''}`).join('')}</div>`}
   <div class="chips" role="group" aria-label="Matériel"><button class="chip ${!ui.libEquip ? 'on' : ''}" data-a="lib-e" data-k="">Tout matériel</button>${(cardio ? EQUIP.filter(([k]) => ['machine', 'exterieur', 'pdc'].includes(k)) : EQUIP.filter(([k]) => k !== 'exterieur')).map(([k, l]) => `<button class="chip ${ui.libEquip === k ? 'on' : ''}" data-a="lib-e" data-k="${k}">${l}</button>`).join('')}</div></div>
   <div id="lib-list">${cardio ? cardioGrid(list) : libList(list)}</div>`;
   if (picking && ui.pick.replace) h = h.replace('<div id="lib-list">', `<p class="xs muted" style="margin-top:10px">Touche l'exercice de remplacement. ${ui.pick.replace.doneCount ? `${ui.pick.replace.doneCount > 1 ? `Tes ${ui.pick.replace.doneCount} séries validées restent` : 'Ta série validée reste'} sur ${esc(ui.pick.replace.name)} ; ${ui.pick.replace.left > 1 ? `les ${ui.pick.replace.left} séries restantes passent` : 'la série restante passe'} sur le nouvel exercice.` : `Il reprend ses ${plural(ui.pick.replace.left, 'série')}, ses répétitions visées et son temps de repos.`} Ta séance modèle n'est pas modifiée.</p><div id="lib-list">`);
@@ -1934,7 +1943,7 @@ function libList(list) {
 }
 function openPicker(target) { ui.pick = { target, sel: [] }; ui.libQ = ''; go({ v: 'library' }); }
 function exerciseForm(id) {
-  const e = id ? exById(id) : { name: ui.libQ || '', muscle: ui.libMode === 'cardio' ? 'cardio' : (ui.libMuscle || 'pecs'), equip: ui.libEquip || (ui.libMode === 'cardio' ? 'machine' : 'halteres') };
+  const e = id ? exById(id) : { name: ui.libQ || '', muscle: ui.libMode === 'cardio' ? 'cardio' : (ui.libMuscle === 'rear' ? 'epaules' : ui.libMuscle || 'pecs'), equip: ui.libEquip || (ui.libMode === 'cardio' ? 'machine' : 'halteres') };
   modal(`<h2>${id ? "Modifier l'exercice" : 'Nouvel exercice'}</h2>${id ? '<p class="xs muted" style="margin-top:4px">Nom, muscle et matériel. Ton historique reste rattaché à cet exercice.</p>' : ''}
   <form class="stack" style="margin-top:14px" data-form="exercise" data-id="${id || ''}">
   <div class="field"><label for="ex-name">Nom</label><input class="input" id="ex-name" name="name" value="${esc(e.name)}" required maxlength="60" data-autofocus></div>
@@ -2013,7 +2022,7 @@ function viewWorkout() {
   h += `<div class="stack-lg" style="margin-top:14px">
   <div class="stack" style="gap:8px"><div class="eyebrow">Exercice ${a.cur + 1} sur ${a.exercises.length}${x.muscle ? ' · ' + MUSCLE_L[x.muscle] : ''}${x.reps ? ' · objectif ' + esc(x.reps) + (isCardio(x) ? '' : ' reps') : ''}</div><div class="row" style="align-items:flex-start;gap:4px"><div class="ex-name grow">${esc(exName(x.exId, x.name))}</div>${exById(x.exId) ? `<button class="icon-btn sm" data-a="ex-edit" data-id="${x.exId}" aria-label="Renommer ou changer le matériel de ${esc(x.name)}">${I.edit}</button>` : ''}</div>
   ${x.notes ? `<p class="small muted" style="font-style:italic">${esc(x.notes)}</p>` : ''}
-  ${isCardio(x) ? cardioSets(x, last) : `  ${(() => { const sg = !x.sugDone && !x.sets.some(z => z.done) ? nextTarget(x) : null; if (!sg) return ''; const lab = { up: 'Monte à', reps: 'Objectif du jour :', plateau: 'Plateau · vise', deload: 'Allège à' }[sg.kind]; return `<div class="suggest ${sg.kind}">${(sg.kind === 'deload' ? I.down : I.up).replace('<svg', '<svg width="20" height="20" style="flex:none"')}<div class="grow small"><div>${lab} <b class="num">${sg.w ? fmtKg(sg.w) + ' × ' : ''}${sg.r}${sg.w ? '' : ' reps'}</b>${sg.kind === 'up' || sg.kind === 'deload' ? ` <span class="muted">(au lieu de ${fmtKg(sg.from)})</span>` : ''}</div><div class="xs muted">${esc(sg.why)}</div></div><button class="btn sm" data-a="apply-sug">Appliquer</button></div>`; })()}
+  ${isCardio(x) ? cardioSets(x, last) : `  ${(() => { const sg = !x.sugDone && !x.sets.some(z => z.done) ? todayTarget(x) : null; if (!sg) return ''; const lab = { up: 'Monte à', reps: 'Objectif du jour :', plateau: 'Plateau · vise', deload: 'Allège à', hold: 'Garde' }[sg.kind]; return `<div class="suggest ${sg.kind}">${(sg.kind === 'deload' ? I.down : I.up).replace('<svg', '<svg width="20" height="20" style="flex:none"')}<div class="grow small"><div>${lab} <b class="num">${sg.w ? fmtKg(sg.w) + ' × ' : ''}${sg.r}${sg.w ? '' : ' reps'}</b>${sg.kind === 'up' || sg.kind === 'deload' ? ` <span class="muted">(au lieu de ${fmtKg(sg.from)})</span>` : ''}</div><div class="xs muted">${esc(sg.why)}</div></div><button class="btn sm" data-a="apply-sug">Appliquer</button></div>`; })()}
   <div class="last-perf">${last ? `<div class="row between"><span class="eyebrow">Dernière fois · ${relDay(last.t)}</span><span class="pill">Meilleure : ${setStr(last.top.w, last.top.r)}</span></div><div class="set-chips">${last.sets.map(s => `<span class="sc">${setChip(s)}${rirTag(s)}</span>`).join('')}</div>` : `<span class="small muted">Première fois sur cet exercice : la charge saisie aujourd'hui servira de référence.</span>`}</div></div>
   <div class="stack" style="gap:6px"><div class="sets-head"><span style="text-align:center">Série</span><span>Précédent</span><span>kg</span><span>Reps</span><span></span></div>
   ${x.sets.map((s, i) => { const p = last && last.sets[i]; return `<div class="set-row ${s.done ? 'done' : ''} ${justDone === i && s.done ? 'just' : ''}" id="set-${i}"><span class="n">${i + 1}</span><span class="prev num">${p ? setStr(p.w, p.r) : '—'}</span>
@@ -2223,8 +2232,8 @@ function muscleSplit() {
   const end = new Date(b - DAY);
   const label = isCur ? 'Cette semaine' : `${new Date(a).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} – ${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
   const total = Object.values(cur).reduce((t, v) => t + v, 0);
-  const low = STRENGTH.filter(([k]) => cur[k] < 10).map(([, l]) => l);
-  const rows = STRENGTH.map(([k, l]) => {
+  const low = STRENGTH.filter(([k]) => cur[k] < 10 && k !== 'avantbras').map(([, l]) => l);
+  const rows = STRENGTH.filter(([k]) => k !== 'avantbras' || cur[k] || avg[k]).map(([k, l]) => {
     const v = cur[k], st = v === 0 ? 'zero' : v < 10 ? 'low' : v <= 20 ? 'ok' : 'high';
     const tag = st === 'zero' ? '<span class="pill">Pas travaillé</span>' : st === 'low' ? '<span class="pill">Sous le repère</span>' : st === 'ok' ? '<span class="pill up">Dans le repère</span>' : '<span class="pill pr">Au-dessus</span>';
     return `<div class="ms-row"><div class="row between"><span style="font-weight:650">${l}</span><span class="row" style="gap:6px">${tag}<b class="num ms-n">${v}</b><span class="xs muted" style="min-width:34px">${v > 1 ? 'séries' : 'série'}</span></span></div>
@@ -2317,7 +2326,7 @@ function recordsBlock() {
 const GOALS = [['physique', 'Physique (hypertrophie)'], ['force', 'Force'], ['seche', 'Sèche / définition'], ['forme', 'Forme générale']];
 const goalOf = () => S.settings.goal || 'physique';
 const prioOf = () => Array.isArray(S.settings.prio) ? S.settings.prio : ['epaules'];
-const VOL_BASE = { pecs: 12, dos: 14, epaules: 12, biceps: 9, triceps: 9, jambes: 14, abdos: 8 };
+const VOL_BASE = { pecs: 12, dos: 14, epaules: 12, biceps: 9, triceps: 9, jambes: 14, abdos: 8, avantbras: 5 };
 function volTarget(k) {
   const g = goalOf(); let t = VOL_BASE[k] || 10;
   if (g === 'force') t = Math.round(t * .8); else if (g === 'forme') t = Math.round(t * .7);
@@ -2330,8 +2339,12 @@ function exContrib(exId, m) {
   const n = slug(exName(exId, '')), o = { [m]: 1 };
   if (m === 'pecs' && /develop|dips|pompes|press/.test(n)) { o.triceps = .5; o.epaules = .3; }
   if (m === 'epaules' && /develop|press|militaire/.test(n)) o.triceps = .5;
-  if (m === 'epaules' && /face-pull|oiseau|reverse/.test(n)) o.dos = .25;
-  if (m === 'dos' && /tirage|rowing|traction|row/.test(n)) { o.biceps = .5; if (/rowing|horizontal/.test(n)) o.epaules = .25; }
+  if (m === 'epaules' && /face-pull|oiseau|reverse|arriere|inverse/.test(n)) o.dos = .25;
+  if (m === 'dos' && /tirage|rowing|traction|row/.test(n)) { o.biceps = .5; if (/rowing|horizontal/.test(n)) o.epaules = .25; o.avantbras = .25; }
+  if (m === 'dos' && /souleve|rack-pull|shrugs/.test(n)) { o.avantbras = .25; if (/souleve/.test(n)) o.jambes = .5; }
+  if (m === 'biceps') o.avantbras = /marteau|inverse|zottman/.test(n) ? .5 : .2;
+  if (m === 'triceps' && /couche|dips|pompes/.test(n)) o.pecs = .4;
+  if (m === 'avantbras' && /curl-inverse/.test(n)) o.biceps = .3;
   return o;
 }
 function weekVolume(days) {
@@ -2339,24 +2352,80 @@ function weekVolume(days) {
   S.workouts.forEach(w => { if (w.endedAt < since) return; w.exercises.forEach(x => { const m = exMuscle(x); if (!m || m === 'cardio') return; const n = x.sets.filter(s => (s.r || 0) > 0).length; Object.entries(exContrib(x.exId, m)).forEach(([k, f]) => v[k] = (v[k] || 0) + n * f); }); });
   return v;
 }
-// Récupération par muscle : séries faites (directes + indirectes), proximité de l'échec, forme notée
-function recovery() {
-  const now = Date.now(), out = {};
-  sortedWorkouts().filter(w => now - w.endedAt < 6 * DAY).forEach(w => {
-    const load = {}; let fail = 0, cnt = 0;
-    w.exercises.forEach(x => { const m = exMuscle(x); if (!m || m === 'cardio') return; const n = x.sets.filter(s => (s.r || 0) > 0).length; x.sets.forEach(s => { if (s.rir != null) { cnt++; if (s.rir <= 1) fail++; } }); Object.entries(exContrib(x.exId, m)).forEach(([k, f]) => load[k] = (load[k] || 0) + n * f); });
-    const fo = w.journal && w.journal.forme, ff = (cnt ? 1 + .3 * fail / cnt : 1) * (fo && fo <= 2 ? 1.15 : 1);
-    Object.entries(load).forEach(([k, sets]) => {
-      if (sets < 1 || !VOL_BASE[k]) return;
-      const need = Math.min(96, (30 + 4.5 * sets) * ff), hours = (now - w.endedAt) / 36e5, pct = Math.min(1, hours / need);
-      if (!out[k] || pct < out[k].pct) out[k] = { k, l: MUSCLE_L[k], pct, left: Math.max(0, need - hours), sets: Math.round(sets), t: w.endedAt };
+// Récupération : fatigue de chaque séance (séries, charge relative, proximité de l'échec) qui se dissipe avec le temps,
+// cumulée sur 10 jours et rapportée à ce que tu encaisses d'habitude.
+const TAU = { pecs: 26, dos: 27, epaules: 23, biceps: 21, triceps: 21, avantbras: 17, jambes: 31, abdos: 17 };
+const sleepH = j => { const m = String((j && j.sleep) || '').match(/\d+/); return m ? (/moins/.test(j.sleep) ? +m[0] - 1 : +m[0]) : null; };
+function sessionLoads() {
+  const best = {};
+  S.workouts.forEach(w => w.exercises.forEach(x => x.sets.forEach(s => { const e = e1rm(s.w, s.r); if (e > (best[x.exId] || 0)) best[x.exId] = e; })));
+  return S.workouts.map(w => {
+    const load = {}, sets = {}, kg = {};
+    w.exercises.forEach(x => {
+      const m = exMuscle(x); if (!m) return;
+      if (m === 'cardio') { // courir ou pédaler fatigue aussi les jambes
+        if (!/course|tapis|trail|velo|vtt|sprint|stair|escalier|stepper|randonnee|bike/.test(slug(exName(x.exId, x.name)))) return;
+        const t = x.sets.reduce((a, s) => a + (+s.t || 0), 0); if (t > 0) load.jambes = (load.jambes || 0) + Math.min(6, t / 12); return;
+      }
+      let l = 0, n = 0, v = 0;
+      x.sets.forEach(s => {
+        if (!((s.r || 0) > 0)) return;
+        const eff = s.rir == null ? 1 : [1.25, 1.1, 1, .85][Math.min(3, s.rir)], rel = best[x.exId] ? e1rm(s.w, s.r) / best[x.exId] : 1;
+        l += eff * (!s.w || rel >= .75 ? (s.w && rel >= .92 ? 1.1 : 1) : rel >= .6 ? .85 : .6); n++; v += (s.w || 0) * s.r;
+      });
+      if (!n) return;
+      Object.entries(exContrib(x.exId, m)).forEach(([k, f]) => load[k] = (load[k] || 0) + l * f);
+      sets[m] = (sets[m] || 0) + n; kg[m] = (kg[m] || 0) + v;
     });
-  });
+    return { t: w.endedAt, load, sets, kg, forme: w.journal && w.journal.forme, sleep: sleepH(w.journal) };
+  }).sort((a, b) => b.t - a.t);
+}
+// Charge globale : séries des 7 derniers jours comparées à ta moyenne des 3 semaines d'avant
+function globalLoad(ls) {
+  ls = ls || sessionLoads();
+  const now = Date.now(), sum = (a, b) => ls.filter(x => now - x.t >= a * DAY && now - x.t < b * DAY).reduce((t, x) => t + Object.values(x.sets).reduce((p, q) => p + q, 0), 0);
+  const kg = ls.filter(x => now - x.t < 7 * DAY).reduce((t, x) => t + Object.values(x.kg).reduce((p, q) => p + q, 0), 0);
+  const cur = sum(0, 7), usual = sum(7, 28) / 3, known = ls.some(x => now - x.t > 21 * DAY) && usual >= 5, ratio = known ? cur / usual : null;
+  return { cur, usual: Math.round(usual), kg, ratio, lvl: ratio == null ? 'unk' : ratio > 1.5 ? 'high' : ratio < .7 ? 'low' : 'ok' };
+}
+function recovery() {
+  const now = Date.now(), ls = sessionLoads(), g = globalLoad(ls);
+  const yKey = dkey(now - DAY);
   return STRENGTH.map(([k, l]) => {
-    if (out[k]) return out[k];
-    let t = 0; S.workouts.forEach(w => { if (w.endedAt > t && w.exercises.some(x => exMuscle(x) === k && x.sets.length)) t = w.endedAt; });
-    return t ? { k, l, pct: 1, left: 0, sets: 0, t } : { k, l, none: true, pct: 1, left: 0 };
+    const mine = ls.filter(x => (x.load[k] || 0) > 0);
+    if (!mine.length) return { k, l, none: true, pct: 1, left: 0 };
+    const big = mine.filter(x => now - x.t < 42 * DAY && x.load[k] >= 2).sort((a, b) => b.load[k] - a.load[k]), hist = big.length >= 3 ? big.slice(0, Math.ceil(big.length / 2)) : big;
+    const tol = big.length >= 3 ? Math.max(6, Math.min(14, hist.reduce((a, x) => a + x.load[k], 0) / hist.length)) : 8;
+    let f = 0, tau = TAU[k] || 24;
+    if (g.lvl === 'high') tau *= 1.1;
+    const recent = mine.filter(x => now - x.t < 10 * DAY);
+    recent.forEach(x => { const slow = (x.forme && x.forme <= 2 ? 1.15 : 1) * (x.sleep != null && x.sleep < 6 ? 1.1 : 1); f += x.load[k] / tol * Math.exp(-Math.max(0, now - x.t) / 36e5 / (tau * slow)); });
+    const y = ls.filter(x => dkey(x.t) === yKey), direct = ls.filter(x => x.sets[k]);
+    const ds = direct.slice(0, 8).map(x => x.sets[k]).sort((a, b) => b - a), top = ds.slice(0, Math.ceil(ds.length / 2)), typ = top.length ? Math.round(top.reduce((a, b) => a + b, 0) / top.length) : 0;
+    return { k, l, pct: Math.max(0, 1 - f), left: f > .1 ? tau * Math.log(f / .1) : 0, t: (direct[0] || mine[0]).t, sets: direct[0] ? direct[0].sets[k] : 0,
+      ySets: y.reduce((a, x) => a + (x.sets[k] || 0), 0), yKg: y.reduce((a, x) => a + (x.kg[k] || 0), 0), hab: ls.filter(x => now - x.t >= 7 * DAY && now - x.t < 28 * DAY).reduce((a, x) => a + (x.load[k] || 0), 0) / 3, typ };
   });
+}
+// Ce que chaque muscle peut encaisser aujourd'hui
+function capToday(r, done) {
+  const pr = prioOf().includes(r.k), small = ['biceps', 'triceps', 'abdos', 'avantbras'].includes(r.k), tgt = volTarget(r.k);
+  if (r.pct < .5) return { lvl: 'low', n: 0, t: 'Laisse-le récupérer' };
+  // plus grosse semaine que d'habitude et au-dessus de l'objectif : on réduit
+  const over = (done || 0) > Math.max(tgt * 1.5, (r.hab || 0) * 1.3), full = Math.max((small ? 8 : 10) + (pr ? 2 : 0), Math.min(14, r.typ || 0));
+  const n = Math.max(2, Math.round(full * (r.pct >= .9 ? 1 : r.pct >= .75 ? .7 : .4) * (over ? .6 : 1))), x = over ? ' (grosse semaine)' : '';
+  return r.pct >= .9 ? { lvl: 'ok', n, t: `À fond : jusqu’à ${n} séries${x}` } : r.pct >= .75 ? { lvl: 'ok', n, t: `Séance normale : ${n} séries max${x}` } : { lvl: 'mid', n, t: `Léger : ${n} séries, sans aller à l’échec` };
+}
+const leftTxt = h => h >= 24 ? '~' + fmtN(Math.round(h / 24 * 2) / 2) + ' j' : '~' + Math.max(1, Math.round(h)) + ' h';
+const globalTxt = g => g.lvl === 'unk' ? `${plural(g.cur, 'série')} sur 7 jours. Il me faut 3 semaines d’historique pour comparer à ton habitude.`
+  : `${plural(g.cur, 'série')} sur 7 jours, contre ${g.usual} d’habitude : ` + (g.lvl === 'high' ? 'grosse semaine, lève un peu le pied.' : g.lvl === 'low' ? 'semaine légère, tu as de la marge.' : 'charge normale.');
+function recoveryCard(rec) {
+  const vol = weekVolume(7), g = globalLoad(), rows = rec.filter(r => !r.none).sort((a, b) => a.pct - b.pct), none = rec.filter(r => r.none);
+  return `<div class="card coach"><div class="coach-h">${I.timer}<b>Récupération</b><span class="xs muted" style="margin-left:auto">estimation</span></div>
+  <div class="rec-body">${recoveryBody(rec)}<div class="small"><b>Fatigue globale</b><div class="xs muted" style="margin:3px 0 8px">${globalTxt(g)}</div><div class="xs muted"><span class="dot g"></span> prêt <span class="dot y"></span> en cours <span class="dot r"></span> fatigué</div></div></div>
+  <div class="rec-rows">${rows.map(r => { const c = capToday(r, vol[r.k]), p = Math.round(r.pct * 100), cls = r.pct >= .9 ? 'ok' : r.pct >= .6 ? 'mid' : 'low';
+    return `<div class="rec-r"><div class="row between"><b>${r.l}</b><span class="xs ${cls === 'ok' ? 'rec-ok' : 'muted'}">${cls === 'ok' ? 'Prêt' : p + ' % · prêt dans ' + leftTxt(r.left)}</span></div><div class="rec-bar"><i class="${cls}" style="width:${p}%"></i></div><div class="xs rec-can">${c.t}</div><div class="xs muted">${r.ySets ? `Hier ${plural(r.ySets, 'série')}${r.yKg ? ' · ' + fmtVol(r.yKg) : ''}` : 'Dernière fois ' + relDay(r.t).toLowerCase()} · 7 j : ${fmtN(Math.round((vol[r.k] || 0) * 10) / 10)}/${volTarget(r.k)} séries</div></div>`; }).join('')}</div>
+  ${none.length ? `<p class="xs muted" style="margin-top:10px">Jamais travaillé : ${none.map(r => r.l).join(', ')}.</p>` : ''}
+  <p class="xs muted" style="margin-top:10px">Calculé avec tes séries, tes charges, tes reps en réserve, ta forme et ton sommeil notés, comparés à ton habitude. C’est une estimation : écoute aussi tes sensations.</p></div>`;
 }
 // Surcharge progressive : double progression (reps puis charge), plateau, baisse
 const incOf = ex => ex.equip === 'halteres' ? 2 : 2.5;
@@ -2379,35 +2448,159 @@ function nextTarget(x) {
   if (plateau) return { kind: 'plateau', w: top, r: tr, from: top, why: 'Pas de progrès depuis 3 séances : vise 1 rep de plus, ajoute une série, ou change de variante' };
   return { kind: 'reps', w: top, r: tr, from: top, why: `Même charge, vise ${tr} reps (à ${hi} reps partout, tu montes)` };
 }
-// Exercices types par muscle (les favoris de l'utilisateur passent avant)
-const DEF_EX = {
-  epaules: ['Élévations latérales à la poulie', 'Élévations latérales', 'Développé épaules aux haltères', 'Face pull', 'Reverse pec deck', 'Élévations latérales machine', 'Développé militaire'],
-  pecs: ['Développé incliné aux haltères', 'Développé couché', 'Écarté poulie vis-à-vis', 'Pec deck', 'Dips (buste penché)'],
-  dos: ['Tractions pronation', 'Rowing barre', 'Tirage horizontal prise serrée', 'Tirage vertical prise large', 'Rowing haltère un bras'],
-  biceps: ['Curl incliné aux haltères', 'Curl barre EZ', 'Curl marteau', 'Curl à la poulie'],
-  triceps: ['Extension triceps à la poulie (corde)', 'Barre au front', 'Extension nuque à la poulie', 'Dips'],
-  jambes: ['Squat', 'Presse à cuisses', 'Soulevé de terre roumain', 'Leg curl assis', 'Leg extension', 'Mollets debout (machine)'],
-  abdos: ['Crunch à la poulie', 'Relevés de jambes suspendu', 'Gainage', 'Roue abdominale']
+// Exercices types par muscle, par « rôle » : chaque ligne = un type de mouvement différent
+const RP = (re, def) => ({ re, def });
+const bid = n => (BUILTIN.find(e => e.name === n) || {}).id || 'b_' + slug(n);
+const SLOTS = {
+  pecs: [RP(/^developpe-(incline|couche-incline)|presse-pectoraux-inclinee/, ['Développé incliné aux haltères', 'Développé incliné à la barre', 'Presse pectoraux inclinée']), RP(/^developpe-(couche|decline|guillotine)|presse-pectoraux-conv|^pompes|developpe-a-la-poulie/, ['Développé couché', 'Développé couché aux haltères', 'Presse pectoraux convergente', 'Pompes']), RP(/ecarte|pec-deck|squeeze/, ['Écarté poulie vis-à-vis', 'Pec deck', 'Écarté incliné aux haltères']), RP(/dips/, ['Dips (buste penché)', 'Dips assistés (machine)']), RP(/pull-over|pompes/, ['Pull-over haltère', 'Pompes'])],
+  dos: [RP(/traction|tirage-vertical/, ['Tractions pronation', 'Tirage vertical prise large', 'Tractions assistées (machine)']), RP(/rowing|tirage-horizontal/, ['Rowing barre', 'Rowing haltère un bras', 'Tirage horizontal neutre', 'Rowing machine', 'Rowing inversé']), RP(/tirage-horizontal|rowing-machine|t-bar|un-bras|unilateral|incline/, ['Tirage horizontal prise serrée', 'Rowing haltères sur banc incliné', 'Rowing T-bar machine']), RP(/pull-over|bras-tendus/, ['Pull-over à la poulie haute']), RP(/shrugs|lombaire|souleve|good-morning/, ['Shrugs aux haltères', 'Extensions lombaires'])],
+  epaules: [RP(/developpe|arnold|presse-epaules|landmine/, ['Développé épaules aux haltères', 'Presse épaules machine', 'Développé militaire']), RP(/elevations-laterales/, ['Élévations latérales à la poulie', 'Élévations latérales', 'Élévations latérales machine']), RP(/face-pull|oiseau|reverse-pec|arriere|y-raise/, ['Face pull', 'Reverse pec deck', 'Oiseau aux haltères']), RP(/elevations-laterales|tirage-menton/, ['Élévations latérales', 'Élévations latérales machine']), RP(/oiseau|reverse-pec|arriere/, ['Oiseau à la poulie', 'Oiseau aux haltères'])],
+  biceps: [RP(/curl-barre|curl-halteres|curl-a-la-poulie|curl-biceps-machine/, ['Curl barre EZ', 'Curl haltères', 'Curl à la poulie basse', 'Curl biceps machine']), RP(/incline|bayesian|pupitre|araignee|concentre/, ['Curl incliné', 'Curl unilatéral à la poulie (bayesian)', 'Curl pupitre machine']), RP(/marteau|zottman|inversee/, ['Curl marteau', 'Curl marteau à la corde'])],
+  triceps: [RP(/nuque/, ['Extension nuque à la poulie', 'Extension nuque haltère']), RP(/corde|barre-droite|unilaterale|prise-inversee|machine|kickback/, ['Extension triceps à la corde', 'Extension triceps machine', 'Kickback haltère']), RP(/front|jm-press|dips|serree|diamant/, ['Barre au front', 'Barre au front aux haltères', 'Pompes diamant', 'Dips machine'])],
+  jambes: [RP(/squat|presse-a-cuisses|fente/, ['Squat', 'Presse à cuisses', 'Goblet squat', 'Squat poids du corps']), RP(/roumain|hip-thrust|jambes-tendues|pont/, ['Soulevé de terre roumain', 'Soulevé de terre roumain aux haltères', 'Hip thrust machine', 'Pont fessier']), RP(/leg-extension|fente|step-up|sissy/, ['Leg extension', 'Fentes bulgares', 'Fentes sautées']), RP(/leg-curl|nordic/, ['Leg curl assis', 'Leg curl allongé', 'Nordic curl']), RP(/mollets/, ['Mollets debout', 'Mollets debout aux haltères'])],
+  abdos: [RP(/crunch|sit-up/, ['Crunch à la poulie haute', 'Crunch machine', 'Crunch']), RP(/jambes|genoux|crunch-inverse|v-ups/, ['Relevé de jambes suspendu', 'Crunch inversé']), RP(/gainage|roue|pallof|hollow|woodchop|twist/, ['Gainage (secondes)', 'Pallof press', 'Russian twist'])],
+  avantbras: [RP(/^curl-poignets/, ['Curl poignets aux haltères', 'Curl poignets (avant-bras)', 'Curl poignets à la poulie']), RP(/extension-poignets|inverse/, ['Extension poignets aux haltères', 'Extension poignets à la poulie', 'Curl inversé à la poulie']), RP(/fermier|suspension|pince|disques|enrouleur/, ['Marche du fermier', 'Suspension à la barre (secondes)'])]
 };
+const exSlug = id => slug(exName(id, ''));
+const isLateral = id => /elevations-laterales/.test(exSlug(id));
+const isRearId = id => { const e = exById(id); return !!e && e.muscle === 'epaules' && /face-pull|oiseau|reverse-pec|arriere|y-raise|ecarte-inverse/.test(slug(e.name)); };
+const isCompound = id => /develop|squat|souleve|traction|rowing|presse|press$|dips|tirage-(vertical|horizontal)|pompes|militaire|fente|hip-thrust|step-up/.test(exSlug(id)) && !/pallof|squeeze/.test(exSlug(id));
 function favEx(m, avoid) {
   const cnt = {}; S.workouts.forEach(w => w.exercises.forEach(x => { if (exMuscle(x) === m && exById(x.exId)) cnt[x.exId] = (cnt[x.exId] || 0) + 1; }));
   const fav = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
-  const def = (DEF_EX[m] || []).map(nm => (BUILTIN.find(e => e.name === nm) || {}).id).filter(id => id && exById(id));
+  const def = (SLOTS[m] || []).flatMap(s => s.def).map(bid).filter(id => exById(id));
   return Array.from(new Set(fav.concat(def))).filter(id => !(avoid || []).includes(id));
 }
-const isLateral = id => /elevations-laterales/.test(slug(exName(id, '')));
-function repsFor(m, compound) { const g = goalOf(); if (g === 'force') return compound ? '4-6' : '8-10'; if (m === 'epaules' || m === 'abdos') return compound ? '8-10' : '12-15'; return compound ? '6-10' : '10-12'; }
-const isCompound = id => /develop|squat|souleve|traction|rowing|presse|dips|tirage-vertical|militaire|fente|hip-thrust/.test(slug(exName(id, '')));
-function genSession(muscles, name) {
-  const items = [], used = [];
-  muscles.forEach((m, mi) => {
-    let ids = favEx(m, used);
-    if (m === 'epaules') { const lat = ids.filter(isLateral), press = ids.filter(id => isCompound(id)), rear = ids.filter(id => /face-pull|oiseau|reverse/.test(slug(exName(id, '')))); ids = Array.from(new Set([press[0], lat[0], rear[0], lat[1]].filter(Boolean).concat(ids))); }
-    else { const c = ids.filter(isCompound), i = ids.filter(id => !isCompound(id)); ids = Array.from(new Set(c.slice(0, 1).concat(i.slice(0, 1), c.slice(1), i.slice(1)))); }
-    const big = ['pecs', 'dos', 'jambes'].includes(m) || prioOf().includes(m), nEx = mi === 0 || big ? (m === 'epaules' && prioOf().includes('epaules') ? 4 : 3) : 2;
-    ids.slice(0, nEx).forEach(id => { used.push(id); const c = isCompound(id); items.push({ exId: id, sets: c ? 4 : 3, reps: repsFor(m, c), rest: c ? 150 : 75, notes: '' }); });
+function repsFor(m, compound, id) {
+  if (id && /secondes/.test(exSlug(id))) return '30-45'; if (id && /fermier/.test(exSlug(id))) return '30-40';
+  const g = goalOf(); if (g === 'force') return compound ? '4-6' : '8-10';
+  if (['epaules', 'abdos', 'avantbras'].includes(m)) return compound ? '8-10' : '12-15'; return compound ? '6-10' : '10-12';
+}
+const planCost = i => i.sets * (40 + (i.rest || 60)) + 60;
+// o = { ms:[muscles], min, eq:Set|null, avoid:[muscles], light, rear }
+function buildSession(o) {
+  const min = Math.max(15, Math.min(150, o.min || 60)), by = Object.fromEntries(recovery().map(r => [r.k, r])), pr = prioOf(), notes = [], items = [], used = new Set(), sets = {}, cap = {}, picks = {}, missing = [];
+  const ms = Array.from(new Set(o.ms)).filter(m => VOL_BASE[m] && !(o.avoid || []).includes(m));
+  const short = min <= 35, budget = (min - (short ? 3 : 5)) * 60, okEq = id => { const e = exById(id); return e && !e.deleted && !(o.ban || []).includes(id) && (!o.eq || o.eq.has(e.equip)) && !(o.home && /traction|suspen|dips|chaise|rowing-inverse|nordic|roue|lombaires|decline/.test(slug(e.name))); };
+  ms.forEach(m => {
+    const p = by[m] && !o.fresh ? by[m].pct : 1; cap[m] = p >= .9 ? (ms.length <= 2 ? 15 : 10) : p >= .75 ? 9 : p >= .5 ? 6 : 4; if (o.light) cap[m] = Math.ceil(cap[m] * .6); sets[m] = 0;
+    if (p < .6) notes.push(`${MUSCLE_L[m]} récupérés à ${Math.round(p * 100)} % : volume réduit, charges non augmentées`);
+    const fav = favEx(m), list = []; let slots = SLOTS[m]; if (m === 'epaules' && o.rear) slots = [slots[2], slots[4], slots[2]];
+    slots.forEach(s => { const c = fav.concat(s.def.map(bid)).concat(BUILTIN.filter(e => e.muscle === m).map(e => e.id)); const id = c.find(i => okEq(i) && !list.includes(i) && s.re.test(exSlug(i))); if (id) list.push(id); });
+    picks[m] = list; if (!list.length) missing.push(m);
   });
-  return { name: name || 'Séance sur mesure · ' + muscles.map(m => MUSCLE_L[m]).join(' / '), templateId: null, items, notes: [] };
+  let total = 0, go = true;
+  while (go) { go = false; ms.forEach(m => {
+    if (!picks[m].length || sets[m] >= cap[m]) return;
+    const id = picks[m][0], c = isCompound(id), it = { exId: id, sets: Math.min(o.light ? 2 : c && min >= 55 ? 4 : 3, Math.max(2, cap[m] - sets[m])), reps: repsFor(m, c, id), rest: c ? (short ? 90 : 135) : (short ? 45 : 70), notes: '' };
+    if (total + planCost(it) > budget) it.sets = 2;
+    if (total + planCost(it) > budget) { picks[m] = []; return; }
+    picks[m].shift(); used.add(id); items.push(it); sets[m] += it.sets; total += planCost(it); go = true;
+  }); }
+  // s'il reste du temps : une série de plus, muscles prioritaires d'abord
+  if (!o.light) items.slice().sort((a, b) => pr.includes(exById(b.exId).muscle) - pr.includes(exById(a.exId).muscle)).forEach(it => { const m = exById(it.exId).muscle; if (it.sets < 4 && sets[m] < cap[m] && total + 40 + it.rest <= budget) { it.sets++; sets[m]++; total += 40 + it.rest; } });
+  const rank = i => ['abdos', 'avantbras'].includes(exById(i.exId).muscle) ? 2 : isCompound(i.exId) ? 0 : 1;
+  items.sort((a, b) => rank(a) - rank(b));
+  if (missing.length) notes.push(`Rien trouvé pour ${missing.map(m => MUSCLE_L[m]).join(', ')} avec ce matériel`);
+  if (total / 60 < min * .65 && ms.some(m => by[m] && !o.fresh && by[m].pct < .75)) notes.push(`Volontairement plus court que ${min} min : ajoute un muscle reposé si tu veux remplir`);
+  const names = ms.filter(m => !missing.includes(m)).map(m => m === 'epaules' && o.rear ? 'Arrière d’épaule' : MUSCLE_L[m]);
+  return { name: names.join(' / ') || 'Séance', templateId: null, items, notes, est: Math.round(total / 60) + (short ? 3 : 5), min, opt: Object.assign({}, o, { eq: null }) };
+}
+const genSession = (ms, name) => { const p = buildSession({ ms, min: 60 }); if (name) p.name = name; p.notes = []; return p; };
+// Objectif du jour : on ne monte pas la charge sur un muscle pas récupéré
+function todayTarget(i, by) {
+  const t = nextTarget(i); if (!t || t.kind !== 'up') return t;
+  const m = (exById(i.exId) || {}).muscle, r = (by || Object.fromEntries(recovery().map(z => [z.k, z])))[m];
+  return r && !r.none && r.pct < .6 ? Object.assign({}, t, { kind: 'hold', w: t.from, why: 'Muscle pas encore récupéré : garde la même charge' }) : t;
+}
+// ===================== Fiches techniques =====================
+// [motif sur le nom, muscles, placement, exécution, erreurs, astuce]
+const TECH = [
+  [/souleve-de-terre-(roumain|jambes)/, 'Ischios et fessiers, lombaires en maintien', 'Pieds largeur de hanches, charge contre les cuisses, genoux à peine fléchis.', 'Recule les fesses comme pour fermer une porte, la charge glisse le long des jambes, dos plat. Descends jusqu’à sentir l’étirement des ischios (souvent sous le genou), puis remonte en poussant les hanches vers l’avant.', 'Arrondir le dos, plier trop les genoux, éloigner la charge des jambes.', 'Pense « fesses en arrière », pas « buste en bas ».'],
+  [/souleve-de-terre|rack-pull/, 'Fessiers, ischios, lombaires, trapèzes', 'Barre au-dessus du milieu du pied, tibias proches de la barre, dos plat, bras tendus. En sumo : pieds larges, mains à l’intérieur. En rack pull : barre posée vers les genoux.', 'Prends une grande inspiration et gaine-toi, pousse le sol avec les jambes, garde la barre contre toi, finis debout fessiers serrés. Redescends en contrôlant.', 'Dos rond, hanches qui montent avant la barre, tirer d’un coup sec, se cambrer en haut.', 'Garde 1 à 2 reps en réserve : c’est un exercice très fatigant.'],
+  [/good-morning/, 'Ischios, fessiers, lombaires', 'Barre sur les trapèzes, pieds largeur de hanches.', 'Recule les hanches, buste qui s’incline, dos plat, puis remonte en poussant les hanches vers l’avant.', 'Charger trop lourd, arrondir le dos.', 'Commence très léger, c’est la technique qui compte.'],
+  [/hip-thrust|pont-fessier/, 'Fessiers', 'Haut du dos sur le banc (ou au sol pour le pont), pieds à plat, tibias verticaux en haut du mouvement.', 'Monte les hanches jusqu’à l’alignement épaules-genoux, serre les fessiers 1 seconde, redescends doucement.', 'Cambrer le bas du dos, pousser sur la pointe des pieds.', 'Menton rentré et côtes basses : tu sentiras mieux les fessiers.'],
+  [/pull-through|kickback-fessier|glute-kickback/, 'Fessiers', 'Gainé, buste légèrement penché, câble ou machine réglé bas.', 'Étends la hanche en serrant le fessier, pause courte, retour lent.', 'Cambrer pour aller plus loin, donner de l’élan.', 'Amplitude plus courte mais bien contractée.'],
+  [/goblet/, 'Quadriceps, fessiers, gainage', 'Haltère tenu contre la poitrine, pieds un peu plus larges que les épaules.', 'Descends entre tes jambes, coudes vers l’intérieur des genoux, buste droit, puis pousse dans tout le pied.', 'Talons qui décollent, genoux qui rentrent.', 'Parfait pour apprendre le squat.'],
+  [/front-squat/, 'Quadriceps surtout, haut du dos', 'Barre sur l’avant des épaules, coudes hauts.', 'Descends droit, coudes toujours hauts, puis pousse dans tout le pied.', 'Laisser tomber les coudes, partir vers l’avant.', 'Croise les bras si tes poignets sont raides.'],
+  [/hack|pendulum|belt-squat/, 'Quadriceps, fessiers', 'Dos (ou ceinture) bien calé, pieds largeur d’épaules sur la plateforme.', 'Descends profond en contrôlant 2 à 3 secondes, genoux dans l’axe des pieds, puis pousse sans verrouiller sec.', 'Demi-reps trop lourdes, bassin qui décolle.', 'Pieds plus bas = plus de quadriceps, plus hauts = plus de fessiers.'],
+  [/sissy/, 'Quadriceps (droit fémoral)', 'Tiens un support, talons relevés.', 'Genoux vers l’avant, corps aligné des genoux aux épaules, descends lentement puis remonte.', 'Casser les hanches, aller trop bas trop vite.', 'Évite-le si tes genoux sont sensibles.'],
+  [/pistol/, 'Quadriceps, fessiers, équilibre', 'Sur une jambe, l’autre tendue devant.', 'Descends lentement, talon au sol, bras devant, puis remonte.', 'Talon qui décolle, genou qui rentre.', 'Commence en t’asseyant sur un banc.'],
+  [/squat/, 'Quadriceps, fessiers, gainage', 'Barre sur les trapèzes, pieds largeur d’épaules, pointes légèrement ouvertes.', 'Inspire et gaine-toi, descends hanches et genoux ensemble jusqu’à au moins la parallèle si ta mobilité le permet, puis pousse dans tout le pied.', 'Genoux qui rentrent, talons qui décollent, dos qui s’arrondit en bas.', 'Mets les sécurités du rack juste sous ton point le plus bas.'],
+  [/presse-a-cuisses/, 'Quadriceps, fessiers', 'Bas du dos et bassin collés au dossier, pieds largeur d’épaules.', 'Descends jusqu’à environ 90° ou plus bas tant que le bassin reste collé, puis pousse sans verrouiller sec les genoux.', 'Bassin qui se décolle, amplitude minuscule, genoux qui rentrent.', 'Pieds plus hauts = plus de fessiers et d’ischios, plus bas = plus de quadriceps.'],
+  [/bulgare/, 'Quadriceps, fessiers', 'Pied arrière posé sur un banc, pied avant assez loin devant.', 'Descends à la verticale, genou avant dans l’axe du pied, puis pousse dans le talon avant.', 'Pousser avec la jambe arrière, pied avant trop près.', 'Buste penché = fessiers, buste droit = quadriceps.'],
+  [/fente|step-up/, 'Quadriceps, fessiers', 'Pieds largeur de hanches pour garder l’équilibre, buste gainé.', 'Fais un pas (ou monte sur la caisse), descends en contrôlant, puis pousse dans le pied de travail.', 'Genou qui rentre, pousser avec la jambe arrière.', 'Commence par la jambe la plus faible.'],
+  [/leg-extension/, 'Quadriceps', 'Genou aligné avec l’axe de la machine, coussin sur le bas du tibia.', 'Tends les jambes, serre 1 seconde en haut, redescends en 2 à 3 secondes.', 'Lancer la charge, fesses qui décollent.', 'Penche un peu le dossier en arrière pour plus d’étirement.'],
+  [/leg-curl|nordic/, 'Ischio-jambiers', 'Genou aligné avec l’axe de la machine, hanches bien calées. Nordic : chevilles bloquées, corps aligné.', 'Plie les jambes à fond, puis contrôle le retour en 3 secondes.', 'Hanches qui décollent, retour lâché.', 'La version assise étire plus les ischios.'],
+  [/mollet/, 'Mollets (assis : surtout le soléaire)', 'Avant du pied sur le support, talons dans le vide.', 'Descends le talon à fond, pause 1 à 2 secondes étiré, puis monte le plus haut possible.', 'Rebondir, faire des petites reps.', 'La pause en bas change tout.'],
+  [/abduct/, 'Moyen fessier', 'Buste gainé, câble à la cheville ou dos calé sur la machine.', 'Écarte la jambe sans pencher le buste, retour lent.', 'Balancer le corps.', '12 à 20 reps bien contrôlées.'],
+  [/adducteur/, 'Adducteurs (intérieur des cuisses)', 'Dos calé, coussins à l’intérieur des genoux.', 'Resserre les cuisses, pause, puis ouvre lentement jusqu’à l’étirement.', 'Ouvrir trop vite.', 'Augmente l’amplitude petit à petit.'],
+  [/dips-assiste|dips-buste/, 'Bas des pecs, triceps, avant des épaules', 'Mains sur les barres, épaules basses, buste penché vers l’avant.', 'Descends jusqu’à avoir les bras à peu près parallèles au sol, coudes légèrement ouverts, puis pousse.', 'Descendre trop bas, épaules qui remontent aux oreilles.', 'Si ça tire devant l’épaule, réduis l’amplitude ou passe à la machine.'],
+  [/dips/, 'Triceps, un peu de pecs', 'Buste droit, coudes près du corps, épaules basses.', 'Descends jusqu’à environ 90° aux coudes, puis tends les bras.', 'Coudes qui s’écartent, épaules qui roulent vers l’avant.', 'Sur banc, reste modéré en amplitude pour ménager les épaules.'],
+  [/couche-prise-serree|jm-press/, 'Triceps, pecs', 'Allongé, mains largeur d’épaules (pas plus serré), omoplates serrées.', 'Descends la barre vers le bas des pecs, coudes proches du corps, puis pousse. JM press : la barre descend vers le haut de la poitrine, coudes devant.', 'Prise trop serrée qui casse les poignets.', 'Poignets droits, au-dessus des coudes.'],
+  [/guillotine/, 'Haut des pecs', 'Allongé, prise large, charge légère.', 'Descends la barre lentement vers le haut de la poitrine, puis pousse.', 'Charger lourd : les épaules prennent cher.', 'Toujours avec un pareur ou des sécurités. Le développé incliné fait aussi bien, avec moins de risque.'],
+  [/^developpe-incline|presse-pectoraux-incline/, 'Haut des pecs, avant des épaules, triceps', 'Banc à 15-30°, omoplates serrées et basses, pieds ancrés.', 'Descends vers le haut de la poitrine, coudes à 45-60° du buste, puis pousse vers le haut et légèrement vers l’intérieur.', 'Banc trop incliné (ça devient un exercice d’épaules), omoplates qui se relâchent.', 'Avec haltères, descends un peu plus bas pour plus d’étirement.'],
+  [/developpe-(couche|decline|a-la-poulie)|presse-pectoraux/, 'Pectoraux, triceps, avant des épaules', 'Omoplates serrées et basses, pieds ancrés au sol, léger creux dans le dos, poignets droits.', 'Descends en 2 secondes vers le bas des pecs, coudes à 45-70° du buste, touche sans rebond, puis pousse vers le haut et un peu vers les épaules.', 'Coudes à 90°, rebond sur la poitrine, fesses qui décollent, poignets cassés.', 'À la barre, entraîne-toi avec un pareur ou des sécurités dès que tu vas lourd.'],
+  [/^pompes-diamant/, 'Triceps, pecs', 'Mains rapprochées sous la poitrine, corps gainé.', 'Descends coudes le long du corps, puis pousse.', 'Bassin qui tombe, coudes qui s’ouvrent.', 'Trop dur ? Fais-les sur les genoux.'],
+  [/pompes/, 'Pecs, triceps, avant des épaules, gainage', 'Mains un peu plus larges que les épaules, corps aligné de la tête aux talons.', 'Descends la poitrine près du sol, coudes à 45°, puis pousse.', 'Bassin qui tombe, demi-amplitude.', 'Pieds surélevés = plus dur et plus de haut des pecs, mains surélevées = plus facile.'],
+  [/squeeze-press/, 'Pecs (contraction)', 'Allongé, haltères collés l’un contre l’autre au-dessus de la poitrine.', 'Écrase les haltères l’un contre l’autre pendant toute la descente et la montée.', 'Relâcher la pression en bas.', 'Charge légère, 12 à 15 reps.'],
+  [/^ecarte-(?!inverse)|^pec-deck/, 'Pectoraux (isolation)', 'Omoplates serrées, coudes légèrement fléchis et fixes. Poulie basse = haut des pecs, poulie haute = bas des pecs.', 'Ouvre jusqu’à un bon étirement, puis ramène les coudes l’un vers l’autre comme pour faire un câlin, serre 1 seconde.', 'Plier et tendre les coudes (ça devient un développé), épaules qui partent vers l’avant.', 'Pense à rapprocher les coudes, pas les mains.'],
+  [/pull-over-haltere/, 'Pecs et grand dorsal', 'Allongé, haltère tenu à deux mains au-dessus de la poitrine.', 'Descends derrière la tête, coudes presque tendus, jusqu’à l’étirement, puis remonte.', 'Cambrer pour descendre plus bas.', 'Reste dans une amplitude confortable pour tes épaules.'],
+  [/pull-over|bras-tendus/, 'Grand dorsal (largeur du dos)', 'Face à la poulie haute, buste légèrement penché, bras presque tendus.', 'Amène la barre ou la corde vers les cuisses en gardant les bras tendus, serre le dos, remonte lentement.', 'Plier les coudes (ça devient un triceps), se balancer.', 'Imagine que tu pousses la barre avec les coudes.'],
+  [/traction/, 'Grand dorsal, biceps, milieu du dos', 'Suspendu bras tendus, épaules actives. Pronation = paumes devant, supination = paumes vers toi (plus de biceps).', 'Tire les coudes vers tes hanches, poitrine vers la barre, menton au-dessus, puis redescends bras tendus en 2 secondes.', 'Se balancer, demi-reps, hausser les épaules.', 'Pas encore de tractions ? Machine assistée ou descentes lentes de 5 secondes.'],
+  [/tirage-vertical/, 'Grand dorsal, biceps', 'Cuisses bien calées, buste légèrement incliné en arrière, poitrine sortie.', 'Baisse d’abord les épaules, puis tire les coudes vers le bas jusqu’au haut de la poitrine, remonte bras presque tendus.', 'Tirer derrière la nuque, se coucher en arrière, tirer avec les bras.', 'Prise neutre ou serrée = plus d’amplitude, prise large = plus de haut du dos.'],
+  [/coudes-ouverts|vers-le-visage/, 'Arrière d’épaule, milieu du dos', 'Buste penché (ou assis à la poulie), charge modérée, prise large.', 'Tire coudes ouverts à 70-90° du buste, vers le haut de la poitrine ou le visage, serre, puis reviens lentement.', 'Rentrer les coudes : c’est alors le grand dorsal qui travaille.', '12 à 15 reps, l’arrière d’épaule n’aime pas l’élan.'],
+  [/rowing-inverse/, 'Milieu du dos, biceps', 'Sous une barre à hauteur de hanches, corps gainé et aligné.', 'Tire la poitrine vers la barre, serre les omoplates, redescends lentement.', 'Bassin qui tombe.', 'Plus ton corps est horizontal, plus c’est dur.'],
+  [/haltere-un-bras|unilateral$/, 'Grand dorsal, milieu du dos', 'Une main en appui, dos plat, épaule relâchée vers le bas.', 'Tire le coude vers la hanche (pas vers le plafond), serre, puis laisse bien l’omoplate s’étirer.', 'Tourner le buste, tirer avec le biceps.', 'Commence par ton côté faible et fais les mêmes reps de l’autre.'],
+  [/rowing|tirage-horizontal/, 'Milieu du dos, grand dorsal, arrière d’épaule, biceps', 'Dos plat, gainé. À la barre : buste penché à 30-45°. À la poulie ou machine : buste droit, poitrine calée si possible.', 'Laisse les omoplates s’étirer, tire les coudes vers l’arrière jusqu’au bas du ventre ou au nombril, serre 1 seconde, reviens en contrôlant.', 'Arrondir le dos, se balancer, hausser les épaules.', 'Coudes serrés = grand dorsal, coudes ouverts = haut du dos et arrière d’épaule.'],
+  [/shrug/, 'Trapèzes supérieurs', 'Debout, bras tendus, charge le long du corps.', 'Monte les épaules vers les oreilles, pause 1 seconde, redescends à fond.', 'Faire rouler les épaules, plier les bras.', '10 à 15 reps avec une vraie pause en haut.'],
+  [/lombaire/, 'Lombaires, fessiers, ischios', 'Hanches au bord du coussin, corps aligné.', 'Descends en contrôlant, remonte jusqu’à être droit, sans aller plus loin.', 'Se cambrer fort en haut, donner de l’élan.', 'Serre les fessiers pour protéger le dos.'],
+  [/elevations?-laterales?/, 'Deltoïde latéral : c’est lui qui donne la largeur', 'Buste très légèrement penché, coudes un peu fléchis, épaules basses.', 'Monte les coudes sur les côtés jusqu’à hauteur d’épaule, comme si tu versais de l’eau, puis descends en 2 à 3 secondes.', 'Prendre trop lourd, donner de l’élan, hausser les trapèzes.', 'À la poulie, passe le câble devant ou derrière toi : la tension reste forte en bas. 12 à 20 reps.'],
+  [/elevations?-frontales?/, 'Avant des épaules', 'Debout gainé, bras presque tendus.', 'Monte devant toi jusqu’à hauteur d’épaule, descends lentement.', 'Se pencher en arrière, balancer.', 'Rarement indispensable : tes développés travaillent déjà l’avant.'],
+  [/face-pull/, 'Arrière d’épaule, rotateurs, milieu du dos', 'Poulie à hauteur du visage ou un peu plus haut, corde, un pas en arrière.', 'Tire la corde vers le front en écartant les mains, coudes hauts, finis comme une pose « double biceps », reviens lentement.', 'Trop lourd, tirer vers le ventre, se pencher en arrière.', '12 à 20 reps, 2 fois par semaine : excellent pour des épaules complètes et saines.'],
+  [/oiseau|reverse-pec|ecarte-inverse|y-raise/, 'Arrière d’épaule', 'Buste penché ou poitrine calée, coudes légèrement fléchis et fixes.', 'Écarte les bras sur les côtés en menant avec les coudes (en Y pour le Y raise), serre, reviens en contrôlant.', 'Trop lourd, serrer d’abord les omoplates, donner de l’élan.', 'Pense à pousser les mains loin sur les côtés, pas en arrière.'],
+  [/tirage-menton/, 'Deltoïde latéral, trapèzes', 'Prise large (plus que les épaules), debout.', 'Monte les coudes sur les côtés jusqu’à hauteur d’épaule, pas plus haut.', 'Prise serrée et coudes très hauts : ça pince l’épaule.', 'Si ça gêne l’épaule, remplace par des élévations latérales.'],
+  [/rotation-externe/, 'Coiffe des rotateurs (santé de l’épaule)', 'Coude collé au corps à 90°.', 'Tourne l’avant-bras vers l’extérieur, lentement, puis reviens.', 'Charger lourd, décoller le coude.', 'Très léger, 15 à 20 reps, parfait à l’échauffement.'],
+  [/landmine/, 'Épaules, haut des pecs', 'Barre calée dans un coin, l’extrémité tenue devant l’épaule.', 'Pousse vers le haut et l’avant, gainé, puis redescends vers l’épaule.', 'Se cambrer, hausser l’épaule.', 'Très bien si le développé au-dessus de la tête te gêne.'],
+  [/arnold/, 'Épaules (avant et latéral)', 'Assis, haltères devant le visage, paumes vers toi.', 'Ouvre les coudes en poussant, paumes vers l’avant en haut, puis fais le chemin inverse.', 'Aller trop vite, se cambrer.', 'Un peu plus léger qu’un développé classique.'],
+  [/developpe-(militaire|epaules)|presse-epaules/, 'Épaules (avant et latéral), triceps', 'Gainé, fessiers serrés, avant-bras verticaux, mains juste plus larges que les épaules. Assis : dossier presque vertical.', 'Pousse au-dessus de la tête, tête qui passe légèrement entre les bras en haut, puis redescends au moins au niveau du menton.', 'Se cambrer pour pousser, demi-amplitude, coudes trop en arrière.', 'Coudes un peu devant le corps (environ 30°) : plus fort et plus doux pour l’épaule.'],
+  [/curl-poignets/, 'Fléchisseurs des avant-bras (dessous)', 'Avant-bras posés sur un banc ou les cuisses, paumes vers le haut, poignets dans le vide.', 'Laisse rouler la charge vers les doigts, puis enroule le poignet vers le haut, serre.', 'Lever les avant-bras, aller trop vite.', '15 à 20 reps, en fin de séance.'],
+  [/extension-poignets/, 'Extenseurs des avant-bras (dessus)', 'Avant-bras posés, paumes vers le bas, poignets dans le vide.', 'Monte le dos de la main vers le plafond, pause, redescends lentement.', 'Prendre trop lourd.', 'Très utile pour l’équilibre et la santé des coudes.'],
+  [/pronation|supination-halt/, 'Rotateurs de l’avant-bras', 'Avant-bras posé, haltère tenu par une extrémité.', 'Tourne la main d’un côté puis de l’autre, lentement.', 'Bouger le coude.', 'Très léger, 12 à 15 reps par sens.'],
+  [/fermier/, 'Avant-bras, trapèzes, gainage', 'Une charge lourde dans chaque main, épaules basses, buste droit.', 'Marche à petits pas pendant 20 à 40 secondes sans te pencher.', 'Se balancer, laisser les épaules partir vers l’avant.', 'Note les secondes dans les reps.'],
+  [/suspension-a/, 'Force de préhension, avant-bras', 'Mains sur la barre, largeur d’épaules.', 'Reste suspendu, épaules actives, en serrant fort la barre.', 'Relâcher complètement les épaules.', 'Vise 3 × 30 secondes, puis ajoute du temps ou du lest.'],
+  [/enrouleur|pince|disques/, 'Avant-bras et poigne', 'Debout, bras fixes.', 'Enroule la corde, écrase la pince ou tiens les disques, puis relâche lentement.', 'Aller vite, compenser avec les épaules.', '2 à 3 séries en fin de séance suffisent.'],
+  [/marteau/, 'Brachial, avant-bras, biceps', 'Prise neutre (pouces vers le haut), coudes près du corps.', 'Monte sans tourner le poignet, serre, descends en 2 à 3 secondes.', 'Balancer le buste, avancer les coudes.', 'C’est lui qui épaissit le bras.'],
+  [/curl-(barre-prise-)?inverse|zottman/, 'Avant-bras, brachial', 'Paumes vers le bas, coudes fixes. Zottman : monte paumes vers le haut, tourne, descends paumes vers le bas.', 'Monte en gardant les poignets droits, descends lentement.', 'Poignets cassés, trop lourd.', '10 à 15 reps.'],
+  [/curl-incline/, 'Biceps (longue portion, en étirement)', 'Banc à 45-60°, bras qui pendent derrière le buste.', 'Monte sans avancer les coudes, descends jusqu’à bras tendus en 3 secondes.', 'Avancer les épaules, raccourcir en bas.', 'Prends plus léger que d’habitude : l’étirement fait le travail.'],
+  [/pupitre|araignee|concentre/, 'Biceps (courte portion)', 'Bras calé sur le support ou la cuisse.', 'Monte en serrant, descends presque bras tendu en contrôlant.', 'Décoller le coude, lâcher la descente.', 'N’étends pas brutalement en bas : le coude n’aime pas.'],
+  [/bayesian/, 'Biceps (longue portion)', 'Dos à la poulie basse, bras légèrement derrière toi.', 'Plie le coude sans l’avancer, serre, retour lent jusqu’à l’étirement.', 'Laisser l’épaule partir vers l’avant.', '10 à 15 reps par bras.'],
+  [/curl/, 'Biceps, brachial', 'Debout ou assis, coudes près du corps, épaules basses.', 'Monte en tournant les paumes vers le haut, serre 1 seconde, descends en 2 à 3 secondes jusqu’à bras tendus.', 'Donner de l’élan avec le dos, avancer les coudes, demi-reps.', 'Dos contre un mur : tu verras tout de suite si tu trichais.'],
+  [/nuque/, 'Triceps (longue portion, la plus grosse)', 'Bras au-dessus de la tête, coudes vers l’avant, gainé.', 'Descends derrière la tête jusqu’à l’étirement, puis tends sans bouger les coudes.', 'Coudes qui s’ouvrent, se cambrer.', 'Le meilleur choix si tu ne fais qu’un exercice de triceps.'],
+  [/barre-au-front/, 'Triceps', 'Allongé, bras légèrement inclinés vers l’arrière de la tête.', 'Plie les coudes pour descendre vers le front ou juste derrière, puis tends.', 'Coudes qui s’écartent, en faire un développé.', 'Descendre derrière la tête est souvent plus doux pour les coudes.'],
+  [/kickback/, 'Triceps (contraction)', 'Buste penché, bras le long du corps, coude haut.', 'Tends le bras vers l’arrière, serre 1 seconde, reviens.', 'Balancer, baisser le coude.', 'Léger et propre.'],
+  [/extension-triceps/, 'Triceps', 'Debout face à la poulie, coudes collés au corps, épaules basses.', 'Tends les bras vers le bas (avec la corde, écarte les mains en fin de mouvement), serre, remonte jusqu’à 90° ou un peu plus.', 'Coudes qui avancent, s’appuyer de tout son poids.', '10 à 15 reps, proche de l’échec sans danger.'],
+  [/relev/, 'Abdos (surtout la partie basse), fléchisseurs de hanche', 'Suspendu ou en appui, épaules basses.', 'Enroule le bassin vers le haut, pas seulement les jambes, puis redescends sans élan.', 'Se balancer, ne lever que les cuisses.', 'Genoux pliés d’abord, jambes tendues ensuite.'],
+  [/crunch|sit-up|v-ups/, 'Abdominaux', 'Bas du dos stable. À la poulie : à genoux, corde près de la tête.', 'Enroule la colonne, côtes vers le bassin, souffle, serre, puis déroule lentement. Crunch inversé : c’est le bassin qui vient vers les côtes.', 'Tirer sur la nuque, plier les hanches au lieu d’enrouler.', 'Charge progressivement : les abdos grossissent comme les autres muscles.'],
+  [/roue|dragon/, 'Abdos en gainage dynamique', 'Bassin rentré, abdos serrés. Roue : à genoux.', 'Avance (ou descends) lentement sans cambrer, puis reviens en tirant avec les abdos.', 'Bas du dos qui se creuse.', 'Arrête-toi juste avant de perdre la position.'],
+  [/gainage-lateral|flexions-laterales/, 'Obliques', 'Corps aligné ; en flexion, un haltère d’un seul côté.', 'Gainage : hanches hautes et tiens. Flexion : penche-toi sur le côté puis redresse-toi avec les obliques.', 'Bassin qui tombe, tourner le buste.', 'Même travail des deux côtés.'],
+  [/gainage|hollow/, 'Abdos profonds', 'Coudes sous les épaules, bassin rentré. Hollow : dos collé au sol, jambes et épaules décollées.', 'Serre abdos et fessiers et respire calmement.', 'Fesses en l’air ou bas du dos creusé.', 'Mieux vaut 30 secondes très serré que 2 minutes mou.'],
+  [/pallof/, 'Gainage anti-rotation', 'De profil à la poulie, mains devant la poitrine.', 'Tends les bras devant toi sans laisser le buste tourner, tiens 2 secondes, reviens.', 'Laisser tourner les hanches.', '10 à 12 reps par côté.'],
+  [/woodchop|twist|rotation-du-buste/, 'Obliques', 'Gainé, pieds stables.', 'Tourne le buste avec les abdos, pas avec les bras, retour contrôlé.', 'Aller vite, forcer dans le bas du dos.', 'Charge modérée, 12 à 15 reps.'],
+  [/mountain/, 'Abdos, cardio', 'Position de pompe, mains sous les épaules.', 'Ramène un genou vers la poitrine, puis l’autre, sans lever les fesses.', 'Rebondir, bassin haut.', '20 à 40 secondes.']
+];
+const techOf = id => { const e = exById(id); if (!e || e.muscle === 'cardio') return null; const f = n => TECH.find(t => t[0].test(n)); return f(slug(e.name)) || (/^b_/.test(id) && f(id.slice(2))) || null; };
+function techHtml(id) {
+  const t = techOf(id); if (!t) return ''; const row = (l, v) => `<div class="tk"><b>${l}</b><span>${esc(v)}</span></div>`;
+  return row('Muscles', t[1]) + row('Placement', t[2]) + row('Mouvement', t[3]) + row('À éviter', t[4]) + row('Astuce', t[5]);
+}
+function altsOf(id) {
+  const e = exById(id); if (!e || !SLOTS[e.muscle]) return [];
+  const n = slug(e.name), slot = SLOTS[e.muscle].find(s => s.re.test(n)); if (!slot) return favEx(e.muscle, [id]).slice(0, 4);
+  const pool = slot.def.map(bid).concat(favEx(e.muscle), BUILTIN.filter(b => b.muscle === e.muscle).map(b => b.id));
+  const c = Array.from(new Set(pool)).filter(i => i !== id && exById(i) && slot.re.test(exSlug(i)));
+  // d'abord un matériel différent, c'est ce qu'on cherche quand une machine est prise
+  return c.filter(i => exById(i).equip !== e.equip).concat(c.filter(i => exById(i).equip === e.equip)).slice(0, 4);
 }
 // Décision du jour : repos, ou quelle séance et comment l'adapter
 function dayPlan() {
@@ -2434,7 +2627,7 @@ function dayPlan() {
   else if (streak >= 3) rest = { title: 'Jour de repos conseillé', why: `${streak} jours d’entraînement d’affilée : tes articulations et ton système nerveux ont besoin d’une pause pour que tu progresses.` };
   else if (tired) rest = { title: 'Repos ou séance légère', why: 'Tu t’es noté fatigué à ta dernière séance. Un jour off te fera revenir plus fort.' };
   else if (best && best.minR < .6 && best.r < .75) rest = { title: 'Repos conseillé', why: 'Les muscles de toutes tes séances ne sont pas encore récupérés.' };
-  const plan = best ? tailor(best, byK) : genSession(need.filter(n => n.pct >= .85).sort((a, b) => (b.def * (b.prio ? 1.6 : 1)) - (a.def * (a.prio ? 1.6 : 1))).slice(0, 2).map(n => n.k));
+  const plan = best ? tailor(best, byK) : genSession(need.filter(n => n.pct >= .85 && n.k !== 'avantbras').sort((a, b) => (b.def * (b.prio ? 1.6 : 1)) - (a.def * (a.prio ? 1.6 : 1))).slice(0, 2).map(n => n.k));
   const why = [];
   if (best) { why.push(best.r >= .97 ? 'muscles récupérés' : `muscles récupérés à ${Math.round(best.r * 100)} %`); why.push(best.last ? (best.days < 1 ? 'faite aujourd’hui' : `pas faite depuis ${Math.floor(best.days)} j`) : 'jamais faite'); }
   if (rest) return Object.assign(base, { kind: 'rest', rest, plan, why });
@@ -2458,7 +2651,7 @@ function tailor(sc, byK) {
     if (has.length) { const it = has[has.length - 1]; it.sets = (it.sets || 3) + 1; notes.push(`+1 série sur ${exName(it.exId)} (${MUSCLE_L[pm]} en priorité : ${fmtN(n.done)}/${n.tgt} séries cette semaine)`); }
     else if (sc.ms.length <= 3) { const id = favEx(pm, items.map(i => i.exId))[0]; if (id) { items.push({ exId: id, sets: 3, reps: repsFor(pm, false), rest: 75, notes: 'Ajouté par le coach (muscle prioritaire)' }); notes.push(`+ ${exName(id)} (${MUSCLE_L[pm]} en priorité)`); } }
   });
-  let ups = 0, pl = 0; items.forEach(i => { const t = nextTarget(i); if (t && t.kind === 'up') ups++; if (t && t.kind === 'plateau') pl++; });
+  let ups = 0, pl = 0; items.forEach(i => { const t = todayTarget(i, byK); if (t && t.kind === 'up') ups++; if (t && t.kind === 'plateau') pl++; });
   if (ups) notes.unshift(`${plural(ups, 'exercice prêt', 'exercices prêts')} à monter en charge`);
   if (pl) notes.push(`${plural(pl, 'exercice en plateau', 'exercices en plateau')} : objectif +1 rep`);
   return { name: sc.t.name, templateId: sc.t.id, items, notes };
@@ -2466,7 +2659,8 @@ function tailor(sc, byK) {
 function startPlan(plan) {
   if (S.active) { askActive(() => startPlan(plan)); return; }
   S.active = { id: uid(), templateId: plan.templateId || null, name: plan.name, notes: '', startedAt: Date.now(), cur: 0, rest: null, exercises: plan.items.filter(i => exById(i.exId)).map(i => buildSessionExercise(i.exId, i)) };
-  S.active.exercises.forEach(x => { if (isCardio(x)) return; const t = nextTarget(x); if (!t) return; x.sets.forEach(s => { if (t.w > 0) s.w = String(t.w); s.r = String(t.r); }); x.sugDone = true; });
+  const by = Object.fromEntries(recovery().map(r => [r.k, r]));
+  S.active.exercises.forEach(x => { if (isCardio(x)) return; const t = todayTarget(x, by); if (!t) return; x.sets.forEach(s => { if (t.w > 0) s.w = String(t.w); s.r = String(t.r); }); x.sugDone = true; });
   Store.touchActive(true); closeModal(); stack = [{ v: 'workout' }]; render(); appScroll(0); wakeLock();
   toast('Séance sur mesure prête : charges et reps pré-remplies');
 }
@@ -2488,33 +2682,64 @@ function recoveryBody(rec) { const col = {}; rec.forEach(r => { if (!r.none) col
 
 // ===================== Max, le coach =====================
 const KB = [
-  [/epaule|deltoid|delto|carrure|large|largeur|v-shape|v shape/, '🏋️ **Épaules massives** : le deltoïde a 3 faisceaux. La *largeur* vient surtout du **latéral** (élévations latérales poulie/haltères/machine, 12-20 reps, 3-5 séries, 2-3×/semaine). L’avant est déjà bien sollicité par les développés ; l’**arrière** (face pull, oiseau, reverse pec deck) donne l’épaisseur et protège l’articulation. Vise **14-20 séries/semaine** au total sur l’épaule, réparties sur 2-3 séances. Astuce : contrôle la descente, coudes légèrement fléchis, monte jusqu’à l’horizontale, pas d’élan.'],
-  [/lateral|elevation/, 'Élévations latérales : buste légèrement penché vers l’avant, coude un peu fléchi qui mène le mouvement, monte jusqu’à hauteur d’épaule (pas plus), descente lente 2-3 s. La poulie garde la tension en bas : top en fin de séance. Charges légères, 12-20 reps, proche de l’échec (0-2 reps en réserve).'],
-  [/surcharge|progress|progresser|monter en charge|double progression/, '📈 **Surcharge progressive** : chaque semaine, fais un peu plus qu’avant. La méthode de l’appli = **double progression** : garde la même charge et ajoute des reps jusqu’au haut de la fourchette (ex. 12) à toutes les séries, puis monte la charge (+2 à 2,5 kg) et repars du bas (ex. 8). L’appli pré-remplit ces objectifs dans les séances sur mesure.'],
-  [/plateau|stagn|bloqu|progresse plus/, '🧱 **Plateau** : 1) vérifie sommeil et calories (souvent la vraie cause), 2) ajoute 1 série/semaine sur le muscle, 3) change de variante (haltères ↔ barre ↔ machine) pour 4-6 semaines, 4) si tu es épuisé, fais une semaine de **décharge** (−40 % de volume), puis repars.'],
-  [/deload|decharge|surentrain|overtrain/, '🔋 **Décharge** : toutes les 6-10 semaines (ou si les charges baissent 2 séances de suite et que tu es crevé), fais une semaine à ~50-60 % du volume habituel, mêmes exercices, sans aller à l’échec. Tu reviens plus fort.'],
-  [/rir|reserve|echec|failure|intensit/, '🎯 **RIR (reps en réserve)** : combien de reps tu aurais encore pu faire. Pour l’hypertrophie, vise **0-3 RIR** : les exercices d’isolation peuvent aller à l’échec, les gros polyarticulaires plutôt 1-2 RIR pour limiter la fatigue. Note-le dans l’appli après chaque série : le coach s’en sert pour la récup et les charges.'],
-  [/combien de series|volume|series par|nombre de series/, '📊 **Volume** : 10-20 séries « dures » par muscle et par semaine pour l’hypertrophie. Commence vers 10-12, monte si tu récupères bien. Les muscles prioritaires (épaules chez toi) peuvent aller vers 16-20. L’appli compte aussi les séries indirectes (un développé = un peu de triceps).'],
-  [/frequence|combien de fois|split|programme|ppl|push|full body|upper|haut.?bas/, '🗓️ **Fréquence** : chaque muscle **2×/semaine** donne de meilleurs résultats qu’1×. Avec 3 séances : full body ou haut/bas/full. Avec 4 : haut/bas ×2. Avec 5-6 : push/pull/legs. Tes séances Pecs/Triceps, Épaules/Dos, Biceps/Abdos marchent bien si tu ajoutes une séance **jambes** et que tu répètes le cycle.'],
-  [/repos entre|temps de repos|recuperer entre|pause entre/, '⏱️ **Repos entre séries** : 2-3 min sur les gros exercices (développés, tractions, squat), 1-2 min en isolation. Trop court = moins de reps = moins de progrès. Le minuteur de l’appli se règle par exercice.'],
-  [/jour de repos|repos|recup|courbature|doms|fatigu|sommeil|dormir/, '😴 **Récupération** : c’est là que le muscle grandit. Dors **7-9 h**, mange assez de protéines, reste actif (marche, mobilité) les jours off. Les courbatures ne sont pas un indicateur de progrès. Si tu es fatigué plusieurs jours, la séance sera mauvaise : mieux vaut un jour de repos. L’onglet Progression montre la récup estimée de chaque muscle.'],
-  [/proteine|whey|manger|nutrition|calorie|masse|bulk|prise de poids|diete|regime/, '🍗 **Nutrition (prise de muscle)** : protéines **1,6-2,2 g/kg/jour** réparties sur 3-5 repas ; léger surplus calorique (+200-300 kcal/j) pour prendre ~0,25-0,5 % du poids/semaine. Glucides autour de l’entraînement pour la performance. La whey est juste un aliment pratique, pas obligatoire.'],
-  [/seche|perdre|gras|cut|abdos visibles|maigrir/, '🔥 **Sèche** : déficit modéré (−300 à −500 kcal/j), protéines hautes (2-2,4 g/kg), **garde les charges lourdes** (c’est ce qui garde le muscle), réduis un peu le volume si la récup baisse. Cardio en complément (marche, vélo), pas à la place de la muscu.'],
-  [/creatine|complement|supplement|booster/, '💊 **Compléments** : la **créatine monohydrate** (3-5 g/jour, tous les jours, pas besoin de charge) est le complément le mieux prouvé pour la force et la masse. Caféine avant la séance si tu tolères. Le reste (BCAA, brûleurs…) est quasi inutile si tu manges assez de protéines.'],
-  [/echauff|warm/, '🔥 **Échauffement** : 5 min de cardio léger, puis sur le 1er gros exercice 2-3 séries de montée (50 % × 8-10, 70 % × 4-5, 85 % × 1-2) avant tes séries de travail. Pour les épaules : rotations externes à l’élastique/poulie légère.'],
-  [/douleur|mal|blessure|tendin|articul/, '⚠️ **Douleur** : une douleur vive ou articulaire n’est pas normale. Baisse la charge, change d’angle/variante sans douleur, et si ça persiste plus d’une semaine ou si c’est aigu, consulte un médecin ou un kiné. Pour les épaules : fais du face pull et des rotations externes, évite le développé derrière la nuque.'],
-  [/pec|poitrine|developpe couche|bench/, '🫁 **Pecs** : développé incliné (haut des pecs, très esthétique), développé couché, écartés poulie pour l’étirement. Omoplates serrées, pieds ancrés, barre qui descend sous les pecs. 10-16 séries/semaine.'],
-  [/dos|traction|rowing|tirage|lats|grand dorsal/, '🦅 **Dos** : la largeur vient des tirages verticaux/tractions (coudes vers les hanches), l’épaisseur des rowings. Tire avec les coudes, pas les mains ; amplitude complète. 12-20 séries/semaine. Un dos large + épaules larges = le V.'],
-  [/bras|biceps|curl/, '💪 **Biceps** : curl incliné (étirement maximal), curl barre EZ, curl marteau (brachial = bras plus épais). Pas d’élan, descente contrôlée. 8-14 séries/semaine, en comptant que les tirages les travaillent déjà.'],
-  [/triceps|extension|barre au front/, '🔱 **Triceps** = 2/3 du bras. La longue portion se travaille bras au-dessus de la tête (extension nuque poulie/haltère). Ajoute pushdown corde et barre au front. Les développés comptent déjà comme demi-séries.'],
-  [/jambe|squat|cuisse|quadri|ischio|fessier|mollet|leg/, '🦵 **Jambes** : squat ou presse (quadriceps), soulevé de terre roumain et leg curl (ischios), hip thrust (fessiers), mollets. Un physique équilibré passe par les jambes, et ça augmente l’hormone de croissance… surtout ça évite le look « poulet ». 12-16 séries/semaine.'],
-  [/abdo|gainage|core|ventre/, '🧱 **Abdos** : crunch à la poulie (chargé, 10-15 reps), relevés de jambes suspendu, roue abdominale. Ils se travaillent comme un muscle : surcharge progressive. Leur visibilité dépend surtout du taux de gras.'],
-  [/cardio|course|courir|velo|endurance/, '🏃 **Cardio et muscu** : 2-3 séances de cardio modéré par semaine améliorent la récup et le cœur sans gêner la prise de muscle. Évite le cardio intense juste avant une séance jambes. Marche quotidienne = top pour la sèche.'],
-  [/tempo|lent|negative|excentrique/, '🐢 **Tempo** : descente contrôlée (2-3 s), pas de rebond, montée explosive. La phase excentrique est très efficace pour l’hypertrophie. Pas besoin de super-lent : contrôle, c’est tout.'],
-  [/1rm|max|record|force max/, '🏆 **1RM estimé** : l’appli l’estime avec ta meilleure série (formule d’Epley). Pas besoin de tester ton max réel : progresser sur 5-10 reps fait monter ton 1RM.'],
-  [/hydrat|eau|boire/, '💧 Bois environ 30-40 ml/kg/jour, plus si tu transpires. Une déshydratation de 2 % suffit à baisser tes performances.'],
-  [/alcool|fumer|cigarette/, '🍺 L’alcool réduit la synthèse des protéines et le sommeil profond : limite-le, surtout le soir après une séance.']
+  ['epaules?|deltoides?|delto|carrure|elargir|en v|v shape', '**Épaules massives** : le deltoïde a 3 faisceaux.\n• **Latéral** = la largeur : élévations latérales, 12-20 reps, 2-3 fois par semaine.\n• **Arrière** = l’épaisseur et la santé de l’épaule : face pull, oiseau, reverse pec deck.\n• **Avant** : déjà bien travaillé par tes développés.\nVise 14 à 20 séries par semaine en tout, avec au moins la moitié pour le latéral et l’arrière.'],
+  ['arriere d epaules?|arriere epaules?|deltoide posterieur|posterieurs?', '**Arrière d’épaule** : souvent oublié, et c’est lui qui donne l’effet 3D de profil. Reverse pec deck, face pull, oiseau à la poulie, rowing coudes ouverts. 12-20 reps, léger, sans élan, 6 à 10 séries par semaine. Pense à pousser les mains loin sur les côtés.'],
+  ['avant ?bras|avb|poignets?|poigne|grip|prehension', '**Avant-bras** : 3 choses à travailler.\n• Dessous : curl poignets, 15-20 reps.\n• Dessus : extension poignets et curl inversé.\n• Poigne : marche du fermier, suspension à la barre.\n4 à 8 séries par semaine en fin de séance suffisent, car les tirages les travaillent déjà. Évite les sangles sur tes séries légères.'],
+  ['surcharge progressive|progresser|monter en charge|double progression|augmenter (la|les|mes) (charge|poids)', '**Surcharge progressive** : fais un tout petit peu plus au fil des séances. Même charge et plus de reps jusqu’au haut de la fourchette, puis +2 à 2,5 kg et tu repars du bas. Je calcule ça pour chaque exercice.'],
+  ['plateaux?|stagne|stagnation|stagner|bloque|progresse (plus|pas)', '**Tu stagnes ?** Dans l’ordre :\n1) sommeil et calories, c’est la cause la plus fréquente ;\n2) repose-toi 2-3 min sur les gros exercices ;\n3) ajoute 1 à 2 séries par semaine sur le muscle ;\n4) change de variante pendant 6 semaines ;\n5) si tu es cramé, fais une semaine légère.'],
+  ['deload|decharge|surentrainement|surentraine|semaine legere', '**Semaine légère** : toutes les 6 à 10 semaines, ou quand plusieurs charges baissent et que tu es fatigué. Garde les mêmes exercices, fais la moitié des séries et reste loin de l’échec. Tu repars plus fort ensuite.'],
+  ['rir|en reserve|echec|a fond', '**Reps en réserve (RIR)** : combien de reps tu aurais encore pu faire. Pour prendre du muscle, finis tes séries avec **0 à 3 en réserve**. Échec possible en isolation, garde 1-2 reps sur squat, soulevé de terre et développés. Note-le après chaque série, je m’en sers pour ta récup et tes charges.'],
+  ['combien de series|nombre de series|volume ideal|trop de series', '**Volume** : 10 à 20 séries par muscle et par semaine pour la plupart des gens. Commence vers 10-12 et n’ajoute que si tu récupères bien et que tu progresses. Au-delà de 8-10 séries du même muscle dans une séance, mieux vaut répartir sur 2 jours.'],
+  ['combien de rep\\w*|nombre de rep\\w*|series longues|series courtes|fourchette', '**Répétitions** : le muscle se construit de 5 à 30 reps si tu finis proche de l’échec. En pratique : 5-10 sur les gros exercices, 10-20 en isolation. Pour la force pure : 1-6 reps lourdes.'],
+  ['frequence|combien de fois|combien de seances|split|ppl|push pull|full body|haut bas|half body', '**Organisation** : travaille chaque muscle **2 fois par semaine**.\n• 2-3 séances : full body\n• 4 séances : haut / bas ×2\n• 5-6 séances : push / pull / jambes\nDis-moi « fais-moi un programme sur 4 jours » et je te le construis.'],
+  ['temps de repos|repos entre|entre (les|mes|chaque) series|pause entre', '**Repos entre séries** : 2 à 3 min sur les gros exercices, 1 à 1 min 30 en isolation. Trop court, tu fais moins de reps et donc moins de progrès. Pressé ? Alterne deux muscles opposés, par exemple biceps et triceps.'],
+  ['courbatures?|doms', '**Courbatures** : normales après un exercice nouveau ou une grosse séance, avec un pic vers 24-72 h. Ce n’est pas un signe de progrès. Bouge doucement, dors, mange. Tu peux t’entraîner si c’est léger et que ça passe à l’échauffement. Si c’est extrême avec des urines foncées, consulte vite.'],
+  ['jours? de repos|repos|recuperation|recuperer', '**Un bon jour de repos** : 7 à 9 h de sommeil, tes protéines comme d’habitude, de l’eau, 30 min de marche et un peu de mobilité. Pas besoin de rester allongé. Le muscle se construit entre les séances.'],
+  ['sommeil|dormir|dors|nuit|insomnie|sieste', '**Sommeil** : 7 à 9 h, et plutôt 8 à 10 h si tu es ado. C’est ton meilleur booster. Heure régulière, chambre fraîche et noire, pas de caféine après 14-15 h, écrans loin du lit. Une seule mauvaise nuit ? Entraîne-toi quand même, un peu plus léger.'],
+  ['proteines?|prots?|whey|shaker', '**Protéines** : 1,6 à 2,2 g par kilo de poids et par jour, sur 3 à 5 repas. Poulet, œufs, poisson, fromage blanc, skyr, tofu, lentilles… La whey est juste pratique : une dose fait environ 20-25 g. Donne-moi ton poids et je te calcule ça.'],
+  ['prise de masse|prendre (du|de la) (poids|masse|muscle)|bulk|grossir|calories?|surplus|maintenance', '**Prise de muscle** : petit surplus de 200 à 300 kcal par jour, soit environ +0,25 à 0,5 % de ton poids par semaine. Plus vite, c’est surtout du gras. Protéines à chaque repas, glucides autour de la séance, et des bonnes graisses.'],
+  ['seche|secher|maigrir|perdre (du|de la|le)|gras|deficit|bide|cut', '**Sèche** : déficit modéré de 300 à 500 kcal par jour, protéines vers 2 g/kg, et garde tes charges lourdes pour conserver le muscle. Vise 0,5 à 1 % de ton poids par semaine maximum. On ne choisit pas où on perd le gras. Si tu es encore en pleine croissance, évite les régimes sans avis médical.'],
+  ['glucides?|riz|pates|feculents?|sucres?', '**Glucides** : le carburant de tes séances. Riz, pâtes, avoine, pommes de terre, fruits. Mets-en surtout avant et après l’entraînement. Ils ne font pas grossir tout seuls, c’est le total de calories qui compte.'],
+  ['lipides?|graisses?|huile|omega', '**Lipides** : environ 0,8 à 1 g par kilo et par jour, utiles pour les hormones. Huile d’olive, avocat, noix, œufs, poissons gras 2 fois par semaine.'],
+  ['avant (la|ma|une) seance|pre workout|preworkout|manger avant|a jeun', '**Avant la séance** : un repas avec glucides et protéines 2 à 3 h avant, ou une banane et un yaourt 45 min avant. À jeun c’est possible si tu te sens bien, mais tu seras souvent un peu moins fort.'],
+  ['apres (la|ma|une) seance|post workout|manger apres|fenetre', '**Après la séance** : un repas avec 25 à 40 g de protéines et des glucides dans les 2-3 heures. Pas besoin de courir sur ton shaker, c’est le total de la journée qui compte.'],
+  ['creatine', '**Créatine monohydrate** : 3 à 5 g par jour, tous les jours, à l’heure que tu veux. C’est le complément le mieux prouvé pour la force et le muscle. Pas besoin de phase de charge. Elle peut faire prendre 1 à 2 kg d’eau dans le muscle, c’est normal. Mineur ou problème de reins : demande d’abord à un médecin.'],
+  ['cafeine|cafe|booster|energisante|monster|red ?bull', '**Caféine** : 2 à 3 mg par kilo environ 45 min avant peuvent aider la performance (un café en apporte environ 80 à 100 mg). Évite l’après-midi tard, et évite les boosters surdosés. Si tu es ado, limite-toi vraiment.'],
+  ['complements?|supplements?|bcaa|bruleurs?|multivitamines?|vitamines?|magnesium|gainer', '**Compléments** : créatine, whey si tu manques de protéines, vitamine D en hiver si tu en manques. BCAA et brûleurs de graisse : garde ton argent. L’entraînement, l’alimentation et le sommeil font presque tout.'],
+  ['dopage|steroides?|anabolisants?|testosterone|trt|sarms?|roids?|piqure', '**Dopage** : je ne t’aiderai pas à en prendre. Cœur, foie, fertilité, moral, production d’hormones coupée : les risques sont réels, et encore plus jeune. Les produits du marché noir sont souvent faux. Tu as des années de progrès naturel devant toi.'],
+  ['echauffements?|echauffer|m echauffe|chauffer', '**Échauffement** : 3 à 5 min de cardio léger, puis des séries de montée sur ton premier exercice : 50 % × 8, 70 % × 5, 85 % × 2, sans te fatiguer. Pour les épaules, ajoute 15 rotations externes légères. Dis-moi « échauffement développé couché » et je te donne tes charges.'],
+  ['etirements?|etirer|souplesse|mobilite|stretching', '**Étirements** : évite les longs étirements passifs juste avant de soulever lourd. Fais de la mobilité dynamique avant, et des étirements de 30 à 60 s après ou un autre jour. Les exercices en grande amplitude assouplissent aussi.'],
+  ['douleurs?|mal|blessures?|blesse|tendinites?|pince|craque', '**Douleur** : sépare la brûlure musculaire (normale) d’une douleur vive ou dans l’articulation (pas normale). Arrête cet exercice, essaie une variante plus légère et sans douleur, et baisse le volume une semaine. Si ça dure plus de 1-2 semaines, si ça gonfle, si tu perds de la force ou si c’est violent : médecin ou kiné. Dis-moi où tu as mal et je peux te faire une séance qui l’évite.'],
+  ['pecs?|pectoraux|poitrine|torse', '**Pecs** : un développé incliné (haut des pecs), un développé à plat, un écarté pour l’étirement. 10 à 16 séries par semaine. Omoplates serrées, amplitude complète. Le haut est souvent en retard : commence par l’incliné.'],
+  ['dos|dorsaux|grand dorsal|trapezes?|lats', '**Dos** : tirages verticaux et tractions pour la largeur, rowings pour l’épaisseur. 12 à 18 séries par semaine. Tire avec les coudes, laisse l’omoplate s’étirer à chaque rep. Dos large et épaules larges = le V.'],
+  ['bras|biceps?', '**Biceps** : un curl classique, un curl en étirement (incliné ou bayesian), un curl marteau pour l’épaisseur. 8 à 14 séries par semaine, en comptant que tes tirages aident déjà. Mais pour de gros bras, pense surtout aux triceps.'],
+  ['triceps?', '**Triceps** : c’est environ les deux tiers du bras. Un exercice bras au-dessus de la tête (longue portion) et un à la poulie. 8 à 14 séries par semaine, tes développés comptent à moitié.'],
+  ['jambes?|cuisses?|quadri\\w*|ischio\\w*|fessiers?|mollets?', '**Jambes** : squat ou presse, soulevé de terre roumain, leg curl, leg extension, mollets. 10 à 16 séries par semaine. Un grand haut du corps sur des petites jambes, ça se voit !'],
+  ['abdos?|abdominaux|six pack|tablettes?|ventre plat|obliques?', '**Abdos** : crunch à la poulie chargé, relevés de jambes, gainage. 6 à 12 séries par semaine, 10 à 20 reps. On les voit surtout quand le taux de gras baisse : aucun exercice ne fait fondre le ventre localement.'],
+  ['cardio|courir|course|footing|endurance|velo|hiit', '**Cardio** : 2 à 3 fois 20-40 min par semaine, à une allure où tu peux parler, c’est bon pour le cœur et la récup, sans gêner le muscle. Fais-le après la muscu ou un autre jour. Les courses intenses fatiguent les jambes, j’en tiens compte dans ta récup.'],
+  ['tempo|excentrique|negatives?|lentement|vitesse', '**Tempo** : descente contrôlée de 2 à 3 secondes, montée franche, pas de rebond. Inutile de faire super lent.'],
+  ['respir\\w*|souffler|souffle', '**Respiration** : inspire en descendant, souffle en poussant. Sur les séries lourdes, inspire, gaine-toi, passe le point dur, puis souffle. Évite les longues apnées si tu as de la tension.'],
+  ['superset|dropset|drop set|rest pause|degressive|bi ?set|techniques? d intensification', '**Techniques d’intensité** :\n• Superset : deux exercices enchaînés, idéal pour gagner du temps.\n• Drop set : tu baisses la charge de 20-30 % et tu continues.\n• Rest-pause : 15 s de pause puis quelques reps.\nUtilise-les sur la dernière série d’isolation, pas partout.'],
+  ['connexion|mind muscle|sens (pas|rien)|ressens', '**Tu ne sens pas le muscle ?** Baisse la charge de 20 %, descends en 3 secondes, pause 1 seconde contracté, et pense au coude plutôt qu’à la main. Une série légère d’isolation avant peut aider.'],
+  ['ceinture|gants|sangles?|straps|magnesie|genouilleres?|chaussures?|materiel', '**Matériel** : chaussures à semelle plate et dure pour les jambes. Ceinture utile sur squat et soulevé lourds, pas avant. Sangles quand ta poigne lâche avant ton dos. Le reste est optionnel.'],
+  ['machines?|poids libres?|barre ou halteres?|halteres? ou', '**Machines ou poids libres ?** Les deux construisent du muscle. Les poids libres demandent plus de stabilité, les machines permettent d’aller proche de l’échec en sécurité. Un mélange des deux est idéal.'],
+  ['debutant|debuter|commencer la muscu|je commence|par ou commencer', '**Pour débuter** : 3 séances full body par semaine, 5-6 exercices, 2-3 séries de 8-12 reps avec 2-3 reps en réserve. Apprends les gestes, note tout ici, et ajoute un peu chaque semaine. La première année est la plus rentable.'],
+  ['combien de temps|resultats?|en combien|voir des', '**Les résultats** : la force monte en 2-4 semaines, tu vois des changements vers 8-12 semaines, les autres vers 4-6 mois. Débutant, compte environ 0,5 à 1 kg de muscle par mois dans de bonnes conditions, puis ça ralentit. Prends une photo par mois.'],
+  ['motivation|motive|flemme|pas envie|decourage\\w*|abandonner', '**Flemme ?** Fais un deal : juste l’échauffement et le premier exercice. Neuf fois sur dix tu finis la séance. Et sinon, une séance de 25 minutes compte quand même. Dis-moi « séance de 25 min » et je te la prépare.'],
+  ['alcool|biere|cuite|soiree', '**Alcool** : il abîme le sommeil et freine la récupération. Un verre de temps en temps ne ruine rien, une grosse soirée oui, sur 1 à 3 jours. Évite juste après une séance.'],
+  ['eau|boire|hydrat\\w*|deshydrat\\w*', '**Hydratation** : environ 30 à 40 ml par kilo et par jour, plus quand tu transpires. Urines claires = c’est bon. Une petite déshydratation suffit à perdre des reps.'],
+  ['fumer|cigarettes?|clope|vape|puff|cannabis|joint', '**Fumer** : ça réduit ton souffle et ta récupération. Même diminuer aide. Tabac Info Service (39 89) accompagne gratuitement si tu veux arrêter.'],
+  ['ado|adolescent|croissance|grandir|taille|quel age|mineur', '**Muscu et croissance** : bien faite, la muscu n’arrête pas la croissance. À l’ado : technique d’abord, 6-15 reps, pas de max sans encadrement, bien manger et dormir 8-10 h.'],
+  ['femme|fille|copine|regles|cycle', '**Femmes et muscu** : mêmes principes, mêmes exercices. Prendre du muscle ne rend pas « trop musclée », ça prend des années. Pendant le cycle, adapte selon les sensations, il n’y a pas de règle obligatoire.'],
+  ['malade|fievre|rhume|grippe|creve', '**Malade ?** Fièvre, toux grasse ou courbatures générales : repos complet. Simple nez qui coule : séance légère possible. Reprends à 70 % et remonte en une semaine.'],
+  ['arret|reprise|reprendre|vacances|perdu', '**Reprise après une pause** : tu perds très peu en 2 semaines. Reprends à 70-80 % de tes charges avec moins de séries, et la mémoire musculaire fait revenir le reste vite.'],
+  ['posture|dos rond|bureau|mal de dos', '**Posture** : rowings, face pulls, gainage, et surtout bouger toutes les 45 min. Il n’y a pas de posture parfaite, le problème est de rester figé. Un mal de dos qui descend dans la jambe ou qui dure : consulte.'],
+  ['genetique|insertion|ectomorphe|endomorphe|mesomorphe|morphotype|hardgainer', '**Génétique** : elle joue sur la forme et la vitesse, pas sur le fait de progresser. Les morphotypes ne servent pas à grand-chose. Si tu ne prends pas de poids, tu ne manges simplement pas encore assez.'],
+  ['imc|taux de gras|masse grasse|balance|me peser', '**Suivi du corps** : pèse-toi 3 matins par semaine et regarde la moyenne. Ajoute une photo par mois et ton tour de taille. L’IMC est peu parlant quand on est musclé.'],
+  ['hypertrophie|comment (on )?(construire|prendre|gagner) du muscle|construire du muscle', '**Construire du muscle** : de la tension (séries proches de l’échec), assez de volume (10-20 séries), un peu plus chaque mois, assez de protéines et du sommeil. Tout le reste est du détail.'],
+  ['force pure|devenir fort|powerlifting|sbd', '**Force** : 1 à 6 reps lourdes sur squat, couché, soulevé et militaire, 3 à 5 min de repos, 2 à 3 fois par semaine, puis des exercices d’assistance en 8-12. Change ton objectif en « Force » dans Profil → Coach et j’adapte tout.']
 ];
+const kbFind = s => { let best = null, sc = 0; KB.forEach(([re, t]) => { const m = s.match(new RegExp('\\b(?:' + re + ')\\b', 'g')); if (!m) return; const v = Array.from(new Set(m)).reduce((a, x) => a + x.length, 0); if (v > sc) { sc = v; best = t; } }); return best; };
 const MASCOT_TIPS = ['Pose-moi une question sur ta séance, tes charges, la récup ou la nutrition.', 'Astuce : note tes reps en réserve, je règle mieux tes charges.', 'Tes épaules sont en priorité : je rajoute des élévations latérales quand il le faut.'];
 function mascot(sz, mood) {
   const s = sz || 44;
@@ -2528,10 +2753,11 @@ function mascot(sz, mood) {
 const CH = { log: (() => { try { return JSON.parse(localStorage.getItem('fonte-coach') || '[]'); } catch (e) { return []; } })(), busy: false, ai: null };
 function chSave() { try { localStorage.setItem('fonte-coach', JSON.stringify(CH.log.slice(-40))); } catch (e) {} }
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
-function chMsgHtml(m) { return `<div class="cm ${m.me ? 'me' : 'bot'}">${m.me ? '' : `<span class="cm-av">${mascot(26)}</span>`}<div class="cm-b">${md(m.t)}${m.act ? `<button class="btn sm primary" style="margin-top:8px" data-a="${m.act.a}"${m.act.q ? ` data-q="${esc(m.act.q)}"` : ''}>${esc(m.act.l)}</button>` : ''}</div></div>`; }
-const CHIPS = ['Séance du jour ?', 'Ma récup', 'Mes épaules', 'Volume de la semaine', 'Mes prochaines charges', 'Je stagne', 'Nutrition prise de muscle', 'Fais-moi une séance épaules'];
+const actHtml = (m, cls) => (m.act ? `<button class="btn sm primary ${cls || ''}" style="margin-top:8px" data-a="${m.act.a}"${m.act.q ? ` data-q="${esc(m.act.q)}"` : ''}>${esc(m.act.l)}</button>` : '') + (m.act2 ? `<button class="btn sm ${cls || ''}" style="margin-top:8px" data-a="${m.act2.a}" data-q="${esc(m.act2.q || '')}">${esc(m.act2.l)}</button>` : '');
+function chMsgHtml(m) { return `<div class="cm ${m.me ? 'me' : 'bot'}">${m.me ? '' : `<span class="cm-av">${mascot(26)}</span>`}<div class="cm-b">${md(m.t)}${actHtml(m)}</div></div>`; }
+const CHIPS = ['Séance du jour ?', 'Ma récup', 'Séance pecs triceps de 45 min', 'Comment faire un face pull ?', 'Programme sur 4 jours', 'Mes prochaines charges', 'Volume de la semaine', 'Exercices arrière d’épaule', 'Mon bilan', 'Je stagne'];
 function coachOpen(q) {
-  modal(`<div class="coach-sheet"><div class="coach-hd">${mascot(42)}<div class="grow"><h2 style="margin:0">Max, ton coach</h2><div class="xs muted">${CH.ai === false ? 'Connaît ton historique et la muscu' : 'Connaît ton historique, la muscu et la nutrition'}</div></div><button class="icon-btn sm" data-a="coach-clear" aria-label="Effacer la conversation">${I.trash}</button></div>
+  modal(`<div class="coach-sheet"><div class="coach-hd">${mascot(42)}<div class="grow"><h2 style="margin:0">Max, ton coach</h2><div class="xs muted">${'Séances sur mesure, technique, récup, nutrition'}</div></div><button class="icon-btn sm" data-a="coach-clear" aria-label="Effacer la conversation">${I.trash}</button></div>
   <div class="coach-log" id="coach-log">${CH.log.length ? CH.log.map(chMsgHtml).join('') : chMsgHtml({ t: `Salut${S.settings.name ? ' ' + S.settings.name : ''} ! Je suis Max 👋 Je connais toutes tes séances. Objectif : **${(GOALS.find(g => g[0] === goalOf()) || GOALS[0])[1]}**, priorité **${prioOf().map(k => MUSCLE_L[k]).join(', ') || 'aucune'}**. Demande-moi ce que tu veux.` })}</div>
   <div class="coach-chips">${CHIPS.map(c => `<button class="chip" data-a="coach-ask" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <form class="coach-in" data-a="noop" onsubmit="return false"><input class="input" id="coach-q" placeholder="Pose ta question…" autocomplete="off" enterkeyhint="send"><button class="btn primary" type="button" data-a="coach-send" aria-label="Envoyer">${I.next}</button></form></div>`);
@@ -2555,7 +2781,7 @@ async function chType(m) {
     if (++k % 2 === 0) { const near = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 90; if (near) lg.scrollTop = lg.scrollHeight; }
     await wait(step);
   }
-  b.innerHTML = md(m.t) + (m.act ? `<button class="btn sm primary cm-act" style="margin-top:8px" data-a="${m.act.a}"${m.act.q ? ` data-q="${esc(m.act.q)}"` : ''}>${esc(m.act.l)}</button>` : '');
+  b.innerHTML = md(m.t) + actHtml(m, 'cm-act');
   lg.scrollTop = lg.scrollHeight;
 }
 const THINK = ['Max réfléchit…', 'Max regarde tes séances…', 'Max analyse ta récup…', 'Max prépare sa réponse…'];
@@ -2573,14 +2799,15 @@ async function coachAsk(q) {
   if (Date.now() - t0 < minT) await wait(minT - (Date.now() - t0));
   clearInterval(rot);
   const ty = $('#coach-typing'); if (ty) ty.remove();
-  await chType(out ? { t: out, act: ans.act } : { t: ans.t, act: ans.act });
+  await chType(out ? { t: out, act: ans.act } : { t: ans.t, act: ans.act, act2: ans.act2 });
   CH.busy = false; if (send) send.disabled = false;
 }
-async function coachAI(q, local) {
+async function coachAI(q, local, again) {
   const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 30000);
   try {
     const hist = CH.log.slice(-9, -1).map(m => ({ role: m.me ? 'user' : 'assistant', content: m.t }));
-    const r = await fetch('/api/coach', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, history: hist, context: coachContext(), hint: local.t }), signal: ctrl.signal });
+    const r = await fetch('/api/coach', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ((SBd.ses && SBd.ses.access_token) || '') }, body: JSON.stringify({ q, history: hist, context: coachContext(), hint: local.t }), signal: ctrl.signal });
+    if (r.status === 401 && !again && SBd.ses && SBd.ses.refresh_token && await sbRefresh()) return coachAI(q, local, true);
     if (r.status === 404 || r.status === 501 || r.status === 503 || r.status === 405) { CH.ai = false; return null; }
     if (!r.ok) return null;
     const j = await r.json(); CH.ai = true; return j && j.text ? j.text : null;
@@ -2596,58 +2823,224 @@ function coachContext() {
   lines.push('Exercices (1RM estimé, prochain objectif): ' + Array.from(ids).slice(0, 25).map(id => { const h = exerciseHistory(id); if (!h.length || isCardioEx(exById(id))) return ''; const b = bests(h), t = nextTarget({ exId: id }); return `${exName(id)} 1RM≈${Math.round(b.e1)}kg max ${fmtN(b.w)}kg${t ? ' → ' + fmtN(t.w) + 'kg×' + t.r + ' (' + t.kind + ')' : ''}`; }).filter(Boolean).join(' ; '));
   return lines.join('\n').slice(0, 9000);
 }
-function findEx(q) {
-  const s = slug(q); let best = null, bl = 0;
-  const pool = new Set(); S.workouts.forEach(w => w.exercises.forEach(x => pool.add(x.exId)));
-  Array.from(pool).concat(BUILTIN.map(b => b.id)).forEach(id => { const e = exById(id); if (!e) return; const n = slug(e.name); if (n.length > 4 && s.includes(n) && n.length > bl) { best = id; bl = n.length; } });
-  return best;
+// ===================== Comprendre la question =====================
+CH.ctx = {};
+const plain = q => slug(q).replace(/-/g, ' ');
+const pick1 = a => a[Math.floor(Math.random() * a.length)];
+const MUS_RE = { pecs: 'pecs?|pectoraux|poitrine|torse', dos: 'dos|dorsaux|dorsal|trapezes?', epaules: 'epaules?|deltoides?', biceps: 'biceps?', triceps: 'triceps?', jambes: 'jambes?|cuisses?|quadri\\w*|ischio\\w*|fessiers?|mollets?|legs?|bas du corps', abdos: 'abdos?|abdominaux|obliques?', avantbras: 'avant ?bras|poignets?|grip' };
+const MUS_GRP = [['haut du corps|upper', ['pecs', 'dos', 'epaules', 'biceps', 'triceps']], ['full ?body|corps entier|tout le corps|corps complet', ['pecs', 'dos', 'jambes', 'epaules', 'abdos']], ['push', ['pecs', 'epaules', 'triceps']], ['pull', ['dos', 'biceps']]];
+function musclesIn(s) {
+  const out = []; MUS_GRP.forEach(([re, ms]) => { if (new RegExp('\\b(' + re + ')\\b').test(s)) out.push(...ms); });
+  const at = []; Object.entries(MUS_RE).forEach(([k, re]) => { const m = s.match(new RegExp('\\b(' + re + ')\\b')); if (m) at.push([m.index, k]); });
+  const arm = s.replace(/avant ?bras/g, '').match(/\bbras\b/); if (arm) at.push([arm.index, 'biceps'], [arm.index + .5, 'triceps']);
+  return Array.from(new Set(out.concat(at.sort((a, b) => a[0] - b[0]).map(x => x[1]))));
+}
+function minutesIn(s) {
+  let m;
+  if (/\b(trois|3) quarts? d ?heure/.test(s)) return 45; if (/\bquart d ?heure/.test(s)) return 15;
+  if (/\b(une |1 )?heures? et demie?/.test(s) && !/\b[2-9] heures? et demi/.test(s)) return 90;
+  if (/\bdemi e? ?heure|\bdemie? heure/.test(s)) return 30;
+  if ((m = s.match(/\b(\d) ?(?:h|heures?) ?(\d\d)?\b/))) return +m[1] * 60 + (+m[2] || 0);
+  if (/\bune? (petite |bonne )?heure\b/.test(s)) return 60;
+  if ((m = s.match(/\b(\d{2,3}) ?(?:min\w*|mn|m)\b/))) return +m[1];
+  return null;
+}
+// Lit une demande de séance : muscles, muscles à éviter, temps, matériel, intensité
+function parseSession(s) {
+  const o = { avoid: [], eq: null, light: /\b(leger|legere|tranquille|cool|fatigue|creve|creves|recup active)\b/.test(s), rear: /\barriere/.test(s), min: minutesIn(s) }, pain = [];
+  let rest = s.replace(/\b(?:sans|pas de|pas d|pas les|pas le|evite|eviter|sauf|enleve|retire)\s+(?:(?:faire|toucher|de|les|le|la|l|mes|mon|ma|aux?)\s+)*([a-z]+(?: bras)?)/g, (all, w) => { const ms = musclesIn(w); if (ms.length) { o.avoid.push(...ms); return ' '; } return all; });
+  rest = rest.replace(/\b(?:mal|douleur|douleurs|blesse|blessure|gene|tendinite)\s+(?:(?:au|aux|a|l|la|le|les|du|de|des|mon|ma)\s+)*([a-z]+(?: bras)?)/g, (all, w) => { const z = { epaule: ['epaules', 'pecs'], epaules: ['epaules', 'pecs'], coude: ['triceps', 'biceps'], coudes: ['triceps', 'biceps'], genou: ['jambes'], genoux: ['jambes'], poignet: ['avantbras'], poignets: ['avantbras'], dos: ['dos', 'jambes'], cheville: ['jambes'], hanche: ['jambes'] }[w] || musclesIn(w); if (z.length) { o.avoid.push(...z); pain.push(w); return ' '; } return all; });
+  o.pain = pain; o.ms = musclesIn(rest).filter(m => !o.avoid.includes(m)); if (o.rear && !o.ms.includes('epaules')) o.ms.push('epaules');
+  const home = /\b(a la maison|chez moi|sans materiel|sans rien|poids du corps|sans machines? ni)\b/.test(rest), only = /\b(avec|que|juste|uniquement|seulement|j ai)\b/.test(rest), eq = new Set(); o.home = home;
+  if (/halteres?/.test(rest) && (only || home)) eq.add('halteres'); if (/\bbarre\b/.test(rest) && only) eq.add('barre'); if (/poulies?/.test(rest) && only) eq.add('poulies'); if (/\bmachines?\b/.test(rest) && only && !/sans machine/.test(rest)) eq.add('machine');
+  if (home || eq.size) { if (home || eq.has('halteres')) eq.add('pdc'); o.eq = eq; } else if (/sans (les |la )?(machines?)/.test(rest)) o.eq = new Set(['halteres', 'barre', 'poulies', 'pdc']); else if (/sans (la |les )?barres?/.test(rest)) o.eq = new Set(['halteres', 'machine', 'poulies', 'pdc']);
+  return o;
+}
+// Durée habituelle de tes séances (médiane des 10 dernières), en minutes
+function usualMin() {
+  const d = sortedWorkouts().slice(0, 10).map(w => (w.duration || 0) / 60).filter(m => m >= 15 && m <= 150).sort((a, b) => a - b);
+  return d.length >= 3 ? Math.max(30, Math.min(90, Math.round(d[Math.floor(d.length / 2)] / 5) * 5)) : 60;
+}
+const EX_ALIAS = [['bench|dev(?:eloppe)? couche|\\bdc\\b', 'Développé couché'], ['deadlift|\\bsdt\\b|souleve de terre', 'Soulevé de terre'], ['\\brdl\\b|souleve roumain', 'Soulevé de terre roumain'], ['\\bohp\\b|militaire', 'Développé militaire'], ['developpe epaules?', 'Développé épaules aux haltères'], ['developpe incline|incline haltere', 'Développé incliné aux haltères'], ['pull ?ups?|tractions?', 'Tractions pronation'], ['chin ?ups?', 'Tractions supination'], ['push ?ups?', 'Pompes'], ['lat pull ?down|tirage vertical|tirage poitrine', 'Tirage vertical prise large'], ['tirage horizontal|seated row', 'Tirage horizontal neutre'], ['rowings?|row', 'Rowing barre'], ['lateral raises?|elevations? lat\\w*|laterales', 'Élévations latérales'], ['elevations? front\\w*', 'Élévations frontales'], ['oiseaux?|rear delt fly', 'Oiseau aux haltères'], ['reverse pec|reverse fly|butterfly inverse|pec deck inverse', 'Reverse pec deck'], ['facepull', 'Face pull'], ['butterfly|peck deck', 'Pec deck'], ['ecartes?', 'Écarté poulie vis-à-vis'], ['leg press|presse', 'Presse à cuisses'], ['leg extensions?', 'Leg extension'], ['leg curls?', 'Leg curl assis'], ['fentes?|lunges?', 'Fentes marchées'], ['bulgares?|bulgarian', 'Fentes bulgares'], ['hip ?thrusts?', 'Hip thrust'], ['hammer|marteau', 'Curl marteau'], ['skull ?crushers?|barre front', 'Barre au front'], ['push ?down|triceps? (?:a la )?corde', 'Extension triceps à la corde'], ['extension nuque|overhead extension', 'Extension nuque à la poulie'], ['curl (?:au )?pupitre|preacher', 'Curl pupitre barre EZ'], ['bayesian', 'Curl unilatéral à la poulie (bayesian)'], ['curl poignets?', 'Curl poignets aux haltères'], ['extensions? poignets?', 'Extension poignets aux haltères'], ['curl', 'Curl haltères'], ['farmer\\w*|marche fermier', 'Marche du fermier'], ['dead hang|suspension barre', 'Suspension à la barre (secondes)'], ['planche|plank|gainage', 'Gainage (secondes)'], ['releves? (?:de )?jambes', 'Relevé de jambes suspendu'], ['ab wheel|roue', 'Roue abdominale'], ['shrugs?|haussements?', 'Shrugs aux haltères'], ['dips?', 'Dips (buste penché)'], ['squats?', 'Squat'], ['kick ?back', 'Kickback haltère'], ['arnold', 'Arnold press'], ['crunchs?', 'Crunch']];
+const EX_STOP = new Set('a au aux la le les l de du des d un une en et ou sur the vis'.split(' '));
+const exToks = s => plain(s).split(' ').filter(t => t && !EX_STOP.has(t)).map(t => t.length > 3 ? t.replace(/[sx]$/, '') : t);
+function near(a, b) { // tolère une faute de frappe
+  if (a === b) return true; if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } else if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+function findExs(q) {
+  const qt = exToks(q), s = plain(q), done = new Set(); S.workouts.forEach(w => w.exercises.forEach(x => done.add(x.exId)));
+  const full = []; allExercises().forEach(e => { if (e.muscle === 'cardio') return; const nt = exToks(e.name); if (!nt.length || !nt.every(t => qt.some(k => near(k, t)))) return; const p = Math.min(...nt.map(t => qt.findIndex(k => near(k, t)))); full.push({ id: e.id, n: nt.length, len: nt.join('').length, d: done.has(e.id), p, nt }); });
+  full.sort((a, b) => b.n - a.n || b.d - a.d || b.len - a.len);
+  const keep = []; full.forEach(f => { if (!keep.some(k => f.nt.every(t => k.nt.some(z => near(z, t))))) keep.push(f); });
+  if (keep.length && keep[0].n >= 2) return keep.sort((a, b) => a.p - b.p).map(k => k.id);
+  const al = []; let left = s; EX_ALIAS.forEach(([re, n]) => { const m = left.match(new RegExp('\\b(?:' + re + ')\\b')); if (!m) return; const id = bid(n); if (exById(id)) { al.push([s.indexOf(m[0]), id]); left = left.replace(m[0], ' '); } });
+  if (al.length) return Array.from(new Set(al.sort((a, b) => a[0] - b[0]).map(a => a[1])));
+  return keep.map(k => k.id);
+}
+const planLines = plan => { const by = Object.fromEntries(recovery().map(r => [r.k, r])); return plan.items.map(i => { const t = todayTarget(i, by); return `• **${exName(i.exId)}** : ${i.sets} × ${i.reps || '8-12'}${t && t.w ? `, vise **${fmtN(t.w)} kg × ${t.r}**` : ''}`; }).join('\n'); };
+const packPlan = p => JSON.stringify({ name: p.name, items: p.items.map(i => ({ exId: i.exId, sets: i.sets, reps: i.reps, rest: i.rest, notes: i.notes || '' })) });
+function sessionAnswer(o, p, lead) {
+  const asked = o.ms.length, min = o.min || usualMin();
+  if (!asked) { // muscles les plus en retard parmi ceux qui sont prêts
+    const c = p.rec.filter(r => r.k !== 'avantbras' && !o.avoid.includes(r.k)).sort((a, b) => (b.pct + b.def * (b.prio ? 1.6 : 1)) - (a.pct + a.def * (a.prio ? 1.6 : 1)));
+    o.ms = c.slice(0, min <= 35 ? 2 : 3).map(r => r.k);
+  }
+  const plan = buildSession(Object.assign({}, o, { min }));
+  if (!plan.items.length) return { strict: true, t: 'Avec ces contraintes je ne trouve aucun exercice. Change le matériel ou les muscles et je recommence.' };
+  CH.ctx = { opt: Object.assign({}, o, { min }), topic: 'plan' };
+  const why = []; if (!asked) why.push('J’ai pris les muscles les plus prêts et les plus en retard cette semaine.'); if (!o.min) why.push(S.workouts.length >= 3 ? `Durée calée sur ton habitude (${min} min), donne-moi un autre temps si besoin.` : `Je suis parti sur ${min} min, donne-moi ton temps si besoin.`);
+  if (o.light) why.push('Version légère : garde 3-4 reps en réserve.'); if (o.pain && o.pain.length) why.push('J’évite la zone douloureuse. Si un exercice fait mal, arrête-le, et consulte si ça dure.');
+  plan.notes.forEach(n => why.push(n + '.'));
+  return { strict: true, t: `${lead || 'Voilà ta séance sur mesure'} : **${plan.name}**, environ **${plan.est} min**\n${planLines(plan)}${why.length ? '\n\n' + why.join('\n') : ''}${lead ? '' : '\n\nTu peux me dire « plus court », « ajoute des abdos », « sans barre » ou « plus léger ».'}`, act: { a: 'coach-start', l: 'Lancer cette séance', q: packPlan(plan) }, act2: { a: 'coach-save', l: 'Garder dans mes séances', q: packPlan(plan) } };
+}
+const SPLITS = {
+  1: [['Full body', ['jambes', 'pecs', 'dos', 'epaules', 'abdos']]], 2: [['Full body A', ['jambes', 'pecs', 'dos', 'epaules']], ['Full body B', ['dos', 'jambes', 'epaules', 'biceps', 'triceps']]],
+  3: [['Pecs / Épaules / Triceps', ['pecs', 'epaules', 'triceps']], ['Dos / Biceps / Abdos', ['dos', 'biceps', 'abdos']], ['Jambes / Épaules', ['jambes', 'epaules']]],
+  4: [['Haut A', ['pecs', 'dos', 'epaules', 'triceps']], ['Bas A', ['jambes', 'abdos']], ['Haut B', ['dos', 'epaules', 'pecs', 'biceps']], ['Bas B', ['jambes', 'avantbras']]],
+  5: [['Pecs / Épaules / Triceps', ['pecs', 'epaules', 'triceps']], ['Dos / Biceps / Abdos', ['dos', 'biceps', 'abdos']], ['Jambes', ['jambes']], ['Haut du corps', ['epaules', 'dos', 'pecs']], ['Bras / Épaules', ['epaules', 'biceps', 'triceps']]],
+  6: [['Push A', ['pecs', 'epaules', 'triceps']], ['Pull A', ['dos', 'biceps', 'abdos']], ['Jambes A', ['jambes']], ['Push B', ['epaules', 'pecs', 'triceps']], ['Pull B', ['dos', 'biceps', 'avantbras']], ['Jambes B', ['jambes', 'abdos']]]
+};
+const WDAYS = { 1: ['Lundi'], 2: ['Lundi', 'Jeudi'], 3: ['Lundi', 'Mercredi', 'Vendredi'], 4: ['Lundi', 'Mardi', 'Jeudi', 'Vendredi'], 5: ['Lundi', 'Mardi', 'Mercredi', 'Vendredi', 'Samedi'], 6: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'] };
+function programAnswer(s, o) {
+  const m = s.match(/\b([1-7]) ?(?:jours?|seances?|fois|x)\b/) || s.match(/\bsur ([1-7])\b/), n = Math.max(1, Math.min(6, m ? +m[1] : (S.settings.weekGoal || 3))), min = o.min || usualMin();
+  const plans = SPLITS[n].map(([name, ms]) => Object.assign(buildSession({ ms, min, eq: o.eq, avoid: o.avoid, fresh: true }), { name })).filter(p => p.items.length);
+  return { strict: true, t: `**Programme sur ${plural(n, 'jour')}**, environ ${min} min par séance :\n` + plans.map((p, i) => `\n**${WDAYS[n][i]} : ${p.name}**\n` + p.items.map(x => `• ${exName(x.exId)} ${x.sets} × ${x.reps}`).join('\n')).join('\n') + `\n\nGarde-le 8 à 12 semaines, je m’occupe de faire monter les charges.${m ? '' : ' Tu veux un autre nombre de jours ? Dis « programme sur 4 jours ».'}`, act: { a: 'coach-saveprog', l: `Ajouter ces ${plans.length > 1 ? plans.length + ' séances' : 'exercices en séance'}`, q: JSON.stringify(plans.map(p => JSON.parse(packPlan(p)))) } };
+}
+function exPerf(id) {
+  const h = exerciseHistory(id).filter(x => x.sets.some(z => (z.r || 0) > 0)); if (!h.length) return '';
+  const b = bests(h), t = todayTarget({ exId: id }), l = h[h.length - 1], f = h[0], gain = h.length > 1 && f.best1 ? Math.round((l.best1 - f.best1) / f.best1 * 100) : null;
+  return `**Chez toi** : ${plural(h.length, 'séance')}${b.w ? `, meilleure charge **${fmtKg(b.w)}**, 1RM estimé **${fmtKg(Math.round(b.e1 * 2) / 2)}**` : ''}${gain != null ? ` (${gain >= 0 ? '+' : ''}${gain} % depuis le début)` : ''}.\nDernière fois : ${l.sets.map(z => setLabel(z)).join(', ')}.` + (t ? `\nProchain objectif : **${t.w ? fmtN(t.w) + ' kg × ' : ''}${t.r}${t.w ? '' : ' reps'}**. ${t.why}.` : '');
+}
+function exAnswer(id, s) {
+  const e = exById(id), t = techOf(id), n = exName(id), has = re => re.test(s), h = exerciseHistory(id).length; CH.ctx = { ex: id, topic: 'ex' };
+  const act = h ? { a: 'coach-ex', l: 'Voir la courbe', q: id } : null;
+  const swap = () => { const a = altsOf(id); return a.length ? 'Pour remplacer **' + n + '** :\n' + a.map(i => `• ${exName(i)} (${EQUIP_L[exById(i).equip].toLowerCase()})`).join('\n') : ''; };
+  if (has(/echauff/)) return { t: warmupTxt(id), act };
+  if (has(/remplac|alternative|a la place|autre exercice|machine (est )?prise|equivalent|variante/) && swap()) return { t: swap() + '\nMême type de mouvement, donc garde les mêmes séries et reps. Repars plus léger : les charges ne sont pas comparables.', act };
+  if (t && has(/erreur|eviter|pas faire|mal faire/)) return { t: `**${n}**, à éviter : ${t[4]}\n**Astuce** : ${t[5]}`, act };
+  if (t && has(/quels? muscles?|travaille quoi|sert a quoi|cible|muscles? (travailles|sollicites)/)) return { t: `**${n}** travaille : ${t[1]}.`, act };
+  if (has(/respir|souffl/)) return { t: `**${n}** : inspire pendant la descente (ou le retour), souffle pendant l’effort. Si c’est lourd, bloque l’air juste le temps de passer le point dur.`, act };
+  if (has(/combien de (series|rep\w*)|series|repetitions/)) { const c = isCompound(id); return { t: `**${n}** : **${c ? '3 à 4' : '2 à 4'} séries de ${repsFor(e.muscle, c, id)}**, ${c ? '2 à 3 min' : '1 min à 1 min 30'} de repos, en gardant ${c ? '1 à 2 reps' : '0 à 1 rep'} en réserve.`, act }; }
+  if (has(/combien|charge|poids|objectif|progress|record|1rm|perf|courbe|ou j en suis|monter/)) return { t: exPerf(id) || `Tu n’as pas encore fait **${n}** ici. Prends une charge avec laquelle tu pourrais faire 3 reps de plus que prévu, valide tes séries, et je calcule la suite.`, act, strict: !!h };
+  if (!t) return { t: `**${n}** (${MUSCLE_L[e.muscle]}). Je n’ai pas de fiche technique pour cet exercice.${exPerf(id) ? '\n\n' + exPerf(id) : ''}`, act };
+  const c = isCompound(id), pf = exPerf(id);
+  return { t: `**${n}**\n**Muscles** : ${t[1]}.\n\n**Placement** : ${t[2]}\n\n**Mouvement** : ${t[3]}\n\n**À éviter** : ${t[4]}\n\n**Astuce** : ${t[5]}\n\n**Dose** : ${c ? 3 : 2}-4 séries de ${repsFor(e.muscle, c, id)}.${pf ? '\n\n' + pf : ''}`, act };
+}
+function warmupTxt(id) {
+  const t = todayTarget({ exId: id }), n = exName(id); if (!t || !t.w) return `**Échauffement ${n}** : 1 série très légère de 15 reps, puis 2 séries de montée (environ 50 % puis 75 % de ta charge), sans te fatiguer.`;
+  const e = exById(id), st = e.equip === 'halteres' ? 2 : 2.5, r = p => Math.max(st, Math.round(t.w * p / st) * st);
+  return `**Échauffement ${n}** (objectif ${fmtN(t.w)} kg) :\n• ${fmtN(r(.4))} kg × 10\n• ${fmtN(r(.6))} kg × 6\n• ${fmtN(r(.8))} kg × 3\nRepos 1 min entre chaque, puis tes vraies séries.`;
+}
+function musclePlanAnswer(m, p, rear) {
+  const slots = (rear ? [SLOTS.epaules[2], SLOTS.epaules[4]] : SLOTS[m]), seen = new Set(), L = [], fav = favEx(m);
+  slots.forEach(sl => { const pool = fav.concat(sl.def.map(bid)), ids = Array.from(new Set(pool)).filter(i => exById(i) && !seen.has(i) && sl.re.test(exSlug(i))).slice(0, 2); ids.forEach(i => seen.add(i)); if (ids.length) L.push('• ' + ids.map(i => exName(i)).join(' ou ')); });
+  if (rear) BUILTIN.filter(e => isRearId(e.id) && !seen.has(e.id)).slice(0, 4).forEach(e => L.push('• ' + e.name));
+  const r = p.byK[m]; CH.ctx = { topic: 'muscle', m, rear };
+  return { t: `**${rear ? 'Arrière d’épaule' : MUSCLE_L[m]}**, les meilleurs exercices, un par ligne :\n${L.join('\n')}\n\nChoisis-en 2 à 4, ${repsFor(m, false)} reps en isolation.${r && !r.none ? ` Cette semaine tu en es à **${fmtN(r.done)}/${r.tgt} séries**.` : ''}\nDemande-moi « comment faire » avec un nom pour la technique.` };
+}
+const JOKES = ['Pourquoi les squelettes ne font pas de muscu ? Ils n’ont pas le cran… ni les muscles.', 'Mon meilleur ami m’a dit de lever le pied. J’ai fait des mollets.', 'Le lundi, les pecs. C’est écrit dans la Constitution.', 'Un haltère entre dans un bar. Le barman : « Vous avez l’air chargé. »'];
+function smallTalk(s, p) {
+  const nm = S.settings.name ? ' ' + S.settings.name : '', has = re => re.test(s), short = s.split(' ').length <= 7;
+  const today = p.kind === 'rest' ? 'Aujourd’hui je te conseille plutôt le repos.' : `Aujourd’hui je te vois bien sur **${p.plan.name}**.`;
+  if (short && has(/^(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|slt|cc|bjr|re)\b/)) return pick1([`Salut${nm} ! En forme ?`, `Hello${nm} ! Content de te voir.`, `Yo${nm} !`]) + ' ' + today;
+  if (has(/^(et toi|ca va|cv|comment (ca va|vas tu|tu vas)|tu vas bien|quoi de neuf|la forme)\b/) && short) return `Toujours chaud, je n’ai pas de courbatures, c’est l’avantage. Et toi, tu te sens comment ? ${today}`;
+  if (short && has(/^(ca va|je vais|oui)? ?(bien|super|nickel|tranquille|au top|la peche|en forme|impec\w*)\b/)) return `Parfait, on en profite. ${today}`;
+  if (has(/\b(merci|thanks|mrc|thx)\b/) && short) return pick1(['Avec plaisir !', 'De rien, c’est toi qui fais le boulot.', 'Toujours là pour ça.']);
+  if (short && has(/^(ok|okay|d accord|dac|ca marche|parfait|cool|nice|top|super|genial|lol|mdr|haha|ptdr)\b/)) return pick1(['Allez, on y va quand tu veux.', 'Ça marche ! Autre chose ?', 'Je reste dans le coin.']);
+  if (short && has(/\b(bye|au revoir|a plus|a demain|bonne nuit|ciao|a bientot)\b/)) return pick1([`À bientôt${nm} ! Dors bien, c’est là que ça pousse.`, `À plus${nm} ! Bois de l’eau.`]);
+  if (has(/\b(qui es tu|tu es qui|t es qui|ton nom|tu t appelles|tu es une? (ia|robot|humain)|t es une? (ia|robot|humain)|c est quoi max)\b/)) return 'Moi c’est **Max**, le coach intégré à ton appli. Je ne suis pas humain : je lis tes séances, je calcule ta récup et tes charges, et je connais la muscu, la nutrition et le sommeil. Pour un souci de santé, vois un pro.';
+  if (has(/\b(que (sais|peux) tu|tu (sais|peux) faire quoi|qu est ce que tu (sais|peux)|a quoi tu sers|aide moi$|^aide$)/)) return 'Tu peux me demander :\n• « Une séance pecs triceps de 45 min avec haltères »\n• « Un programme sur 4 jours »\n• « Comment faire un face pull ? »\n• « Je peux faire dos aujourd’hui ? »\n• « Par quoi remplacer le squat ? »\n• « Je pèse 75 kg, combien de protéines ? »\n• « 80 kg x 6, ça fait quel max ? »';
+  if (has(/\b(blague|fais moi rire|drole)\b/)) return pick1(JOKES);
+  if (has(/\b(t es|tu es) (nul|con|bete|debile|naze|mauvais|inutile)\b|\bferme la\b/)) return 'Aïe. Dis-moi ce qui n’allait pas dans ma réponse et je reprends, ou reformule en citant le muscle ou l’exercice.';
+  if (has(/\b(t es|tu es) (le meilleur|trop fort|genial|top|cool|un bon)\b|je t aime/)) return 'Merci, ça fait plaisir ! Mais les barres, c’est toi qui les soulèves.';
+  if (has(/\bje suis (trop |tres |super )?(fatigue|creve|mort|epuise|ko|claque)\w*/)) return `Ça arrive. Si c’est juste une petite nuit, fais une séance courte et légère. Si ça dure plusieurs jours, prends un vrai repos.${p.kind === 'rest' ? ' Et vu tes dernières séances, le repos me paraît le bon choix aujourd’hui.' : ' Dis « séance légère de 30 min » et je te la prépare.'}`;
+  if (has(/\b(triste|deprime|stresse|stress|angoisse|ca va pas|pas bien|mal dans ma peau|mauvaise journee)\b/)) return 'Désolé que ce soit dur en ce moment. Bouger un peu peut aider, même une marche de 20 minutes, sans objectif de perf. Et parles-en à quelqu’un de confiance, ou à un médecin si ça dure. Tu veux me raconter, ou qu’on parle d’autre chose ?';
+  if (has(/\b(je suis (trop )?(maigre|gros|grosse|moche|nul|nulle|petit|faible))\b/)) return `Tout le monde part de quelque part, et tu es déjà en train de t’y mettre${S.workouts.length ? ` : ${plural(S.workouts.length, 'séance')} au compteur` : ''}. Compare-toi à toi d’il y a trois mois, pas aux autres. Tu veux travailler quoi en premier ?`;
+  if (short && has(/\b(pr|record) (battu|explose)|j ai (reussi|battu|explose)|j ai fini ma seance|seance finie/)) return 'Énorme, bravo ! Mange, bois, dors, et on remet ça.';
+  return null;
+}
+function urgentTalk(s) {
+  if (/suicid|envie de mourir|me tuer|en finir|me faire du mal/.test(s)) return 'Ce que tu dis est important, et je ne suis qu’un coach de muscu, pas la bonne aide pour ça. Appelle le **3114** (gratuit, 24 h/24, confidentiel en France), ou le **112** si tu es en danger maintenant. Parles-en aussi à quelqu’un près de toi, tout de suite si possible.';
+  if (/(douleur|mal|serre\w*|oppress\w*)( \w+){0,3} (poitrine|thorax|coeur)|malaise|evanoui|perdu connaissance|bras gauche (engourdi|qui)/.test(s) && !/courbatur/.test(s)) return '**Arrête l’effort maintenant.** Une douleur ou une oppression dans la poitrine, un malaise ou un essoufflement anormal, c’est une urgence : appelle le **15** ou le **112**. Ne reprends pas avant d’avoir vu un médecin.';
+  if (/me faire vomir|arreter de manger|plus manger du tout|\b[3-8]00 (kcal|calories) par jour/.test(s)) return 'Là je ne vais pas t’aider à faire ça, c’est dangereux et ça détruit le muscle. Si la nourriture te prend la tête, parles-en à un médecin ou à **Anorexie Boulimie Info Écoute : 09 69 325 900**. Tu n’as pas à gérer ça tout seul.';
+  return null;
 }
 function localAnswer(q) {
-  const s = slug(q).replace(/-/g, ' '), p = dayPlan(); ui.dayPlan = p;
-  const has = re => re.test(s);
-  // Générer une séance
-  const gen = has(/(fais|cree|genere|donne|propose|construis).*(seance|programme|entrainement)/) || has(/seance (pour|de|des) /);
-  if (gen) {
-    const ms = STRENGTH.map(([k]) => k).filter(k => new RegExp({ pecs: 'pec|poitrine', dos: 'dos', epaules: 'epaule', biceps: 'bicep|bras', triceps: 'tricep|bras', jambes: 'jambe|cuisse|squat|leg|fessier', abdos: 'abdo' }[k]).test(s));
-    const plan = ms.length ? genSession(ms.slice(0, 3)) : (p.plan);
-    ui.chatPlan = plan;
-    return { strict: true, t: `Voilà ta séance **${plan.name}** :\n` + plan.items.map(i => { const t = nextTarget(i); return `• ${exName(i.exId)} — ${i.sets}×${i.reps || '8-12'}${t && t.w ? ` · objectif ${fmtN(t.w)} kg × ${t.r}` : ''}`; }).join('\n') + '\nCharges et reps seront pré-remplies selon ton historique.', act: { a: 'coach-start', l: 'Lancer cette séance' } };
+  const s = plain(q), p = dayPlan(), has = re => re.test(s), ctx = CH.ctx, words = s.split(' ').length; ui.dayPlan = p;
+  const hi = q.match(/^\s*(?:salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|slt|cc)\b[\s,!.]*(?:max\b)?[\s,!.]*(.{6,})$/i); if (hi) return localAnswer(hi[1]);
+  const urg = urgentTalk(s); if (urg) return { strict: true, t: urg };
+  // Petits calculs
+  let m;
+  if ((m = s.match(/\bje (?:pese|fais) (\d{2,3})(?: (\d))? ?(?:kg|kilos?)?\b/)) && has(/prot|manger|calorie|poids|pese/) && +m[1] >= 35 && +m[1] <= 220) { const w = +m[1]; return { strict: true, t: `Pour **${w} kg** :\n• Protéines : **${Math.round(w * 1.6)} à ${Math.round(w * 2.2)} g** par jour, soit ${Math.round(w * 1.8 / 4)} g sur 4 repas\n• Eau : environ ${fmtN(Math.round(w * .35) / 10)} L, plus quand tu transpires\n• Lipides : au moins ${Math.round(w * .8)} g\nLe reste de tes calories en glucides, surtout autour de tes séances.` }; }
+  if ((m = q.toLowerCase().replace(',', '.').match(/(\d+(?:\.\d+)?)\s*(?:kg)?\s*(?:x|×|\*|pour|fois|à|a)\s*(\d{1,2})\b(?!\s*(?:kg|min|h|jours|séances|seances))/)) && has(/max|1rm|rm\b|force|equivaut/)) { const w = +m[1], r = +m[2]; if (w > 0 && r > 0 && r <= 20) { const e = e1rm(w, r), f = n => fmtN(Math.round(e / (1 + n / 30) * 2) / 2); return { strict: true, t: `**${fmtN(w)} kg × ${r}** donne un 1RM estimé d’environ **${fmtN(Math.round(e * 2) / 2)} kg**.\n• 5 reps : ${f(5)} kg\n• 8 reps : ${f(8)} kg\n• 12 reps : ${f(12)} kg\nPlus tu fais de reps, moins l’estimation est précise.` }; } }
+  const opt = parseSession(s);
+  // Programme sur la semaine
+  if (has(/\bprogramme?s?\b|\bplanning\b/) && (has(/fais|cree|genere|donne|propose|construis|prepare|veux|besoin|sur \d|\d ?(jours?|seances?)/))) return programAnswer(s, opt);
+  // Séance sur mesure
+  const seanceW = has(/\b(seance|entrainement|training|workout|seances)\b/);
+  const gen = (has(/\b(fais|cree|genere|donne|propose|construis|prepare|concocte|veux|voudrais|aimerais|besoin|faudrait)\b/) && seanceW && !has(/combien|derniere/)) || (seanceW && (opt.ms.length || opt.min) && !has(/combien|derniere|avant (la|ma|une)|apres (la|ma|une)|pourquoi|hier/)) || (opt.min && opt.ms.length && !has(/combien|repos|cardio|courir/)) || (opt.min && has(/\bj ai (que |juste |seulement )?\d/) && !has(/repos/));
+  if (gen) return sessionAnswer(opt, p);
+  // Retouche de la séance qu'on vient de proposer
+  if (ctx.topic === 'plan' && words <= 12) {
+    const o = Object.assign({}, ctx.opt), add = has(/\b(ajoute|rajoute|plus de|avec des|aussi)\b/) && opt.ms.length; let ch = false;
+    if (has(/plus court|moins long|trop long|raccourci/)) { o.min = Math.max(20, o.min - 15); ch = true; } if (has(/plus long|trop court|rallonge/)) { o.min = Math.min(120, o.min + 15); ch = true; }
+    if (opt.min) { o.min = opt.min; ch = true; } if (add) { o.ms = Array.from(new Set(o.ms.concat(opt.ms))); ch = true; }
+    if (opt.avoid.length) { o.avoid = o.avoid.concat(opt.avoid); o.ms = o.ms.filter(x => !opt.avoid.includes(x)); ch = true; }
+    if (opt.eq) { o.eq = opt.eq; o.home = opt.home; ch = true; } if (opt.light) { o.light = true; ch = true; } if (has(/plus dur|plus intense|plus lourd/)) { o.light = false; o.min = Math.min(120, o.min + 10); ch = true; }
+    const bn = s.match(/\b(?:sans|enleve|retire|vire|supprime|remplace|pas de)\s+(.+)$/);
+    if (!ch && bn) { const bt = exToks(bn[1]).filter(t => !['stp', 'plait', 'merci'].includes(t)), ids = bt.length ? allExercises().filter(e => { const nt = exToks(e.name); return bt.every(t => nt.some(z => near(z, t))); }).map(e => e.id) : []; if (ids.length) { o.ban = (o.ban || []).concat(ids); ch = true; } }
+    if (ch) return sessionAnswer(o, p, 'C’est modifié');
   }
-  if (has(/seance du jour|aujourd|quoi faire|que faire|je fais quoi|pourquoi cette seance|on fait quoi|conseille/) && !has(/repos$|jour de repos/)) {
-    if (p.kind === 'rest') return { strict: true, t: `**${p.rest.title}** — ${p.rest.why}\nSi tu veux quand même t’entraîner, je te propose **${p.plan.name}** en version allégée.`, act: { a: 'brain-go', l: 'M’entraîner quand même' } };
-    return { strict: true, t: `Aujourd’hui : **${p.plan.name}**${p.why.length ? ' (' + p.why.join(', ') + ')' : ''}.\n` + (p.plan.notes.length ? 'Ajustements sur mesure :\n' + p.plan.notes.map(n => '• ' + n).join('\n') + '\n' : '') + p.plan.items.map(i => { const t = nextTarget(i); return `• ${exName(i.exId)} ${i.sets}×${i.reps || ''}${t && t.w ? ` → **${fmtN(t.w)} kg × ${t.r}**` : ''}`; }).join('\n'), act: { a: 'brain-go', l: 'Lancer sur mesure' } };
+  const st = smallTalk(s, p); if (st) return { t: st };
+  // Aujourd'hui, quel muscle ?
+  const how = has(/comment (on )?(faire|fait|bien|execut|realis)|technique|explique|execution|bien faire|montre|c est quoi|mouvement/);
+  if (opt.ms.length && !how && has(/\b(je peux|puis je|on peut|est ce que|pret|prets|recuper\w*|recup|aujourd|demain)\b/) && !has(/remplac/)) {
+    const tm = has(/demain/), vol = weekVolume(7);
+    return { strict: true, t: opt.ms.map(k => { const r = p.byK[k]; if (!r || r.none) return `**${MUSCLE_L[k]}** : jamais travaillé ici, vas-y tranquillement, 2-3 reps en réserve.`; let pc = r.pct; if (tm) pc = 1 - (1 - pc) * Math.exp(-24 / (TAU[k] || 24)); const c = capToday(Object.assign({}, r, { pct: pc }), vol[k]); return `**${MUSCLE_L[k]}** : ${tm ? 'demain, ' : ''}${Math.round(pc * 100)} % récupéré. ${c.t}.${r.ySets && !tm ? ` Hier : ${plural(r.ySets, 'série')}${r.yKg ? ', ' + fmtVol(r.yKg) : ''}.` : ''}`; }).join('\n') + '\nC’est une estimation : si tu te sens raide ou faible à l’échauffement, allège.' };
   }
-  if (has(/ma recup|recupere|recuperation|courbatur|pret/) && !has(/proteine/)) {
-    const r = p.rec.filter(x => !x.none);
-    return { strict: true, t: 'Récupération estimée :\n' + r.map(x => `• ${x.l} : **${Math.round(x.pct * 100)} %**${x.left > 1 ? ` (encore ~${Math.round(x.left)} h)` : ' ✅'}`).join('\n') + '\nJe tiens compte des séries faites, des reps en réserve et de ta forme notée.' };
+  if (has(/seance du jour|aujourd|quoi faire|que faire|je fais quoi|pourquoi cette seance|on fait quoi|conseille/) && !has(/jour de repos|repos$/)) {
+    if (p.kind === 'rest') return { strict: true, t: `**${p.rest.title}** : ${p.rest.why}\nSi tu veux quand même t’entraîner, je te propose **${p.plan.name}**.`, act: { a: 'brain-go', l: 'M’entraîner quand même' } };
+    return { strict: true, t: `Aujourd’hui : **${p.plan.name}**${p.why.length ? ' (' + p.why.join(', ') + ')' : ''}.\n` + (p.plan.notes.length ? p.plan.notes.map(n => '• ' + n).join('\n') + '\n\n' : '') + planLines(p.plan), act: { a: 'brain-go', l: 'Lancer sur mesure' } };
   }
-  if (has(/volume|combien de series|series cette semaine|semaine/) && !has(/proteine/)) {
-    return { strict: true, t: 'Séries des 7 derniers jours (directes + ½ indirectes) vs objectif :\n' + p.rec.map(x => `• ${x.l} : **${fmtN(x.done)}/${x.tgt}**${x.prio ? ' ⭐' : ''}${x.done >= x.tgt ? ' ✅' : ''}`).join('\n') + `\nObjectifs calculés pour « ${(GOALS.find(g => g[0] === goalOf()) || GOALS[0])[1]} », +6 séries sur tes muscles prioritaires.` };
+  if (has(/ma recup|mes? recup|ma fatigue|fatigue globale|ou en est ma|muscles? (prets?|recuperes?)/) || /^(recup|recuperation|fatigue)$/.test(s)) {
+    const vol = weekVolume(7), r = p.rec.filter(x => !x.none).sort((a, b) => b.pct - a.pct);
+    if (!r.length) return { strict: true, t: 'Je n’ai pas encore de séance pour calculer ta récup. Fais-en une et j’en reparle.' };
+    return { strict: true, t: '**Ce que tu peux faire aujourd’hui** :\n' + r.map(x => `• ${x.l} **${Math.round(x.pct * 100)} %** : ${capToday(x, vol[x.k]).t.replace(/^./, c => c.toLowerCase())}`).join('\n') + '\n\n**Global** : ' + globalTxt(globalLoad()) + '\nCalculé avec tes séries, tes charges et ta forme. C’est une estimation.' };
   }
-  if (has(/prochaine|charges|objectif|monter|combien je (mets|prends)|quel poids/)) {
-    const ids = new Set(); sortedWorkouts().slice(0, 12).forEach(w => w.exercises.forEach(x => ids.add(x.exId)));
-    const rows = Array.from(ids).map(id => [id, nextTarget({ exId: id })]).filter(r => r[1] && r[1].w).slice(0, 10);
-    if (rows.length) return { strict: true, t: 'Tes prochains objectifs :\n' + rows.map(([id, t]) => `• ${exName(id)} : **${fmtN(t.w)} kg × ${t.r}**${t.kind === 'up' ? ' ⬆️' : t.kind === 'deload' ? ' ⬇️' : t.kind === 'plateau' ? ' 🧱' : ''}`).join('\n') + '\n⬆️ = on monte, 🧱 = plateau, ⬇️ = on allège.' };
+  if (has(/\b(ma|la) derniere seance|hier\b/) && S.workouts.length) { const w = sortedWorkouts()[0]; return { strict: true, t: `Ta dernière séance : **${w.name}**, ${relDay(w.endedAt).toLowerCase()} (${fmtDur(w.duration)}, ${fmtVol(w.volume || 0)}).\n` + w.exercises.filter(x => x.sets.length).map(x => `• ${exName(x.exId, x.name)} : ${x.sets.map(z => setLabel(z)).join(', ')}`).join('\n') }; }
+  if (has(/combien de seances|nombre de seances|mon bilan|mes progres|bilan|mes stats/) && S.workouts.length && !has(/par semaine/)) {
+    const n = new Date(), M = monthStats(n.getFullYear(), n.getMonth()), st2 = weekStreak(), tr = coachData().trends.filter(x => x.slope > .05).sort((a, b) => b.slope - a.slope).slice(0, 3);
+    return { strict: true, t: `**Ton bilan**\n• ${plural(S.workouts.length, 'séance')} au total, ${M.n} ce mois-ci\n• ${fmtVol(M.vol)} soulevés ce mois-ci, ${plural(M.prs, 'record')}\n• Cette semaine : ${st2.cur}/${st2.g} séances\n• ${globalTxt(globalLoad())}` + (tr.length ? '\n\n**Ce qui monte le plus** :\n' + tr.map(x => `• ${exName(x.id)} : +${fmtN(Math.round(x.slope * 10) / 10)} kg par semaine sur ton 1RM estimé`).join('\n') : '') };
   }
-  const exId = findEx(q);
-  if (exId && !isCardioEx(exById(exId))) {
-    const h = exerciseHistory(exId);
-    if (h.length) { const b = bests(h), t = nextTarget({ exId }), f = h[0], l = h[h.length - 1];
-      const gain = f.best1 ? Math.round((l.best1 - f.best1) / f.best1 * 100) : 0;
-      return { t: `**${exName(exId)}** : ${plural(h.length, 'séance')}. Meilleure charge **${fmtKg(b.w)}**, 1RM estimé **${fmtKg(Math.round(b.e1 * 2) / 2)}** (${gain >= 0 ? '+' : ''}${gain} % depuis le début).\nDernière fois : ${l.sets.map(z => setLabel(z)).join(', ')}.` + (t ? `\nProchain objectif : **${fmtN(t.w)} kg × ${t.r}** — ${t.why}.` : ''), act: { a: 'coach-ex', l: 'Voir la courbe', q: exId } };
-    }
+  if (has(/volume (de|cette|sur)|mon volume|series (cette|de la) semaine|series j ai/)) return { strict: true, t: 'Tes séries sur 7 jours (les indirectes comptent en partie) :\n' + p.rec.filter(x => x.k !== 'avantbras' || x.done).map(x => `• ${x.l} : **${fmtN(x.done)}/${x.tgt}**${x.prio ? ' ⭐' : ''}${x.done >= x.tgt ? ' ✅' : ''}`).join('\n') + `\nObjectifs pour « ${(GOALS.find(g => g[0] === goalOf()) || GOALS[0])[1]} ».` };
+  // Exercice précis, ou suite de la conversation
+  const exs = findExs(q), asksList = has(/\b(exercices?|exos?|mouvements?)\b/);
+  if (exs.length >= 2 && has(/\b(ou|vs|versus|mieux|difference|entre)\b/)) { const [a, b] = exs; const ta = techOf(a), tb = techOf(b), l = (i, t) => `**${exName(i)}** (${EQUIP_L[exById(i).equip].toLowerCase()}) : ${t ? t[1] + '. ' + t[5] : MUSCLE_L[exById(i).muscle]}`; CH.ctx = { ex: a, topic: 'ex' }; const same = exById(a).muscle === exById(b).muscle; return { t: l(a, ta) + '\n\n' + l(b, tb) + '\n\n' + (same ? 'Les deux sont bons. Garde celui que tu sens le mieux et sans douleur, et change au bout de 8 à 12 semaines si tu stagnes.' : 'Ils ne travaillent pas le même muscle, donc tu peux garder les deux.') }; }
+  if (asksList && opt.ms.length) return musclePlanAnswer(opt.ms[0], p, opt.rear);
+  if (!exs.length && opt.ms.length && has(/comment|travailler|muscler|developper|bosser/) && !has(/combien/)) return musclePlanAnswer(opt.ms[0], p, opt.rear);
+  if (!exs.length && ctx.ex && exById(ctx.ex) && words <= 9 && has(/erreur|eviter|remplac|alternative|variante|muscles?|respir|combien|charge|echauff|series|reps?|courbe|record|technique|comment|faire|execution|encore|detail/) && !opt.ms.length) return exAnswer(ctx.ex, s);
+  if (has(/echauff/) && exs.length) return exAnswer(exs[0], s);
+  if (has(/mes (prochaines )?charges|prochaines? (charges?|objectifs?)|mes objectifs/)) {
+    const ids = new Set(); sortedWorkouts().slice(0, 12).forEach(w => w.exercises.forEach(x => ids.add(x.exId))); const by = Object.fromEntries(recovery().map(r => [r.k, r]));
+    const rows = Array.from(ids).map(id => [id, todayTarget({ exId: id }, by)]).filter(r => r[1] && r[1].w).slice(0, 10), ic = { up: ' ⬆️', deload: ' ⬇️', plateau: ' 🧱', hold: ' ⏸️' };
+    if (rows.length) return { strict: true, t: 'Tes prochains objectifs :\n' + rows.map(([id, t]) => `• ${exName(id)} : **${fmtN(t.w)} kg × ${t.r}**${ic[t.kind] || ''}`).join('\n') + '\n⬆️ on monte, ⏸️ pas encore récupéré, 🧱 plateau, ⬇️ on allège.' };
   }
-  if (has(/record|pr |meilleur/)) {
+  if (exs.length && has(/stagn|plateau|bloque|progresse (plus|pas)/)) { CH.ctx = { ex: exs[0], topic: 'ex' }; const pf = exPerf(exs[0]), al = altsOf(exs[0])[0]; return { t: kbFind('plateau') + (pf ? '\n\n' + pf : '') + (al ? `\n\nVariante à essayer : **${exName(al)}**.` : '') }; }
+  if (exs.length) return exAnswer(exs[0], s);
+  if (has(/mes records?|derniers records?|mes pr\b/)) {
     const prs = sortedWorkouts().flatMap(w => (w.prs || []).map(x => [w, x])).slice(0, 6);
-    if (prs.length) return { strict: true, t: 'Tes derniers records :\n' + prs.map(([w, x]) => `• ${esc(typeof x === 'string' ? exName(x) : exName(x.exId || x.id, x.name || ''))} — ${relDay(w.endedAt)}`).join('\n') };
+    return { strict: true, t: prs.length ? 'Tes derniers records :\n' + prs.map(([w, x]) => `• ${typeof x === 'string' ? exName(x) : exName(x.exId || x.id, x.name || '')}${x.label ? ' (' + x.label + ')' : ''}, ${relDay(w.endedAt).toLowerCase()}`).join('\n') : 'Pas encore de record enregistré. Il arrive !' };
   }
-  const kb = KB.find(([re]) => re.test(s));
+  const kb = kbFind(s);
   if (kb) {
-    let t = kb[1];
-    if (/epaule|deltoid|carrure|largeur/.test(s)) { const e = p.byK.epaules; if (e) t += `\n\nChez toi : **${fmtN(e.done)}/${e.tgt} séries** d’épaules cette semaine, récup ${e.none ? '—' : Math.round(e.pct * 100) + ' %'}.`; }
+    let t = kb; const k = opt.ms[0], e = k && p.byK[k]; CH.ctx = k ? { topic: 'muscle', m: k } : {};
+    if (e && !e.none) t += `\n\n**Chez toi** : ${fmtN(e.done)}/${e.tgt} séries sur 7 jours, récup ${Math.round(e.pct * 100)} %.`;
     return { t };
   }
-  return { t: 'Je peux t’aider sur : ta séance du jour, ta récup, ton volume, tes prochaines charges, un exercice précis (écris son nom), un plateau, les épaules, la nutrition, le sommeil, les compléments, l’échauffement… Essaie une des suggestions ci-dessous 👇' };
+  if (has(/^(pourquoi|comment ca|c est a dire|explique|et alors)/) && words <= 4) return { t: 'Précise-moi le sujet : un muscle, un exercice, ta récup, ta nutrition ? Je te réponds juste après.' };
+  return { none: true, t: 'Là, je sèche : je suis surtout calé en muscu, nutrition, sommeil et récup. Reformule avec un muscle ou un exercice, ou essaie :\n• « Séance dos biceps de 45 min »\n• « Comment faire un face pull ? »\n• « Je peux faire pecs aujourd’hui ? »' };
 }
 
 function coachData() {
@@ -2695,7 +3088,7 @@ function coachBlock() {
   h += `<div class="card coach"><div class="coach-h">${I.up}<b>Prêt à monter</b></div>${ups.length ? `<div class="coach-list">${ups.slice(0, 4).map(u => `<button class="coach-row" data-a="open-ex" data-id="${u.exId}"><div class="grow"><div class="coach-n">${esc(exName(u.exId))}</div><div class="xs muted">${esc(u.why)}</div></div><div class="coach-v num"><span class="muted">${fmtN(u.from)}</span> → <b>${kg(u.w)}</b></div></button>`).join('')}</div>` : `<p class="small muted">Rien pour l'instant : atteins le haut de ta fourchette de répétitions sur toutes tes séries (ou note « 3+ en réserve ») et je te dirai quand monter.</p>`}</div>`;
   const tr = trends.filter(t => t.weeks != null).slice(0, 4);
   h += `<div class="card coach"><div class="coach-h">${I.chart}<b>Prochains paliers</b></div>${tr.length ? `<div class="coach-list">${tr.map(t => `<button class="coach-row" data-a="open-ex" data-id="${t.id}"><div class="grow"><div class="coach-n">${esc(exName(t.id))}</div><div class="xs muted">Rythme +${fmtN(Math.round(t.slope * 10) / 10)} kg/sem. sur ton 1RM estimé</div></div><div class="coach-v num"><b>${kg(t.next)}</b><span class="xs muted">${t.weeks < 1 ? 'cette semaine' : '~' + Math.ceil(t.weeks) + ' sem.'}</span></div></button>`).join('')}</div>` : `<p class="small muted">Il me faut au moins 3 séances récentes en progression sur un exercice pour estimer ton prochain palier.</p>`}</div>`;
-  h += `<div class="card coach"><div class="coach-h">${I.timer}<b>Récupération</b><span class="xs muted" style="margin-left:auto">estimation</span></div><div class="rec-body">${recoveryBody(rec)}<div class="xs muted"><span class="dot g"></span> récupéré <span class="dot y"></span> en cours <span class="dot r"></span> fatigué<br>Selon les séries faites, la proximité de l’échec et ta forme notée.</div></div><div class="rec-grid">${rec.map(r => r.none ? `<div class="rec-i"><div class="row between"><span>${r.l}</span><span class="xs muted">–</span></div><div class="rec-bar"><i style="width:0"></i></div></div>` : `<div class="rec-i"><div class="row between"><span>${r.l}</span><span class="xs ${r.pct >= 1 ? 'rec-ok' : 'muted'}">${r.pct >= 1 ? 'Prêt' : Math.round(r.pct * 100) + ' % · ' + (r.left >= 24 ? Math.ceil(r.left / 24) + ' j' : Math.ceil(r.left) + ' h')}</span></div><div class="rec-bar"><i class="${r.pct >= 1 ? 'ok' : r.pct >= .6 ? 'mid' : 'low'}" style="width:${Math.round(r.pct * 100)}%"></i></div></div>`).join('')}</div><p class="xs muted" style="margin-top:10px">Estimation : 30 h + 4,5 h par série (séries indirectes comprises), plus longue si tu vas souvent à l’échec ou si tu t’es noté fatigué. Écoute aussi tes sensations.</p></div></section>`;
+  h += recoveryCard(rec) + `</section>`;
   return h;
 }
 function viewProgress() {
@@ -2761,6 +3154,8 @@ function viewExercise(t) {
   const name = ex ? ex.name : (hist[0] ? exName(t.id) : 'Exercice');
   let h = `<div class="topbar"><button class="icon-btn" data-a="back" aria-label="Retour">${I.back}</button><span class="title">${esc(name)}</span>${ex ? `<button class="icon-btn" data-a="ex-edit" data-id="${t.id}" aria-label="Modifier l'exercice">${I.edit}</button>` : ''}</div>
   <div class="stack-lg" style="margin-top:8px">${ex ? `<span class="eyebrow">${MUSCLE_L[ex.muscle]} · ${EQUIP_L[ex.equip]}</span>` : ''}`;
+  const tk = ex && !isCardioEx(ex) ? techHtml(t.id) : '';
+  if (tk) h += `<details class="card tech"${hist.length ? '' : ' open'}><summary>Comment faire</summary>${tk}</details>`;
   if (!hist.length) return h + `<div class="empty"><h3>Aucune performance enregistrée</h3><p class="muted small">Ajoute cet exercice à une séance et valide tes séries : tes records et ta courbe de progression s'afficheront ici.</p></div></div>`;
   if (isCardioEx(ex)) return h + cardioDetail(t, hist) + '</div>';
   const b = bests(hist), last = hist[hist.length - 1];
@@ -2933,6 +3328,13 @@ function curTpl() { const t = top(); return t && t.v === 'editor' ? S.templates.
 function tplTouched(t) { t.updatedAt = Date.now(); Store.touchLib(); }
 function curEx() { return S.active && S.active.exercises[S.active.cur]; }
 
+// Ajoute les séances de Max à « Mes séances » (jamais de remplacement)
+function saveCoachPlans(ps) {
+  const names = new Set(S.templates.map(t => t.name)); let o = S.templates.reduce((a, t) => Math.max(a, t.order ?? 0), -1) + 1;
+  ps.forEach((p, i) => { const items = p.items.filter(x => exById(x.exId)); if (!items.length) return; let n = p.name, k = 2; while (names.has(n)) n = p.name + ' (' + k++ + ')'; names.add(n); S.templates.push({ id: uid(), name: n, notes: '', favorite: false, items, createdAt: Date.now() + i, updatedAt: Date.now(), order: o++ }); });
+  Store.touchLib(); const y = appY(); render(); appScroll(y); toast(ps.length > 1 ? plural(ps.length, 'séance ajoutée', 'séances ajoutées') : 'Séance ajoutée à Mes séances');
+}
+
 const A = {
   'wk-rename': () => { if (!S.active) return; renameBox(S.active.name, v => { S.active.name = v; Store.touchActive(true); grpPushSoon(); }); },
   'rename-ok': () => { const v = (($('#rename-in') || {}).value || '').trim(); if (!v) return toast('Donne un nom'); const f = renameCb; closeModal(); if (f) f(v.slice(0, 60)); const y = appY(); render(); appScroll(y); toast('Renommée : ' + v.slice(0, 60)); },
@@ -2940,8 +3342,10 @@ const A = {
   'coach-open': d => coachOpen(d && d.q),
   'coach-ask': d => coachAsk(d.q),
   'coach-send': () => { const i = $('#coach-q'); if (!i) return; const v = i.value; i.value = ''; coachAsk(v); },
-  'coach-clear': () => { CH.log = []; chSave(); coachOpen(); },
-  'coach-start': () => { if (ui.chatPlan) startPlan(ui.chatPlan); },
+  'coach-clear': () => { CH.log = []; CH.ctx = {}; chSave(); coachOpen(); },
+  'coach-start': d => { let p = null; try { p = JSON.parse(d.q); } catch (e) {} if (p && p.items) startPlan(p); else toast('Redemande-moi cette séance'); },
+  'coach-save': d => { try { saveCoachPlans([JSON.parse(d.q)]); } catch (e) { toast('Redemande-moi cette séance'); } },
+  'coach-saveprog': d => { try { saveCoachPlans(JSON.parse(d.q)); } catch (e) { toast('Redemande-moi ce programme'); } },
   'coach-ex': d => { closeModal(); go({ v: 'exercise', id: d.q }); },
   'coach-goal': () => goalSheet(),
   'goal-type': d => { S.settings.goal = d.v; Store.touchLib(); ui.dayPlan = null; goalSheet(); },
@@ -3035,7 +3439,7 @@ const A = {
     <button class="btn primary block" style="margin-top:18px" data-a="goal-save">Enregistrer</button>`),
   'goal-save': () => { const g = Math.round(num($('#goal-val').value) || 0); if (g < 1 || g > 21) return toast('Choisis entre 1 et 21 séances'); S.settings.weekGoal = g; Store.touchLib(); closeModal(); render(); toast(`Objectif : ${plural(g, 'séance')} par semaine`); },
   'set-rir': d => { const x = curEx(), s = x.sets[+d.i], v = +d.v; s.rir = s.rir === v ? undefined : v; if (s.rir === undefined) delete s.rir; Store.touchActive(); const y = appY(); render(); appScroll(y); },
-  'apply-sug': () => { const x = curEx(), sg = nextTarget(x); if (!sg) return; x.sets.forEach(s => { if (!s.done) { if (sg.w) s.w = String(sg.w); s.r = String(sg.r); } }); x.sugDone = true; Store.touchActive(true); const y = appY(); render(); appScroll(y); toast(sg.w ? 'Objectif appliqué : ' + fmtKg(sg.w) + ' × ' + sg.r : 'Objectif appliqué : ' + sg.r + ' reps'); },
+  'apply-sug': () => { const x = curEx(), sg = todayTarget(x); if (!sg) return; x.sets.forEach(s => { if (!s.done) { if (sg.w) s.w = String(sg.w); s.r = String(sg.r); } }); x.sugDone = true; Store.touchActive(true); const y = appY(); render(); appScroll(y); toast(sg.w ? 'Objectif appliqué : ' + fmtKg(sg.w) + ' × ' + sg.r : 'Objectif appliqué : ' + sg.r + ' reps'); },
   'j-forme': (d, el) => { ui.forme = ui.forme === +d.v ? 0 : +d.v; document.querySelectorAll('[data-a="j-forme"]').forEach(b => { const on = +b.dataset.v === ui.forme; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); },
   'finish-ok': () => { const j = { forme: ui.forme || 0, sleep: ($('#j-sleep') || {}).value || '', notes: (($('#j-notes') || {}).value || '').trim() }; finishSession(j); },
   'rep-nav': d => { const now = new Date(); const m = new Date(ui.repMonth || new Date(now.getFullYear(), now.getMonth(), 1).getTime()); m.setMonth(m.getMonth() + +d.d); ui.repMonth = m.getTime(); const y = appY(); render(); appScroll(y); },
@@ -3202,6 +3606,7 @@ const A = {
     const a = S.active, i = a.cur, x = a.exercises[i];
     menu(x.name, [
       { label: 'Remplacer (machine prise…)', icon: I.swap, run: () => A['wk-replace']() },
+      ...(techOf(x.exId) ? [{ label: 'Comment faire', icon: I.book, run: () => modal(`<h2>${esc(x.name)}</h2><div class="tech" style="margin-top:8px">${techHtml(x.exId)}</div><button class="btn primary block" style="margin-top:16px" data-a="close">OK</button>`) }] : []),
       { label: 'Monter dans la séance', icon: I.up, run: () => { if (i > 0) { [a.exercises[i - 1], a.exercises[i]] = [a.exercises[i], a.exercises[i - 1]]; a.cur = i - 1; Store.touchActive(); } closeModal(); render(); } },
       { label: 'Descendre dans la séance', icon: I.down, run: () => { if (i < a.exercises.length - 1) { [a.exercises[i + 1], a.exercises[i]] = [a.exercises[i], a.exercises[i + 1]]; a.cur = i + 1; Store.touchActive(); } closeModal(); render(); } },
       { label: 'Voir la progression', icon: I.chart, run: () => { closeModal(); go({ v: 'exercise', id: x.exId }); } },
@@ -3506,13 +3911,20 @@ Store.connect().finally(() => {
     if (drop.size) { S.templates = S.templates.filter(t => !drop.has(t.id)); setTimeout(() => toast(plural(drop.size, 'séance en double supprimée', 'séances en double supprimées')), 600); }
     S.presetsV = 5; Store.touchLib();
   }
+  if ((S.presetsV || 0) < 6) {
+    // Trois séances vides en plus (sans toucher aux séances existantes)
+    let o = S.templates.reduce((a, t) => Math.max(a, t.order ?? 0), -1) + 1;
+    const key = n => slug(n).replace('pectoraux', 'pecs').replace('abdominaux', 'abdos');
+    ['Pecs / Épaules / Triceps', 'Dos / Biceps / Abdos', 'Jambes'].forEach((name, i) => { if (!S.templates.some(t => key(t.name || '') === key(name))) S.templates.push({ id: uid(), name, notes: '', items: [], createdAt: Date.now() + i, updatedAt: Date.now(), order: o++ }); });
+    S.presetsV = 6; Store.touchLib();
+  }
   render();
   sbSyncSoon(200);
   setTimeout(paceRetry, 1500);
   if (SBd.ses && SBd.pseudo) sbLoad().then(() => { bgSig = bgSigNow(); if (GR.mine.some(r => r.status === 'invited') || (SBs.cheers || []).length) render(); }).catch(() => {});
   bgWatch();
 });
-window.__fonte = { get S() { return S; }, A, render, PRESETS, dayPlan, nextTarget, localAnswer, recovery }; // debug hook
+window.__fonte = { get S() { return S; }, A, render, PRESETS, dayPlan, nextTarget, localAnswer, recovery, BUILTIN, SLOTS, TECH, KB, bid, techOf, buildSession, CH, exById, capToday, globalLoad, findExs, slug, coachAsk }; // debug hook
 })();
 </script>
 
