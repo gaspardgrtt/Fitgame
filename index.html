@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -1129,11 +1129,14 @@ button.last-card{display:flex;gap:16px}
 .pg-r.on .pg-c{background:var(--accent);color:var(--accent-ink);box-shadow:none}
 .pg-c svg{width:14px;height:14px}
 .tgrid.off .tpl-art{opacity:.55}
-/* Bleu marine */
-:root:root[data-pal="marine"]{--bg:#EFF3FA;--surface:#FFFFFF;--surface-2:#E6ECF7;--surface-3:#D3DDEF;--line:#DDE5F2;--line-strong:#CBD6EA;--fg:#0B1833;--muted:#5B6B8C;--faint:#93A1BD;--accent:#1B3F86;--accent-press:#14306A;--accent-ink:#FFFFFF;--accent-soft:rgba(27,63,134,.10);--grad:linear-gradient(180deg,#27529F,#1B3F86);--g1:27,63,134;--g2:27,63,134;--nav-solid:#FFFFFF;--bar-bg:rgba(239,243,250,.9)}
-:root:root[data-ui="dark"][data-pal="marine"]{--bg:#060F22;--surface:#0D1B37;--surface-2:#15274B;--surface-3:#223861;--line:rgba(160,190,255,.10);--line-strong:rgba(160,190,255,.17);--fg:#F3F6FD;--muted:#94A5C8;--faint:#667799;--accent:#3F7DF6;--accent-press:#2F66D3;--accent-soft:rgba(63,125,246,.17);--grad:linear-gradient(180deg,#5590FF,#3F7DF6);--g1:63,125,246;--g2:63,125,246;--nav-solid:#0D1B37;--bar-bg:rgba(6,15,34,.9)}
-:root:root[data-pal="marine"] body{background:var(--bg)}
-:root:root[data-pal="marine"] body::before{display:none}
+/* Bleu marine : tout l'écran */
+:root:root[data-ui][data-pal="marine"]{color-scheme:dark;--bg:#12306B;--surface:#183A7C;--surface-2:#21488F;--surface-3:#3059A6;--line:rgba(190,212,255,.13);--line-strong:rgba(190,212,255,.22);--fg:#FFFFFF;--muted:#B4C7EE;--faint:#8BA3D3;--accent:#7DB4FF;--accent-press:#5E9CF2;--accent-ink:#071A3E;--accent-soft:rgba(125,180,255,.18);--grad:linear-gradient(180deg,#9CC7FF,#7DB4FF);--g1:125,180,255;--g2:125,180,255;--nav-solid:#173674;--bar-bg:rgba(18,48,107,.92)}
+:root:root[data-pal="marine"]{background:#0B2150}
+:root:root[data-ui][data-pal="marine"] body{background:transparent}
+:root:root[data-ui][data-pal="marine"] body::before{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#12306B 0,#12306B env(safe-area-inset-top,0px),#0E2659 45%,#0A1C47 100%)}
+:root:root:root[data-ui][data-pal="marine"] .brain{--hero:#1E4796}
+:root:root[data-ui][data-pal="marine"] .sheet{background:#143270}
+:root:root:root[data-ui][data-pal="marine"] :is(.btn.primary,.wd-d.on,.cal-d.on,.check.on,.set-row.done .vbtn,.tt .tpl-go:not(.todo)){color:#071A3E}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -1575,7 +1578,7 @@ function setTab(t) { if (t === 'suivi') t = ui.suivi || 'progress'; if (t === 'p
 
 /* ───────────── Render root ───────────── */
 const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-const PALETTES = [['rouge', 'Rouge', '#EE4A53', '#D52D3B', false, '#0B0B0D'], ['ocean', 'Océan', '#5AA8FF', '#1F6FEB', false, '#0B0B0D'], ['emeraude', 'Émeraude', '#3EDC9A', '#0F9D6B', false, '#0B0B0D'], ['violet', 'Violet', '#A47CFF', '#6D3BF5', false, '#0B0B0D'], ['sunset', 'Sunset', '#FFB04D', '#EE6A12', false, '#0B0B0D'], ['marine', 'Bleu marine', '#3F7DF6', '#0D1B37', 'amb', '#060F22'], ['minuit', 'Minuit', '#67E8F9', '#0891B2', 'amb', '#040A13'], ['or', 'Noir & or', '#F5D27A', '#C8922E', 'amb', '#0B0906'], ['ete', 'Été', '#FFB04D', '#14C8BE', true, '#03131A'], ['noel', 'Noël', '#D42A2A', '#1E9650', true, '#05120C'], ['printemps', 'Printemps', '#FF8CC0', '#5AD296', true, '#150912'], ['valentin', 'St-Valentin', '#FF7AA8', '#C8102E', true, '#16060B'], ['synthwave', 'Synthwave', '#FF8BD0', '#A23BFF', 'univ', '#12062B', 'dark'], ['cyber', 'Néon Tokyo', '#00E5FF', '#FF2BD6', 'univ', '#07060D', 'dark'], ['aurore', 'Aurore', '#3DFFB0', '#7C5CFF', 'univ', '#04111A', 'dark'], ['volcan', 'Volcan', '#FFC24D', '#E8290B', 'univ', '#0D0605', 'dark'], ['matrix', 'Matrix', '#7CFFAE', '#00B348', 'univ', '#020703', 'dark'], ['galaxie', 'Galaxie', '#E0B0FF', '#8B5CF6', 'univ', '#05040F', 'dark'], ['glace', 'Glace', '#7DD3FC', '#0284C7', 'univ', '#EAF6FF', 'light'], ['sakura', 'Sakura', '#FF9EC0', '#E8457A', 'univ', '#FFF3F6', 'light'], ['ios', 'Épuré', '#5AC8FA', '#007AFF', 'univ', '#F2F2F7'], ['whoop', 'Performance', '#00F19F', '#0093E7', 'univ', '#000000', 'dark']];
+const PALETTES = [['rouge', 'Rouge', '#EE4A53', '#D52D3B', false, '#0B0B0D'], ['ocean', 'Océan', '#5AA8FF', '#1F6FEB', false, '#0B0B0D'], ['emeraude', 'Émeraude', '#3EDC9A', '#0F9D6B', false, '#0B0B0D'], ['violet', 'Violet', '#A47CFF', '#6D3BF5', false, '#0B0B0D'], ['sunset', 'Sunset', '#FFB04D', '#EE6A12', false, '#0B0B0D'], ['minuit', 'Minuit', '#67E8F9', '#0891B2', 'amb', '#040A13'], ['or', 'Noir & or', '#F5D27A', '#C8922E', 'amb', '#0B0906'], ['ete', 'Été', '#FFB04D', '#14C8BE', true, '#03131A'], ['noel', 'Noël', '#D42A2A', '#1E9650', true, '#05120C'], ['printemps', 'Printemps', '#FF8CC0', '#5AD296', true, '#150912'], ['valentin', 'St-Valentin', '#FF7AA8', '#C8102E', true, '#16060B'], ['marine', 'Bleu marine', '#3D6FC9', '#12306B', 'univ', '#12306B', 'dark'], ['synthwave', 'Synthwave', '#FF8BD0', '#A23BFF', 'univ', '#12062B', 'dark'], ['cyber', 'Néon Tokyo', '#00E5FF', '#FF2BD6', 'univ', '#07060D', 'dark'], ['aurore', 'Aurore', '#3DFFB0', '#7C5CFF', 'univ', '#04111A', 'dark'], ['volcan', 'Volcan', '#FFC24D', '#E8290B', 'univ', '#0D0605', 'dark'], ['matrix', 'Matrix', '#7CFFAE', '#00B348', 'univ', '#020703', 'dark'], ['galaxie', 'Galaxie', '#E0B0FF', '#8B5CF6', 'univ', '#05040F', 'dark'], ['glace', 'Glace', '#7DD3FC', '#0284C7', 'univ', '#EAF6FF', 'light'], ['sakura', 'Sakura', '#FF9EC0', '#E8457A', 'univ', '#FFF3F6', 'light'], ['ios', 'Épuré', '#5AC8FA', '#007AFF', 'univ', '#F2F2F7'], ['whoop', 'Performance', '#00F19F', '#0093E7', 'univ', '#000000', 'dark']];
 function applyTheme() {
   if (!S.settings.redV) { S.settings.redV = 1; S.settings.theme = 'dark'; }
   const m = S.settings.theme || 'dark', forced = (PALETTES.find(p => p[0] === S.settings.palette) || [])[6];
