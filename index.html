@@ -1002,6 +1002,17 @@ button.last-card{display:flex;gap:16px}
 @media (max-width:370px){h1{font-size:28px}.hero-n{font-size:24px}.nav .ni{width:40px}}
 .banner{background:var(--surface);border-color:transparent;padding:16px}
 :root:root[data-ui]:is([data-pal="glace"],[data-pal="galaxie"],[data-pal="volcan"],[data-pal="ete"],[data-pal="sunset"]) :is(.btn.primary,.wd-d.on,.cal-d.on,.check.on,.set-row.done .vbtn){color:#0A0D10}
+/* Cercles : le chiffre s'adapte à la taille du cercle */
+:root:root .rings3{padding:20px 14px 18px;column-gap:12px}
+:root:root .rings4{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 14px 20px;row-gap:22px}
+:root:root :is(.rings3,.rings4) .sring{padding:0;gap:2px}
+:root:root .rings3 .ring.sm{width:min(116px,100%);margin-bottom:8px}
+:root:root .rings4 .ring.sm{width:min(124px,100%)}
+:root:root .ring.sm :is(.rg-bg,.rg-fg){stroke-width:5.5}
+.rg-v{fill:var(--fg);stroke:none;font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rg-u{fill:var(--muted);font-family:var(--font-body);font-size:13px;font-weight:600}
+.sring-l{font-size:14.5px}
+.sring-h,.rings4 .sring-h{font-size:12px}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -1529,9 +1540,13 @@ function weekStrip() {
   }).join('')}</div>`;
 }
 let ringN = 0;
-function statRing(value, label, pct, hint, col) {
-  const C = 2 * Math.PI * 39, id = 'rg' + (++ringN), [ca, cb, glow] = col || ['#FF8A8F', '#D52D3B', 'rgba(213,45,59,.45)'], track = glow.replace(/,\s*[\d.]+\)$/, ',.22)');
-  return `<div class="sring"><div class="ring sm" role="img" aria-label="${esc(label)} : ${esc(String(value))}, ${esc(hint)}"><svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ca}"/><stop offset="1" stop-color="${cb}"/></linearGradient><filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle class="rg-halo" cx="50" cy="50" r="49"/><circle class="rg-bg" cx="50" cy="50" r="39" stroke="${track}" style="stroke:${track}"/>${pct > 0 ? `<circle class="rg-fg" cx="50" cy="50" r="39" stroke="url(#${id}) ${cb}" filter="url(#${id}g)" style="stroke:${cb};stroke:url(#${id}) ${cb};filter:url(#${id}g)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}"/>` : ''}</svg><b class="num">${value}</b></div><div class="sring-l">${label}</div><div class="sring-h num">${hint}</div></div>`;
+function statRing(value, label, pct, hint) {
+  // Chiffre et unité séparés, taille calculée pour toujours tenir dans le cercle
+  const r = 46, C = 2 * Math.PI * r, m = String(value).match(/^(.*\d)\s*(t|kg)$/), u = m ? m[2] : '';
+  let v = m ? m[1] : String(value); if (u === 't' && v.replace(/,.*/, '').replace(/\D/g, '').length >= 3) v = v.replace(/,\d+$/, '');
+  if (/^\d{4,}$/.test(v)) v = (+v).toLocaleString('fr-FR');
+  const len = Array.from(v).reduce((a, c) => a + (/\d/.test(c) ? 1 : .45), 0), fs = Math.min(31, (u ? 65 : 67) / (.62 * Math.max(1, len)));
+  return `<div class="sring"><div class="ring sm" role="img" aria-label="${esc(label)} : ${esc(String(value))}, ${esc(hint)}"><svg viewBox="0 0 100 100"><circle class="rg-bg" cx="50" cy="50" r="${r}"/>${pct > 0 ? `<circle class="rg-fg" cx="50" cy="50" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}"/>` : ''}<g transform="rotate(90 50 50)" text-anchor="middle"><text class="rg-v" x="50" y="${((u ? 45 : 50) + fs * .36).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(v)}</text>${u ? `<text class="rg-u" x="50" y="74">${u}</text>` : ''}</g></svg></div><div class="sring-l">${label}</div><div class="sring-h num">${hint}</div></div>`;
 }
 function weekRing(n, g) {
   const C = 2 * Math.PI * 36, pct = Math.min(1, n / (g || 1));
