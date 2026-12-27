@@ -89,13 +89,16 @@ function draw(){let o=$('#nutri');if(!o){o=document.createElement('div');o.id='n
  if(!G||D.edit){const P=D.p||{};h+=`<p>Pour calculer tes objectifs :</p>${[['kg','Poids (kg)'],['cm','Taille (cm)'],['age','Âge']].map(([i,l])=>`<label>${l}<input id="n-${i}" inputmode="decimal" value="${P[i]||''}"></label>`).join('')}
  <label>Sexe<select id="n-sexe"><option value="h">Homme</option><option value="f"${P.sexe==='f'?' selected':''}>Femme</option></select></label>
  <label>Activité (séances comprises)<select id="n-act">${[[1.4,'Plutôt assis'],[1.55,'Modérée'],[1.7,'Très active']].map(([v,l])=>`<option value="${v}"${(P.act||1.55)==v?' selected':''}>${l}</option>`).join('')}</select></label><button class="main" data-n="prof">Valider</button>`;}
- else{const T=tot(),d=day();
- h+=[['Calories','k','kcal'],['Protéines','p','g'],['Glucides','g','g'],['Lipides','l','g'],['Boissons','e','ml']].map(([l,i,u])=>`<div class="nb"><span>${l}</span><b>${Math.round(T[i])} / ${G[i]} ${u}</b><i><u style="width:${Math.min(100,T[i]/G[i]*100)}%"></u></i></div>`).join('');
- h+=`<h3>Quoi faire</h3>${advice().map(a=>`<p class="na">${a}</p>`).join('')}
- <button data-n="crea">${d.crea?'Annuler la créatine':'J’ai pris ma créatine'}</button> <button data-n="water">+ 250 ml d’eau</button>
- <h3>Qu’est-ce que tu as mangé ou bu ?</h3><input id="n-txt" placeholder="ex. une assiette de pâtes avec poulet, 2 œufs"><button class="main" data-n="guess">Estimer</button><input id="n-q" placeholder="Nom ou code-barres"><button data-n="off">Chercher un produit du commerce</button><div id="n-res"></div>
- <h3>Aujourd’hui</h3>${d.f.map((f,i)=>`<div class="nr"><span>${esc(f.n)} · ${f.q} ${f.drink?'ml':'g'} · ${Math.round(f.k*f.q/100)} kcal</span><button data-n="del" data-i="${i}">✕</button></div>`).join('')||'<p>Rien pour l’instant.</p>'}
- <button data-n="edit">Modifier mon profil</button> <button data-n="exp">Copier mes données nutrition</button>`;}
+ else{const T=tot(),d=day(),pc=i=>Math.min(100,Math.round(T[i]/G[i]*100));
+ h+=`<section class="nc nhero"><div class="nring" style="--p:${pc('k')}"><div><b>${Math.round(T.k)}</b><small>/ ${G.k} kcal</small></div></div>
+ <div class="nmac">${[['Protéines','p'],['Glucides','g'],['Lipides','l']].map(([l,i])=>`<div><small>${l}</small><b>${Math.round(T[i])}<em> / ${G[i]} g</em></b><i><u style="width:${pc(i)}%"></u></i></div>`).join('')}</div></section>
+ <section class="nc"><div class="nr"><span><b>Boissons</b><small>${(T.e/1000).toFixed(2)} / ${(G.e/1000).toFixed(1)} L</small></span><button data-n="water">+ 250 ml</button></div><i><u style="width:${pc('e')}%"></u></i>
+ <div class="nr"><span><b>Créatine</b><small>3 à 5 g par jour</small></span><button data-n="crea" class="${d.crea?'ok':''}">${d.crea?'✓ Prise':'Marquer prise'}</button></div></section>
+ <section class="nc"><h3>Ajouter</h3><input id="n-txt" placeholder="Ex. assiette de pâtes, poulet, 2 œufs"><button class="main" data-n="guess">Estimer</button>
+ <input id="n-q" placeholder="Ou un aliment, un code-barres"><button data-n="off">Chercher un produit du commerce</button><div id="n-res"></div></section>
+ <section class="nc"><h3>Quoi faire</h3>${advice().filter(a=>!/réatine/.test(a)).map(a=>`<p>${a}</p>`).join('')}</section>
+ <section class="nc"><h3>Aujourd’hui</h3>${d.f.map((f,i)=>`<div class="nr"><span>${esc(f.n)}<small>${f.q} ${f.drink?'ml':'g'} · ${Math.round(f.k*f.q/100)} kcal</small></span><button data-n="del" data-i="${i}" aria-label="Supprimer">✕</button></div>`).join('')||'<p>Rien pour l’instant.</p>'}</section>
+ <div class="nfoot"><button data-n="edit">Modifier mon profil</button><button data-n="exp">Copier mes données</button></div>`;}
  o.innerHTML=h;if($('#n-q'))results();}
 function results(list){const q=($('#n-q').value||'').toLowerCase();found=list||[...D.mine,...BASE].filter(a=>a.n.toLowerCase().includes(q)).slice(0,q?8:5);
  $('#n-res').innerHTML=found.map((a,i)=>`<div class="nr"><span>${esc(a.n)}<small>${Math.round(a.k)} kcal · ${a.p} g prot. /100</small></span><input id="n-q${i}" inputmode="decimal" value="${a.q}"><button data-n="add" data-i="${i}">+</button></div>`).join('')||'<p>Pas dans la liste : lance la recherche produit.</p>';}
@@ -108,7 +111,7 @@ async function off(){const q=$('#n-q').value.trim();if(!q)return;$('#n-res').tex
 const push=(a,q)=>{day().f.push({n:a.n,k:a.k,p:a.p,g:a.g,l:a.l,q,drink:a.drink||DRINK.test(a.n),t:Date.now()});(D.last||(D.last={}))[a.n]=q;if(!BASE.some(b=>b.n===a.n))D.mine=[a,...D.mine.filter(m=>m.n!==a.n)].slice(0,40);save();draw();};
 const num=id=>parseFloat(($(id).value||'').replace(',','.'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n,i=+b.dataset.i;
- if(n==='open')draw();if(n==='close'){delete D.edit;$('#nutri').remove();}
+ if(n==='open')draw();if(n==='close'){delete D.edit;$('#nutri').remove();window.__fonte?.render();}
  if(n==='prof'){const P={kg:num('#n-kg'),cm:num('#n-cm'),age:num('#n-age'),sexe:$('#n-sexe').value,act:+$('#n-act').value};if(!(P.kg>30&&P.cm>100&&P.age>10))return alert('Vérifie poids, taille et âge.');D.p=P;delete D.edit;save();draw();}
  if(n==='edit'){D.edit=1;draw();} if(n==='crea'){day().crea=!day().crea;save();draw();}
  if(n==='water')push(BASE.find(a=>a.n==='Eau'),250);
@@ -118,14 +121,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b
  if(n==='all')found.map((a,j)=>[a,num('#n-q'+j)]).forEach(([a,q])=>{if(q>0)push(a,q);});
  if(n==='exp')navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('Copié.'));});
 document.addEventListener('input',e=>{if(e.target.id==='n-q')results();});
-window.nutriCard=()=>{const a=$('#app');const G=goals(),T=tot();a.insertAdjacentHTML('afterbegin',`<button class="ncard" data-n="open">🍽️ Nutrition <small>${G?`${Math.round(T.k)}/${G.k} kcal · ${Math.round(T.p)}/${G.p} g prot.`:'Configurer'}</small></button>`);};
-const st=document.createElement('style');st.textContent=`#nutri{position:fixed;inset:0;z-index:999;overflow:auto;background:var(--bg);color:var(--fg);padding:calc(16px + env(safe-area-inset-top)) 16px 60px}
-#nutri button,.ncard{background:var(--surface);color:var(--fg);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;font:inherit;margin:4px 0}
-.ncard{display:flex;justify-content:space-between;width:calc(100% - 32px);margin:12px 16px;font-weight:600}
-#nutri .main{background:var(--accent);color:var(--accent-ink)}
-#nutri input,#nutri select{width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);margin:4px 0}
-.nh,.nr{display:flex;align-items:center;justify-content:space-between;gap:8px}.nr span{flex:1}.nr small{display:block;color:var(--muted)}#nutri .nr input{width:72px}
-.nb{display:flex;flex-wrap:wrap;justify-content:space-between;margin:10px 0}.nb i{width:100%;height:8px;background:var(--surface-3);border-radius:8px;overflow:hidden}.nb u{display:block;height:100%;background:var(--accent)}`;
+window.nutriCard=()=>{const w=$('#app').firstElementChild;if(!w)return;const G=goals(),T=tot();
+ const html=`<button class="ncard" data-n="open"><span>🍽️ Nutrition<small>${G?`${Math.round(T.k)} / ${G.k} kcal · ${Math.round(T.p)} / ${G.p} g de protéines`:'Configurer mes objectifs'}</small></span><b>›</b></button>`;
+ w.lastElementChild?w.lastElementChild.insertAdjacentHTML('beforebegin',html):w.insertAdjacentHTML('beforeend',html);};
+const st=document.createElement('style');st.textContent=`#nutri{position:fixed;inset:0;z-index:999;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);padding:calc(12px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+#nutri>*{max-width:520px;margin-left:auto;margin-right:auto}
+.nc,.ncard{background:var(--surface);border:1px solid var(--line);border-radius:20px}.nc{padding:16px;margin-top:12px}
+#nutri h2,#nutri h3{margin:0 0 4px}#nutri p{margin:8px 0;line-height:1.45}
+#nutri button{background:var(--surface-2);color:var(--fg);border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600}
+#nutri button.main{background:var(--accent);color:var(--accent-ink);width:100%;margin-bottom:12px}#nutri button.ok{background:var(--accent-soft);color:var(--accent)}
+#nutri input,#nutri select{box-sizing:border-box;width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);margin:8px 0}
+.nh,.nr,.ncard{display:flex;align-items:center;justify-content:space-between;gap:10px}.nr{padding:8px 0}.nr span{flex:1;min-width:0}
+.nr small,.ncard small{display:block;color:var(--muted);font-weight:400}#nutri .nr input{width:72px;margin:0}
+.ncard{width:100%;box-sizing:border-box;padding:14px 16px;margin:12px 0;color:var(--fg);font:inherit;font-weight:600;text-align:left}
+.nhero{display:flex;flex-direction:column;align-items:center;gap:16px}
+.nring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-3) 0);display:grid;place-items:center}
+.nring>div{width:122px;height:122px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}.nring b{font-size:30px}
+.nring small,.nmac small{color:var(--muted)}.nmac{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.nmac em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}.nmac b{display:block}
+#nutri i{display:block;height:6px;background:var(--surface-3);border-radius:6px;overflow:hidden;margin-top:4px}#nutri i u{display:block;height:100%;background:var(--accent)}
+.nfoot{display:flex;gap:8px;justify-content:center;margin-top:16px}`;
 document.head.appendChild(st);
 if(window.__fonte)window.__fonte.render();
 })();
