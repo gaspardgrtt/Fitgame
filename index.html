@@ -1617,6 +1617,7 @@ function render() {
   }
   app.className = inWorkout || (t && (t.v === 'library' && ui.pick)) ? 'full' : '';
   app.innerHTML = html;
+  if (!t && tab === 'home' && window.nutriCard) window.nutriCard();
   updateNav(!(inWorkout || (t && t.v === 'library' && ui.pick)));
   { const cr = $('#coach-root'), show = !(inWorkout || (t && t.v === 'library' && ui.pick)); if (!show) cr.innerHTML = ''; else if (!cr.firstChild) cr.innerHTML = `<button class="coach-fab" data-a="coach-open" aria-label="Parler à Max, ton coach">${mascot(42)}</button>`; }
   const key = (t ? t.v + ':' + (t.id || '') : 'tab:' + tab);
@@ -3535,6 +3536,7 @@ function coreAnswer(q) {
   const s = plain(q), p = dayPlan(), has = re => re.test(s), ctx = CH.ctx, words = s.split(' ').length; ui.dayPlan = p;
   const hi = q.match(/^\s*(?:salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|slt|cc)\b[\s,!.]*(?:max\b)?[\s,!.]*(.{6,})$/i); if (hi) return talk(hi[1], plain(hi[1]), dayPlan()) || coreAnswer(hi[1]);
   const urg = urgentTalk(s); if (urg) return { strict: true, t: urg };
+  { const x = window.prepaAnswer && window.prepaAnswer(s); if (x) return fin({ strict: true, t: x }); }
   // Petits calculs
   let m;
   if ((m = s.match(/\bje (?:pese|fais) (\d{2,3})(?: (\d))? ?(?:kg|kilos?)?\b/)) && has(/prot|manger|calorie|poids|pese/) && +m[1] >= 35 && +m[1] <= 220) { const w = +m[1]; return { strict: true, t: `Pour **${w} kg** :\n• Protéines : **${Math.round(w * 1.6)} à ${Math.round(w * 2.2)} g** par jour, soit ${Math.round(w * 1.8 / 4)} g sur 4 repas\n• Eau : environ ${fmtN(Math.round(w * .35) / 10)} L, plus quand tu transpires\n• Lipides : au moins ${Math.round(w * .8)} g\nLe reste de tes calories en glucides, surtout autour de tes séances.` }; }
@@ -3734,6 +3736,7 @@ function localAnswer(q0) {
   const q = tidyText(q0), s = plain(q), ctx = CH.ctx, ask = CH.ask; CH.ask = null;
   const fin = a => { CH.ask = a.ask || null; return a; }, words = s.split(' ').length;
   const urg = urgentTalk(s); if (urg) return { strict: true, t: urg };
+  { const x = window.prepaAnswer && window.prepaAnswer(s); if (x) return fin({ strict: true, t: x }); }
   const YES = /^(oui|ouais|yes|yep|ok|okay|go|vas y|allez|carrement|volontiers|d accord|je veux bien|grave|avec plaisir|les deux|plusieurs jours)\b/, NO = /^(non|nan|nope|bof|pas (trop|vraiment|maintenant|besoin)|laisse)\b/;
   if (ask && words <= 6 && (YES.test(s) || NO.test(s))) return fin(Object.assign({ strict: true }, YES.test(s) ? ask.yes(dayPlan()) : ask.no(dayPlan())));
   if (words <= 2 && NO.test(s)) return { t: 'Ok, pas de souci. Dis-moi si tu as besoin d’autre chose.' };
@@ -4647,6 +4650,9 @@ window.__fonte = { get S() { return S; }, programNow, programPdf, progPlans, pla
 </script>
 
 <script>
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/nutri.js' }));
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/prepa.js' }));
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/motiv.js' }));
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
