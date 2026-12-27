@@ -42,8 +42,90 @@ Jus d'orange,45,0.7,10,0.2,250
 Soda,42,0,10.5,0,330
 Café / thé sans sucre,1,0,0,0,150
 Bière,43,0.5,3.5,0,330
-Eau,0,0,0,0,250`.split('\n').map(l=>{const [n,k,p,g,l_,q]=l.split(',');return{n,k:+k,p:+p,g:+g,l:+l_,q:+q}});
-const DRINK=/^(Eau|Lait|Jus|Soda|Café|Bière)/;
+Eau,0,0,0,0,250
+Semoule cuite,120,4,24,0.5,200
+Quinoa cuit,120,4.4,19,1.9,180
+Boulgour cuit,110,3.5,22,0.4,180
+Gnocchi,170,4,35,1,200
+Purée,90,2,13,3,200
+Pain de mie,270,8,49,4,60
+Pain complet,245,10,42,3,60
+Croissant,420,8,45,22,60
+Pain au chocolat,430,8,46,23,70
+Crêpe,210,6,28,8,60
+Céréales,390,8,78,5,50
+Muesli,390,10,62,10,60
+Brioche,370,8,50,15,50
+Escalope panée,260,17,17,13,120
+Cordon bleu,240,14,16,13,125
+Nuggets,270,14,18,16,120
+Saucisse,290,14,2,25,100
+Merguez,300,16,1,26,100
+Lardons,270,16,1,22,75
+Côte de porc,230,27,0,14,140
+Rôti de porc,190,28,0,8,120
+Bavette,170,27,0,7,150
+Cabillaud,90,20,0,1,130
+Crevettes,100,23,0,1,100
+Sardines,200,22,0,12,90
+Surimi,110,9,11,3,90
+Tofu,125,13,2,7,125
+Pois chiches,140,8,19,2.5,180
+Haricots rouges,115,8,16,0.5,180
+Mozzarella,250,18,1,19,60
+Camembert,280,20,0,22,30
+Comté,415,27,0,34,30
+Feta,265,15,1,22,50
+Crème fraîche,290,2.4,3,30,30
+Petit suisse,140,9,3,10,60
+Crème dessert,125,3,19,4,125
+Compote,70,0.3,16,0.2,100
+Orange,47,0.9,9,0.1,160
+Clémentine,47,0.8,9,0.2,70
+Fraise,30,0.7,6,0.3,150
+Raisin,70,0.7,16,0.2,150
+Kiwi,60,1.1,11,0.6,80
+Poire,55,0.4,12,0.3,150
+Avocat,170,2,2,17,100
+Tomate,19,0.9,3,0.3,120
+Carotte,36,0.8,7,0.3,100
+Ratatouille,55,1.2,5,3,200
+Soupe,40,1.2,6,1,300
+Noix de cajou,590,18,27,46,30
+Cacahuètes,620,26,12,50,30
+Miel,320,0.4,80,0,20
+Confiture,250,0.4,60,0.1,20
+Sucre,400,0,100,0,5
+Mayonnaise,700,1,1,77,15
+Ketchup,110,1.2,24,0.2,15
+Pesto,450,5,6,45,30
+Sauce tomate,60,1.6,8,2,100
+Vinaigrette,450,0.5,4,48,15
+Lasagnes,140,8,12,7,350
+Pâtes bolognaise,140,7,17,5,350
+Pâtes carbonara,190,8,20,9,350
+Hachis parmentier,120,7,11,5,350
+Couscous,140,8,16,5,400
+Riz cantonais,170,6,24,5,300
+Paella,150,8,20,4,350
+Sushi,145,6,28,1,200
+Tacos,240,11,23,12,450
+Sandwich jambon beurre,265,11,32,10,220
+Panini,250,11,30,9,200
+Croque-monsieur,260,13,20,14,160
+Quiche,270,9,19,18,200
+Omelette,160,11,1,12,150
+Raclette,300,15,15,20,350
+Glace,210,3.5,25,11,100
+Gâteau au chocolat,420,6,45,24,80
+Cookie,480,5,62,23,40
+Barre protéinée,370,33,35,11,60
+Chips,540,6,50,34,40
+Jus de pomme,45,0.1,11,0,250
+Lait d'amande,24,0.5,3,1.1,250
+Boisson énergisante,45,0,11,0,250
+Vin,85,0.1,2.6,0,125`.split('\n').map(l=>{const [n,k,p,g,l_,q]=l.split(',');return{n,k:+k,p:+p,g:+g,l:+l_,q:+q}});
+const DRINK=/^(Eau|Lait|Jus|Soda|Café|Bière|Vin$|Boisson)/;
 const workouts=()=>(window.__fonte?.S.workouts||[]).filter(w=>key(new Date(w.startedAt))===key());
 function goals(){const P=D.p;if(!P)return null;
  const mb=10*P.kg+6.25*P.cm-5*P.age+(P.sexe==='f'?-161:5);
@@ -68,9 +150,10 @@ const ALIAS=[['pate a tartiner|nutella','Pâte à tartiner'],['pomme de terre|pa
 const UNITS=[['cuillere?s? a soupe|c\\.? ?a ?s',15],['cuillere?s? a cafe|c\\.? ?a ?c',5],['poignees?',30],['tranches?',0],['verres?',250],['canettes?',330],['bols?',250],['doses?|scoops?',30]];
 const NB={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,demi:.5};
 function parse(text){const out=[],miss=[];
- text.split(/[;+\n]|,(?!\d)|\bet\b|\bavec\b/i).map(x=>norm(x).trim()).filter(Boolean).forEach(x=>{
-  const al=ALIAS.find(([r])=>new RegExp('\\b(?:'+r+')').test(x));if(!al)return miss.push(x);
-  const a=BASE.find(b=>b.n.startsWith(al[1]));
+ text.split(/[;+\n]|,(?!\d)|\bet\b|\bavec\b|\baux? (?=poulet|thon|saumon|jambon|boeuf)/i).map(x=>norm(x).trim()).filter(Boolean).forEach(x=>{
+  const one=t=>t.replace(/(\w{3,})[sx]\b/g,'$1'),core=b=>one(norm(b.n).replace(/\(.*\)| cuite?s?\b| nature\b| 3%| 5%/g,'').trim()),sx=one(x);
+  let a=BASE.filter(b=>new RegExp('\\b'+core(b)+'\\b').test(sx)).sort((m,n)=>core(n).length-core(m).length)[0];
+  if(!a){const al=ALIAS.find(([r])=>new RegExp('\\b(?:'+r+')').test(x));if(!al)return miss.push(x);a=BASE.find(b=>b.n.startsWith(al[1]));}
   const g=x.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|l)\b/);
   const m=x.match(/^(\d+(?:[.,]\d+)?|une?|deux|trois|quatre|cinq|six|demi)\b/);
   const n=m?(NB[m[1]]??parseFloat(m[1].replace(',','.'))):null;
@@ -79,7 +162,7 @@ function parse(text){const out=[],miss=[];
   let q;
   if(g)q=parseFloat(g[1].replace(',','.'))*({kg:1000,l:1000,cl:10}[g[2]]||1);
   else if(u)q=(u[1]||(a.n==='Jambon blanc'?40:35))*(n||1)*size;
-  else{const unit={'Œuf (1 = 55 g)':55,'Banane':120,'Pomme':150,'Yaourt nature':125}[a.n];
+  else{const unit={'Nuggets':20,'Merguez':50,'Saucisse':60,'Sushi':30,'Cookie':40,'Œuf (1 = 55 g)':55,'Banane':120,'Pomme':150,'Yaourt nature':125}[a.n];
    q=unit&&n?unit*n*size:(n||size!==1?a.q*(n||1)*size:(D.last?.[a.n]||a.q));}
   out.push({...a,q:Math.round(q)});});
  return{out,miss};}
@@ -94,7 +177,7 @@ function draw(){let o=$('#nutri');if(!o){o=document.createElement('div');o.id='n
  <div class="nmac">${[['Protéines','p'],['Glucides','g'],['Lipides','l']].map(([l,i])=>`<div><small>${l}</small><b>${Math.round(T[i])}<em> / ${G[i]} g</em></b><i><u style="width:${pc(i)}%"></u></i></div>`).join('')}</div></section>
  <section class="nc"><div class="nr"><span><b>Boissons</b><small>${(T.e/1000).toFixed(2)} / ${(G.e/1000).toFixed(1)} L</small></span><button data-n="water">+ 250 ml</button></div><i><u style="width:${pc('e')}%"></u></i>
  <div class="nr"><span><b>Créatine</b><small>3 à 5 g par jour</small></span><button data-n="crea" class="${d.crea?'ok':''}">${d.crea?'✓ Prise':'Marquer prise'}</button></div></section>
- <section class="nc"><h3>Ajouter</h3><input id="n-txt" placeholder="Ex. assiette de pâtes, poulet, 2 œufs"><button class="main" data-n="guess">Estimer</button>
+ <section class="nc"><h3>Ajouter</h3><div class="nchips">${Object.keys(D.last||{}).filter(x=>x!=='Eau').slice(-8).reverse().map(x=>`<button data-n="quick" data-f="${esc(x)}">+ ${esc(x.replace(/ \(.*/,''))}</button>`).join('')}</div><input id="n-txt" placeholder="Ex. assiette de pâtes, poulet, 2 œufs"><button class="main" data-n="guess">Estimer</button>
  <input id="n-q" placeholder="Ou un aliment, un code-barres"><button data-n="off">Chercher un produit du commerce</button><div id="n-res"></div></section>
  <section class="nc"><h3>Quoi faire</h3>${advice().filter(a=>!/réatine/.test(a)).map(a=>`<p>${a}</p>`).join('')}</section>
  <section class="nc"><h3>Aujourd’hui</h3>${d.f.map((f,i)=>`<div class="nr"><span>${esc(f.n)}<small>${f.q} ${f.drink?'ml':'g'} · ${Math.round(f.k*f.q/100)} kcal</small></span><button data-n="del" data-i="${i}" aria-label="Supprimer">✕</button></div>`).join('')||'<p>Rien pour l’instant.</p>'}</section>
@@ -102,12 +185,17 @@ function draw(){let o=$('#nutri');if(!o){o=document.createElement('div');o.id='n
  o.innerHTML=h;if($('#n-q'))results();}
 function results(list){const q=($('#n-q').value||'').toLowerCase();found=list||[...D.mine,...BASE].filter(a=>a.n.toLowerCase().includes(q)).slice(0,q?8:5);
  $('#n-res').innerHTML=found.map((a,i)=>`<div class="nr"><span>${esc(a.n)}<small>${Math.round(a.k)} kcal · ${a.p} g prot. /100</small></span><input id="n-q${i}" inputmode="decimal" value="${a.q}"><button data-n="add" data-i="${i}">+</button></div>`).join('')||'<p>Pas dans la liste : lance la recherche produit.</p>';}
-async function off(){const q=$('#n-q').value.trim();if(!q)return;$('#n-res').textContent='Recherche…';
- try{const code=/^\d{8,14}$/.test(q);
+async function lookup(q){const code=/^\d{8,14}$/.test(q);
  const j=await(await fetch(code?`https://world.openfoodfacts.org/api/v2/product/${q}.json`:`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=8`)).json();
  const l=(code?[j.product]:j.products||[]).filter(x=>x&&x.nutriments&&x.nutriments['energy-kcal_100g']!=null).map(x=>{const n=x.nutriments;return{n:(x.product_name_fr||x.product_name||'Produit')+(x.brands?' ('+x.brands.split(',')[0]+')':''),k:+n['energy-kcal_100g'],p:+n.proteins_100g||0,g:+n.carbohydrates_100g||0,l:+n.fat_100g||0,q:+x.serving_quantity||100,drink:/beverages/.test((x.categories_tags||[]).join())}});
- if(l.length)results(l);else $('#n-res').textContent='Aucun résultat avec valeurs nutritionnelles.';
- }catch(e){$('#n-res').textContent='Recherche indisponible, réessaie dans un instant.';}}
+ return l;}
+async function off(){const q=$('#n-q').value.trim();if(!q)return;$('#n-res').textContent='Recherche…';
+ try{const l=await lookup(q);if(l.length)results(l);else $('#n-res').textContent='Aucun résultat avec valeurs nutritionnelles.';}catch(e){$('#n-res').textContent='Recherche indisponible, réessaie dans un instant.';}}
+async function guess(){const r=parse($('#n-txt').value),miss=[];if(r.miss.length)$('#n-res').textContent='Recherche des aliments inconnus…';
+ for(const m of r.miss){const name=m.replace(/^([\d.,]+\s*(g|ml)?|une?|des|du)\s+(de |d')?/,'');let p;try{p=(await lookup(name))[0]}catch(e){}
+  if(p){const g=m.match(/(\d+)\s*(g|ml)\b/);r.out.push({...p,q:g?+g[1]:p.q,n:p.n+' ⚠️ à vérifier'});}else miss.push(m);}
+ if(!$('#n-res'))return;results(r.out);
+ $('#n-res').insertAdjacentHTML('beforeend',`${miss.length?`<p>Introuvable : ${esc(miss.join(', '))}</p>`:''}${r.out.length?'<p>Vérifie les quantités.</p><button class="main" data-n="all">Tout ajouter</button>':''}`);}
 const push=(a,q)=>{day().f.push({n:a.n,k:a.k,p:a.p,g:a.g,l:a.l,q,drink:a.drink||DRINK.test(a.n),t:Date.now()});(D.last||(D.last={}))[a.n]=q;if(!BASE.some(b=>b.n===a.n))D.mine=[a,...D.mine.filter(m=>m.n!==a.n)].slice(0,40);save();draw();};
 const num=id=>parseFloat(($(id).value||'').replace(',','.'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=b.dataset.n,i=+b.dataset.i;
@@ -117,7 +205,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b
  if(n==='water')push(BASE.find(a=>a.n==='Eau'),250);
  if(n==='add'){const q=num('#n-q'+i);if(q>0)push(found[i],q);}
  if(n==='del'){day().f.splice(i,1);save();draw();} if(n==='off')off();
- if(n==='guess'){const r=parse($('#n-txt').value);results(r.out);if(!r.out.length)return;$('#n-res').insertAdjacentHTML('beforeend',`<p>Quantités estimées, corrige si besoin.${r.miss.length?' Non reconnu : '+esc(r.miss.join(', ')):''}</p><button class="main" data-n="all">Tout ajouter</button>`);}
+ if(n==='guess')guess();
+ if(n==='quick'){const f=[...D.mine,...BASE].find(f=>f.n===b.dataset.f);if(f)push(f,D.last?.[f.n]||f.q);}
  if(n==='all')found.map((a,j)=>[a,num('#n-q'+j)]).forEach(([a,q])=>{if(q>0)push(a,q);});
  if(n==='exp')navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('Copié.'));});
 document.addEventListener('input',e=>{if(e.target.id==='n-q')results();});
@@ -139,6 +228,8 @@ const st=document.createElement('style');st.textContent=`#nutri{position:fixed;i
 .nring>div{width:122px;height:122px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}.nring b{font-size:30px}
 .nring small,.nmac small{color:var(--muted)}.nmac{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.nmac em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}.nmac b{display:block}
 #nutri i{display:block;height:6px;background:var(--surface-3);border-radius:6px;overflow:hidden;margin-top:4px}#nutri i u{display:block;height:100%;background:var(--accent)}
+.nchips{display:flex;gap:8px;overflow-x:auto;margin-top:6px}#nutri .nchips button{white-space:nowrap;border-radius:99px;padding:8px 12px;font-size:14px}
+#nutri .nh{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}#n-res .nr{border-bottom:1px solid var(--line)}
 .nfoot{display:flex;gap:8px;justify-content:center;margin-top:16px}`;
 document.head.appendChild(st);
 if(window.__fonte)window.__fonte.render();
