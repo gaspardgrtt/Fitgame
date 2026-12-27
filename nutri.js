@@ -43,6 +43,102 @@ Soda,42,0,10.5,0,330
 Café / thé sans sucre,1,0,0,0,150
 Bière,43,0.5,3.5,0,330
 Eau,0,0,0,0,250
+Galette des rois,440,7,36,30,80
+Frangipane,430,8,30,31,60
+Éclair au chocolat,260,6,30,13,100
+Chou à la crème,290,6,28,17,80
+Millefeuille,310,4,35,17,110
+Tarte aux pommes,250,3,35,11,120
+Tarte au citron,330,4,40,17,110
+Tiramisu,290,5,28,17,120
+Mousse au chocolat,230,6,24,12,100
+Crème brûlée,300,4,20,22,120
+Flan pâtissier,200,5,30,7,130
+Far breton,220,6,35,6,120
+Broyé du Poitou,490,6,62,24,40
+Riz au lait,120,3,20,3,150
+Cheesecake,320,6,26,21,110
+Brownie,430,5,50,23,60
+Muffin,390,6,47,20,90
+Donut,420,6,45,24,60
+Gaufre,370,7,45,18,70
+Madeleine,440,6,52,23,25
+Financier,450,7,45,27,30
+Macaron,420,8,50,21,15
+Quatre-quarts,420,6,48,23,60
+Chausson aux pommes,340,4,40,18,100
+Pain aux raisins,340,6,48,14,110
+Chouquette,350,8,40,17,12
+Bûche de Noël,330,5,40,17,90
+Chocolatine,430,8,46,23,70
+Bonbons,350,5,80,0,30
+Kinder,560,9,53,35,21
+Oreo,480,5,69,20,33
+BN,460,6,70,17,36
+Prince,465,7,69,17,40
+Granola,450,9,62,18,60
+Fromage râpé,390,27,1,31,30
+Chèvre,270,17,1,22,40
+Roquefort,370,19,1,32,30
+Saucisson,420,26,1,35,40
+Pâté,330,13,2,30,50
+Rillettes,420,15,1,40,40
+Foie gras,460,7,4,46,40
+Chorizo,450,24,2,38,30
+Jambon cru,230,28,0,13,50
+Huîtres,70,9,4,2,100
+Saumon fumé,180,22,0,10,60
+Cacahuètes apéro,620,26,12,50,30
+Crackers,470,9,62,20,30
+Olives,150,1,3,15,30
+Guacamole,160,2,4,15,50
+Houmous,290,7,12,23,50
+Pop-corn,450,9,60,18,40
+Nachos,500,7,60,26,80
+Hot-dog,270,10,23,15,150
+Wrap poulet,210,11,23,8,220
+Nems,220,8,22,11,70
+Samoussa,260,8,28,13,60
+Raviolis,100,4,14,3,300
+Gratin dauphinois,150,4,12,9,250
+Tartiflette,190,9,11,12,350
+Fondue savoyarde,260,13,10,17,250
+Choucroute,120,7,4,8,400
+Cassoulet,170,10,11,9,350
+Blanquette de veau,120,12,4,6,350
+Bœuf bourguignon,130,14,4,6,300
+Poulet curry,130,12,5,7,300
+Chili con carne,120,9,10,5,350
+Tartare de bœuf,180,19,1,11,180
+Poisson pané,220,13,17,11,100
+Moules,120,18,5,3,200
+Salade César,160,9,7,11,300
+Taboulé,160,4,22,6,200
+Galette bretonne,190,10,18,9,200
+Crêpe au Nutella,340,6,42,17,100
+Nouilles instantanées,450,9,60,19,85
+Ramen,90,5,11,3,500
+Burrito,200,10,23,8,350
+Big Mac,230,12,19,12,215
+McNuggets,260,15,17,15,100
+Potatoes,210,3,28,10,150
+Dinde rôtie,160,29,0,5,150
+Chapon,220,27,0,12,150
+Marrons,180,3,35,2,80
+Ananas,52,0.5,12,0.1,150
+Mangue,65,0.8,14,0.3,150
+Pêche,40,0.9,9,0.3,150
+Melon,35,0.8,7,0.2,200
+Pastèque,32,0.6,7,0.2,250
+Dattes,280,2,65,0.4,30
+Champagne,80,0.3,1.5,0,125
+Pastis,270,0,3,0,30
+Cidre,45,0,3,0,250
+Cocktail,150,0,18,0,200
+Smoothie,60,0.8,13,0.3,250
+Chocolat chaud,80,3.5,11,2.5,250
+Sirop à l'eau,30,0,7.5,0,250
+Thé glacé,30,0,7,0,330
 Semoule cuite,120,4,24,0.5,200
 Quinoa cuit,120,4.4,19,1.9,180
 Boulgour cuit,110,3.5,22,0.4,180
@@ -125,7 +221,7 @@ Jus de pomme,45,0.1,11,0,250
 Lait d'amande,24,0.5,3,1.1,250
 Boisson énergisante,45,0,11,0,250
 Vin,85,0.1,2.6,0,125`.split('\n').map(l=>{const [n,k,p,g,l_,q]=l.split(',');return{n,k:+k,p:+p,g:+g,l:+l_,q:+q}});
-const DRINK=/^(Eau|Lait|Jus|Soda|Café|Bière|Vin$|Boisson)/;
+const DRINK=/^(Eau|Lait|Jus|Soda|Café|Bière|Vin$|Boisson|Champagne|Pastis|Cidre|Cocktail|Smoothie|Chocolat chaud|Sirop|Thé glacé)/;
 const workouts=()=>(window.__fonte?.S.workouts||[]).filter(w=>key(new Date(w.startedAt))===key());
 function goals(){const P=D.p;if(!P)return null;
  const mb=10*P.kg+6.25*P.cm-5*P.age+(P.sexe==='f'?-161:5);
@@ -162,8 +258,9 @@ function parse(text){const out=[],miss=[];
   let q;
   if(g)q=parseFloat(g[1].replace(',','.'))*({kg:1000,l:1000,cl:10}[g[2]]||1);
   else if(u)q=(u[1]||(a.n==='Jambon blanc'?40:35))*(n||1)*size;
-  else{const unit={'Nuggets':20,'Merguez':50,'Saucisse':60,'Sushi':30,'Cookie':40,'Œuf (1 = 55 g)':55,'Banane':120,'Pomme':150,'Yaourt nature':125}[a.n];
+  else{const unit={'Madeleine':25,'Macaron':15,'Kinder':21,'Oreo':11,'BN':18,'Chouquette':12,'Nems':70,'Huîtres':12,'Nuggets':20,'Merguez':50,'Saucisse':60,'Sushi':30,'Cookie':40,'Œuf (1 = 55 g)':55,'Banane':120,'Pomme':150,'Yaourt nature':125}[a.n];
    q=unit&&n?unit*n*size:(n||size!==1?a.q*(n||1)*size:(D.last?.[a.n]||a.q));}
+  if(/^(Vin|Champagne)$/.test(a.n)&&/verre|coupe/.test(x))q=125*(n||1);
   out.push({...a,q:Math.round(q)});});
  return{out,miss};}
 let found=[];
