@@ -12,7 +12,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fitness">
 <meta name="theme-color" content="#F5F6F8">
-<style>html{background:#F5F6F8}html[data-ui="dark"]{background:#0B0B0D}body{margin:0}[hidden]{display:none!important}</style>
+<style>html{background:#F5F6F8}html[data-ui="dark"]{background:#0B0B0D}body{margin:0}[hidden]{display:none!important}.mile2{display:flex;flex-direction:column;gap:12px}.m2-top{display:flex;align-items:center;gap:14px}
+.m2-emo{font-size:34px;width:64px;height:64px;flex:none;border-radius:18px;background:var(--accent-soft);display:grid;place-items:center}
+.m2-v{font-size:32px;font-weight:800;line-height:1.1}.m2-v small{font-size:15px;font-weight:600;color:var(--muted)}.m2-s{color:var(--muted);font-size:14px}.m2-s b{color:var(--fg)}
+.m2-bar{height:10px;border-radius:10px;background:var(--surface-3);overflow:hidden}.m2-bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.m2-f{display:flex;justify-content:space-between;gap:10px;font-size:14px}.m2-h{font-size:12px;color:var(--faint)}
+</style>
 <script>try{var s=(JSON.parse(localStorage.getItem('carnet-fonte.v1')||'{}').settings)||{},m=s.redV?(s.theme||'dark'):'dark',d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.ui=d?'dark':'light';document.documentElement.dataset.pal=s.palette||'rouge';var F={whoop:1,synthwave:1,cyber:1,aurore:1,volcan:1,matrix:1,galaxie:1,glace:2,sakura:2}[s.palette];if(F){d=F===1;document.documentElement.dataset.ui=d?'dark':'light';document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8';}if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('pwa');document.querySelector('meta[name="theme-color"]').content=d?'#0B0B0D':'#F5F6F8'}catch(e){}</script>
 </head>
 <body>
@@ -1478,162 +1483,13 @@ const MILES = [[1.3, 'une voiture'], [6, 'un éléphant d’Afrique'], [12, 'un 
 function mileCard(ws, sub) {
   const t = ws.reduce((a, w) => a + (w.volume || 0), 0) / 1000; if (!t) return '';
   const i = MILES.findIndex(m => m[0] > t), next = i < 0 ? null : MILES[i], prev = i < 0 ? MILES[MILES.length - 1] : MILES[i - 1], n = v => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 100 ? 1 : 0 }), p0 = prev ? prev[0] : 0;
-  return `<section class="card mile"><div><div class="eyebrow" style="margin-bottom:8px">Soulevé depuis le début</div><div class="mile-v"><span data-cu="${t < 100 ? Math.round(t * 10) / 10 : Math.round(t)}">${n(t)}</span><small>tonnes</small></div></div>
-  <div class="mile-t">${prev ? `Tu as déjà soulevé l’équivalent d’environ <b>${prev[1]}</b>.` : 'C’est parti, ton premier palier arrive vite.'}</div>
-  ${next ? `<div><div class="goal-bar"><i style="width:${Math.max(3, Math.min(100, (t - p0) / (next[0] - p0) * 100)).toFixed(1)}%"></i></div><div class="mile-f" style="margin-top:9px"><span>Prochain : <b>${next[1]}</b></span><span class="num" style="white-space:nowrap">encore ${n(Math.max(.1, next[0] - t))} t</span></div></div>` : ''}${sub || ''}</section>`;
+  const emo = ['🚗','🐘','🚌','🐋','🚛','🚀','🐳','🗽','🚄','🛰️','✈️','🚙','🚀','🗼','🗼'];
+  const pct = next ? Math.max(3, Math.min(100, (t - p0) / (next[0] - p0) * 100)) : 100;
+  return `<section class="card mile2"><div class="eyebrow">Ton total soulevé</div>
+  <div class="m2-top"><span class="m2-emo">${prev ? emo[MILES.indexOf(prev)] : '🏋️'}</span><div><div class="m2-v">${n(t)} <small>tonnes</small></div><div class="m2-s">${prev ? `Plus lourd que <b>${prev[1]}</b>` : 'Ton premier palier arrive vite'}</div></div></div>
+  ${next ? `<div class="m2-bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="m2-f"><span>Objectif : ${next[1]}</span><b>${Math.floor(pct)} %</b></div><div class="m2-s">Il te reste ${n(Math.max(.1, next[0] - t))} tonnes.</div>` : ''}
+  <div class="m2-h">Calculé en additionnant charge × répétitions de toutes tes séries.</div>${sub || ''}</section>`;
 }
-// Les 7 jours en barres : hauteur = volume du jour
-function weekBars() {
-  const today = startOfDay(Date.now()), w0 = startOfWeek(Date.now()), by = new Map();
-  S.workouts.forEach(w => { const k = dkey(w.endedAt), o = by.get(k) || { n: 0, v: 0 }; o.n++; o.v += w.volume || 0; by.set(k, o); });
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(w0); d.setDate(d.getDate() + i); return { t: d.getTime(), o: by.get(dkey(d.getTime())) }; }), max = Math.max(1, ...sortedWorkouts().slice(0, 12).map(w => w.volume || 0), ...days.map(d => d.o ? d.o.v : 0));
-  return `<div class="wkb" aria-label="Jours entraînés cette semaine">${days.map((d, i) => {
-    const h = d.o ? Math.max(24, Math.round(d.o.v / max * 100)) : 0, fut = d.t > today, lab = cap(fmtDateLong(d.t)) + (d.o ? ` : ${plural(d.o.n, 'séance')}${d.o.v ? ', ' + fmtVol(d.o.v) : ''}` : ''), c = `<span class="b">${h ? `<i style="height:${h}%"></i>` : ''}</span><span>${'LMMJVSD'[i]}</span>`, cls = (d.t === today ? 'now' : '') + (fut ? ' fut' : '');
-    return fut ? `<span class="${cls}" aria-label="${esc(lab)}">${c}</span>` : `<button class="${cls}" data-a="cal-day" data-t="${d.t}" aria-label="${esc(lab)}">${c}</button>`; }).join('')}</div>`;
-}
-// Les grands chiffres défilent une fois à l'ouverture
-function countUp() {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  document.querySelectorAll('#app [data-cu]').forEach(el => {
-    const end = +el.dataset.cu, fin = el.textContent, dec = end % 1 ? 1 : 0, t0 = performance.now(); if (!(end > 0)) return;
-    const step = now => { if (!el.isConnected) return; const k = Math.min(1, (now - t0) / 900), v = end * (1 - Math.pow(1 - k, 4)); if (k >= 1) { el.textContent = fin; return; } el.textContent = v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); requestAnimationFrame(step); };
-    requestAnimationFrame(step); setTimeout(() => { el.textContent = fin; }, 1100);
-  });
-}
-function tplSheet(t) {
-  const its = planItems(t), kept = !t.items.length && its.length;
-  const sets = its.reduce((a, i) => a + (i.sets || 0), 0);
-  modal(`<div class="sh-top">${bodyArt(tplMuscles(t))}<div class="grow"><h2>${esc(t.name)}</h2><div class="small muted">${its.length ? `${plural(its.length, 'exercice')} · ${plural(sets, 'série')}` : 'Aucun exercice pour l’instant'}</div></div></div>
-  ${its.length ? `<ul class="hero-ex">${its.map(i => `<li><span>${esc(exName(i.exId))}</span><span class="num">${i.sets} × ${esc(i.reps || '–')}</span></li>`).join('')}</ul>` : ''}${kept ? '<p class="xs muted" style="margin-top:8px">Repris de la dernière fois que tu l’as faite.</p>' : ''}${t.notes ? `<p class="small muted" style="margin-top:8px;overflow-wrap:anywhere">${esc(t.notes)}</p>` : ''}
-  <div class="stack" style="gap:8px;margin-top:16px">${its.length ? `<button class="btn primary lg block" data-a="tpl-run" data-id="${t.id}">${I.play} Commencer</button>` : ''}<div class="row"><button class="btn grow" data-a="tpl-edit" data-id="${t.id}">${I.edit} ${its.length ? 'Modifier' : 'Ajouter des exercices'}</button><button class="btn" data-a="tpl-menu" data-id="${t.id}">Plus</button></div>${its.length ? '' : `<button class="btn block" data-a="tpl-fill" data-id="${t.id}">${I.star} Laisser Max la remplir</button>`}</div>`);
-}
-function weekStreak() {
-  const g = S.settings.weekGoal || 3, counts = new Map();
-  S.workouts.forEach(w => { const k = startOfWeek(w.endedAt); counts.set(k, (counts.get(k) || 0) + 1); });
-  const w0 = startOfWeek(Date.now()), cur = counts.get(w0) || 0;
-  let streak = cur >= g ? 1 : 0, w = prevWeek(w0);
-  while ((counts.get(w) || 0) >= g) { streak++; w = prevWeek(w); }
-  return { streak, cur, g };
-}
-function targetFirstInt(reps) { const m = String(reps || '').match(/\d+/); return m ? +m[0] : null; }
-
-/* ───────────── Ready-made sessions ───────────── */
-const P = (name, sets, reps, rest) => ({ exId: 'b_' + slug(name), sets, reps, rest, notes: '' });
-const PRESETS = [
-  { key: 'biceps-abdos', name: 'Biceps / Abdos', items: [P('Curl barre EZ', 3, '8-10', 90), P('Curl incliné', 3, '10-12', 75), P('Curl marteau', 3, '10-12', 60), P('Curl à la poulie basse', 3, '12-15', 60), P('Relevé de jambes suspendu', 3, '10-15', 60), P('Crunch à la poulie haute', 3, '12-15', 60), P('Gainage (secondes)', 3, '45', 45)] },
-  { key: 'pec-triceps', name: 'Pectoraux / Triceps', items: [P('Développé couché', 4, '6-8', 150), P('Développé incliné aux haltères', 3, '8-10', 120), P('Écarté poulie vis-à-vis', 3, '12-15', 60), P('Dips (buste penché)', 3, '8-12', 90), P('Barre au front', 3, '8-10', 90), P('Extension triceps à la corde', 3, '12-15', 60)] },
-  { key: 'epaules-dos', name: 'Épaules / Dos', items: [P('Tractions pronation', 4, '6-10', 120), P('Rowing barre', 4, '8-10', 120), P('Tirage horizontal à la poulie', 3, '10-12', 90), P('Développé militaire', 4, '6-8', 120), P('Élévations latérales', 4, '12-15', 60), P('Face pull', 3, '15', 60), P('Oiseau aux haltères', 3, '12-15', 60)] }
-];
-const PRESET_MATCH = { 'biceps-abdos': n => /bicep/.test(n) && /abdo/.test(n) && !/(^|-)dos(-|$)/.test(n), 'pec-triceps': n => /pec/.test(n) && /tricep/.test(n) && !/epaule/.test(n), 'epaules-dos': n => /epaule/.test(n) && /dos/.test(n) };
-// Une séance créée puis laissée vide et sans nom n'est pas gardée
-function dropBlankTpl() {
-  if (stack.some(x => x.v === 'editor')) return;
-  const n = S.templates.length; S.templates = S.templates.filter(t => t.items.length || t.notes || !/^nouvelle-seance(-|$)/.test(slug(t.name || 'Nouvelle séance')));
-  if (S.templates.length !== n) Store.touchLib();
-}
-// Muscles cités dans un nom de séance, triés : « Pec triceps » = « Pectoraux / Triceps »
-const nameKey = n => { const s = slug(n || ''), k = [['pec', 'pecs'], ['poitrine', 'pecs'], ['dos', 'dos'], ['epaule', 'epaules'], ['bicep', 'biceps'], ['tricep', 'triceps'], ['jambe', 'jambes'], ['leg', 'jambes'], ['abdo', 'abdos'], ['cardio', 'cardio']]; return Array.from(new Set(s.split('-').map(w => (k.find(x => w.startsWith(x[0])) || [])[1]).filter(Boolean))).sort().join('+'); };
-// Rangement : une seule séance par combinaison voulue. Le reste, s'il contient des exercices, va dans « Séances rangées » (rien n'est perdu)
-function tidyTemplates() {
-  const want = [['Biceps / Abdos', ['abdos+biceps'], 1], ['Pectoraux / Triceps', ['pecs+triceps'], 1], ['Épaules / Dos', ['dos+epaules'], 1], ['Dos / Épaules / Biceps', ['biceps+dos+epaules', 'abdos+biceps+dos']], ['Pecs / Triceps / Épaules', ['epaules+pecs+triceps']], ['Jambes / Cardio', ['cardio+jambes', 'jambes']]];
-  const used = t => S.workouts.filter(w => w.templateId === t.id || slug(w.name || '') === slug(t.name || '')).length, sig = t => JSON.stringify(t.items.map(i => [i.exId, i.sets, i.reps]));
-  const old = S.templates.slice(), taken = new Set(), keep = [], arch = S.archived || (S.archived = []);
-  want.forEach(([name, keys, own], o) => {
-    const c = old.filter(t => keys.includes(nameKey(t.name))).sort((a, b) => !!b.items.length - !!a.items.length || used(b) - used(a) || b.items.length - a.items.length || (b.updatedAt || 0) - (a.updatedAt || 0));
-    const w = c[0] || { id: uid(), notes: '', items: [], createdAt: Date.now() + o };
-    c.slice(1).forEach(t => { if (sig(t) === sig(w)) taken.add(t.id); });
-    if (!own || !c.length || /\(/.test(w.name)) w.name = name;
-    w.order = o; w.updatedAt = Date.now(); taken.add(w.id); keep.push(w);
-  });
-  old.forEach(t => { if (!taken.has(t.id) && (t.items.length || t.notes)) arch.push(t); });
-  S.templates = keep;
-}
-function clearPresetExercises() {
-  const used = new Set(S.workouts.map(w => w.templateId));
-  PRESETS.forEach(p => {
-    const match = t => t.preset === p.key || PRESET_MATCH[p.key](slug(t.name));
-    const same = t => JSON.stringify(t.items) === JSON.stringify(p.items);
-    const cands = S.templates.filter(match);
-    // auto-added copy next to a session the user created himself → remove the copy
-    const autos = cands.filter(t => t.preset === p.key && t.name === p.name && !used.has(t.id) && same(t));
-    if (cands.length > autos.length) S.templates = S.templates.filter(t => !autos.includes(t));
-    // remove the predefined exercises (only if untouched)
-    S.templates.forEach(t => { if (match(t) && same(t)) { t.items = []; t.updatedAt = Date.now(); } });
-  });
-  S.presetsV = 3;
-  Store.touchLib();
-}
-
-/* ───────────── Navigation ───────────── */
-let tab = 'home';
-let stack = []; // [{v:'editor', id}, ...]
-let ui = { libQ: '', libMuscle: null, libEquip: null, pick: null, histQ: '', progQ: '', metric: 'e1', period: '3m', wkIdx: 0 };
-const top = () => stack[stack.length - 1] || null;
-function go(v) { stack.push(v); render(); appScroll(0); }
-function back() { stack.pop(); dropBlankTpl(); render(); }
-function setTab(t) { if (t === 'suivi') t = ui.suivi || 'progress'; if (t === 'progress' || t === 'history' || t === 'muscles') ui.suivi = t; tab = t; stack = []; dropBlankTpl(); render(); appScroll(0); }
-
-/* ───────────── Render root ───────────── */
-const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-const PALETTES = [['rouge', 'Rouge', '#EE4A53', '#D52D3B', false, '#0B0B0D'], ['ocean', 'Océan', '#5AA8FF', '#1F6FEB', false, '#0B0B0D'], ['emeraude', 'Émeraude', '#3EDC9A', '#0F9D6B', false, '#0B0B0D'], ['violet', 'Violet', '#A47CFF', '#6D3BF5', false, '#0B0B0D'], ['sunset', 'Sunset', '#FFB04D', '#EE6A12', false, '#0B0B0D'], ['marine', 'Bleu marine', '#3F7DF6', '#0D1B37', 'amb', '#060F22'], ['minuit', 'Minuit', '#67E8F9', '#0891B2', 'amb', '#040A13'], ['or', 'Noir & or', '#F5D27A', '#C8922E', 'amb', '#0B0906'], ['ete', 'Été', '#FFB04D', '#14C8BE', true, '#03131A'], ['noel', 'Noël', '#D42A2A', '#1E9650', true, '#05120C'], ['printemps', 'Printemps', '#FF8CC0', '#5AD296', true, '#150912'], ['valentin', 'St-Valentin', '#FF7AA8', '#C8102E', true, '#16060B'], ['synthwave', 'Synthwave', '#FF8BD0', '#A23BFF', 'univ', '#12062B', 'dark'], ['cyber', 'Néon Tokyo', '#00E5FF', '#FF2BD6', 'univ', '#07060D', 'dark'], ['aurore', 'Aurore', '#3DFFB0', '#7C5CFF', 'univ', '#04111A', 'dark'], ['volcan', 'Volcan', '#FFC24D', '#E8290B', 'univ', '#0D0605', 'dark'], ['matrix', 'Matrix', '#7CFFAE', '#00B348', 'univ', '#020703', 'dark'], ['galaxie', 'Galaxie', '#E0B0FF', '#8B5CF6', 'univ', '#05040F', 'dark'], ['glace', 'Glace', '#7DD3FC', '#0284C7', 'univ', '#EAF6FF', 'light'], ['sakura', 'Sakura', '#FF9EC0', '#E8457A', 'univ', '#FFF3F6', 'light'], ['ios', 'Épuré', '#5AC8FA', '#007AFF', 'univ', '#F2F2F7'], ['whoop', 'Performance', '#00F19F', '#0093E7', 'univ', '#000000', 'dark']];
-function applyTheme() {
-  if (!S.settings.redV) { S.settings.redV = 1; S.settings.theme = 'dark'; }
-  const m = S.settings.theme || 'dark', forced = (PALETTES.find(p => p[0] === S.settings.palette) || [])[6];
-  const dark = forced ? forced === 'dark' : (m === 'dark' || (m === 'auto' && darkMQ && darkMQ.matches));
-  const v = dark ? 'dark' : 'light';
-  if (document.documentElement.dataset.ui !== v) document.documentElement.dataset.ui = v;
-  const pal = PALETTES.some(p => p[0] === S.settings.palette) ? S.settings.palette : 'rouge';
-  if (document.documentElement.dataset.pal !== pal) document.documentElement.dataset.pal = pal;
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()) || (dark ? '#0B0B0D' : '#F5F6F8');
-}
-function appearanceSheet() {
-  ui.appSheet = true;
-  const s = S.settings, mode = s.theme || 'dark', pal = s.palette || 'rouge';
-  const sw = list => `<div class="pal-grid">${list.map(([k, l, a, b, , bg]) => `<button class="pal ${pal === k ? 'on' : ''}" data-a="palette" data-k="${k}" aria-pressed="${pal === k}"><i style="background:linear-gradient(140deg,${a},${b});box-shadow:0 0 0 4px ${bg},0 0 0 5px var(--line-strong)"></i>${l}</button>`).join('')}</div>`;
-  const forcedNote = (PALETTES.find(p => p[0] === pal) || [])[6] ? `<p class="xs muted" style="margin-top:6px">Le thème « ${(PALETTES.find(p => p[0] === pal) || [])[1]} » impose son mode. Le réglage ci-dessus s'applique aux autres thèmes.</p>` : '';
-  modal(`<h2>Apparence</h2><div class="field" style="margin-top:14px"><label>Mode</label><div class="seg" role="group" aria-label="Mode">${[['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Automatique']].map(([k, l]) => `<button class="${mode === k ? 'on' : ''}" data-a="theme" data-k="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div>${forcedNote}</div>
-  <div class="field" style="margin-top:18px"><label>Couleurs</label><p class="xs muted" style="margin:-2px 0 4px">Change seulement les boutons et les accents.</p>${sw(PALETTES.filter(p => p[4] === false))}</div>
-  <div class="field" style="margin-top:18px"><label>Univers ✨</label><p class="xs muted" style="margin:-2px 0 4px">Thèmes complets. La plupart imposent leur mode ; Épuré suit ton réglage clair / sombre.</p>${sw(PALETTES.filter(p => p[4] === 'univ'))}</div>
-  <div class="field" style="margin-top:18px"><label>Ambiances</label><p class="xs muted" style="margin:-2px 0 4px">Change aussi tout le fond de l'app.</p>${sw(PALETTES.filter(p => p[4] === 'amb'))}</div>
-  <div class="field" style="margin-top:18px"><label>Saisons</label>${sw(PALETTES.filter(p => p[4] === true))}</div>
-  <button class="btn primary block" style="margin-top:20px" data-a="close">Terminé</button>`);
-}
-if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (S.settings.theme === 'auto') applyTheme(); });
-function appScroll(y) { window.scrollTo(0, y || 0); }
-function appY() { return window.scrollY || document.documentElement.scrollTop || 0; }
-// Hide the floating bar while the keyboard is open (it would otherwise ride up above it)
-document.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('input:not([type=checkbox]):not([type=file]),textarea,select')) document.body.classList.add('kb'); });
-document.addEventListener('focusout', () => setTimeout(() => { const t = document.activeElement; if (!(t && t.matches && t.matches('input,textarea,select'))) document.body.classList.remove('kb'); }, 60));
-function render() {
-  applyTheme();
-  const t = top();
-  const app = $('#app');
-  let html = '';
-  const inWorkout = t && t.v === 'workout';
-  if (t) {
-    html = ({ editor: viewEditor, library: viewLibrary, workout: viewWorkout, summary: viewSummary, wdetail: viewWorkoutDetail, exercise: viewExercise, photos: viewPhotos, friends: viewFriends })[t.v](t);
-  } else {
-    html = ({ home: viewHome, templates: viewTemplates, history: viewHistory, progress: viewProgress, muscles: viewMuscles, profile: viewProfile })[tab]();
-  }
-  app.className = inWorkout || (t && (t.v === 'library' && ui.pick)) ? 'full' : '';
-  app.innerHTML = html;
-  if (!t && tab === 'home' && window.nutriCard) window.nutriCard();
-  updateNav(!(inWorkout || (t && t.v === 'library' && ui.pick)));
-  { const cr = $('#coach-root'), show = !(inWorkout || (t && t.v === 'library' && ui.pick)); if (!show) cr.innerHTML = ''; else if (!cr.firstChild) cr.innerHTML = `<button class="coach-fab" data-a="coach-open" aria-label="Parler à Max, ton coach">${mascot(42)}</button>`; }
-  const key = (t ? t.v + ':' + (t.id || '') : 'tab:' + tab);
-  if (key !== lastViewKey) { app.classList.add('view-in'); lastViewKey = key; countUp(); }
-  justDone = null;
-  renderFloat();
-  afterRender();
-  grpWatch();
-  frWatch();
-}
-let lastViewKey = null, justDone = null;
-const TABS = ['home','templates','suivi','profile'];
-// « Suivi » regroupe progression, historique et muscles
-const SUIVI = [['progress', 'Progression'], ['history', 'Historique'], ['muscles', 'Muscles']];
-const navTab = () => SUIVI.some(x => x[0] === tab) ? 'suivi' : tab;
-const suiviSeg = () => `<div class="seg" role="tablist" aria-label="Suivi">${SUIVI.map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-a="suivi-seg" data-t="${k}">${l}</button>`).join('')}</div>`;
 function viewMuscles() {
   return `<div class="stack-lg"><div class="page-head"><h1>Suivi</h1></div>${suiviSeg()}${S.workouts.length ? `<section class="stack">${recoveryCard(coachData().rec)}</section>` + muscleSplit() : `<div class="empty"><h3>Pas encore de données</h3><p class="muted small">Termine une séance : ta récupération et tes séries par muscle s’afficheront ici.</p></div>`}</div>`;
 }
@@ -4653,6 +4509,7 @@ window.__fonte = { get S() { return S; }, programNow, programPdf, progPlans, pla
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/nutri.js' }));
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/prepa.js' }));
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/motiv.js' }));
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/game.js' }));
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>

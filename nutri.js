@@ -331,3 +331,5 @@ const st=document.createElement('style');st.textContent=`#nutri{position:fixed;i
 document.head.appendChild(st);
 if(window.__fonte)window.__fonte.render();
 })();
+window.nutriStats=()=>{const G=goals();return Object.entries(D.days).map(([k,d])=>{const t=d.f.reduce((t,f)=>{t.p+=f.p*f.q/100;if(f.drink)t.e+=f.q;return t},{p:0,e:0});
+ return{k,crea:!!d.crea,n:d.f.length,prot:!!G&&t.p>=G.p*.95,eau:!!G&&t.e>=G.e*.9};});};
