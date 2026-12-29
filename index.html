@@ -1080,52 +1080,35 @@ button.last-card{display:flex;gap:16px}
 .sh-top .tpl-art{width:92px;height:110px;flex:none}
 .sh-top h2{font-size:24px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px;overflow-wrap:anywhere}
 /* Suivi */
-.big4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center;padding:20px 18px}
-.big4 .ring.sm{width:100%!important;max-width:190px;margin:0 auto}
-.big4 .sring-l{display:none}
-.big4 .sring-h{margin-top:8px;font-size:12.5px}
-.b3{display:flex;flex-direction:column;gap:14px}
-.b3 > div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 8px}
-.b3 b{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.b3 span{font-size:13px;color:var(--muted)}
-.b3 b{grid-column:1/-1}
-.b3 span{white-space:nowrap}
-.b3 span:nth-child(2){text-align:right;order:2}
-.b3 span:nth-child(3){order:1}
-.b3 .goal-bar{order:3}
-.big4 .sring-h{white-space:normal!important;overflow:visible!important}
-@media (max-width:350px){.big4{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:18px 14px}.b3 span{font-size:12px}}
-.b3 .goal-bar{grid-column:1/-1;margin-top:7px}
-.rec-body{gap:18px;margin:8px 0 18px}
-:root:root .rec-body svg.tpl-art{width:142px!important;height:169px!important}
-.rec-key{display:flex;flex-direction:column;gap:3px}
-/* Séance en cours */
-.wk-prog{height:4px;border-radius:4px;background:var(--surface-3);overflow:hidden;margin:4px 0 6px}
-.wk-prog i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .5s var(--ease)}
-.set-in,.vbtn{height:54px;border-radius:15px}
-.set-in{font-size:23px!important;font-weight:700}
-.set-row .n{font-size:18px}
-.set-row.next .set-in{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 34%,transparent)}
-.set-row.next .n{color:var(--fg)}
-.set-row.next .vbtn{color:var(--fg)}
-/* Fin de séance */
-:root:root .sum-hero{align-items:center;text-align:center;background:color-mix(in srgb,var(--accent) 17%,var(--surface));border:0;border-radius:28px;padding:28px 20px 26px;gap:8px;--surface-3:color-mix(in srgb,var(--fg) 14%,var(--surface))}
-.sum-hero .tpl-art{width:160px;height:190px;margin-bottom:10px}
-.sum-hero .bm:not(.on){stroke:none}
-.sum-hero .mile-v{margin-top:10px}
-/* Mouvement, une seule fois à l'ouverture d'un onglet */
-@media (prefers-reduced-motion:no-preference){
-.view-in .wkb .b i{animation:growY .7s var(--ease) both}
-.view-in .wkb > :nth-child(2) i{animation-delay:.05s}.view-in .wkb > :nth-child(3) i{animation-delay:.1s}.view-in .wkb > :nth-child(4) i{animation-delay:.15s}.view-in .wkb > :nth-child(5) i{animation-delay:.2s}.view-in .wkb > :nth-child(6) i{animation-delay:.25s}.view-in .wkb > :nth-child(7) i{animation-delay:.3s}
-.view-in .goal-bar i,.view-in .rec-bar i{animation:growX .8s var(--ease) both;transform-origin:left}
-.view-in .rg-fg{animation:draw 1s var(--ease) both}
-.view-in .hero-art .bm.on,.view-in .sum-hero .bm.on{animation:lit .7s .15s ease-out both}
-}
-@keyframes growY{from{transform:scaleY(0)}}
-@keyframes growX{from{transform:scaleX(0)}}
-@keyframes draw{from{stroke-dashoffset:289}}
-@keyframes lit{from{opacity:.15}}
-@media (max-width:350px){.brain .hero-art .tpl-art{width:112px;height:133px}.hero-n{font-size:26px}.hero-n.long{font-size:22px}.hero-m{gap:11px}.hero-m b{font-size:18px}.mile-v{font-size:46px}.tt-m .tpl-art{width:94px;height:112px}.b3 b{font-size:20px}}
+.sv{display:flex;flex-direction:column;gap:18px;padding:20px 18px 0;overflow:hidden}
+.sv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sv-top .seg{flex:none;padding:3px}
+.sv-top .seg button{height:30px;padding:0 13px;font-size:13px;white-space:nowrap}
+.sv-l{font-size:14px;font-weight:600;color:var(--muted)}
+.sv-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-size:46px;font-weight:750;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sv-v small{font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
+.sv-s{margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+.sv-s b{color:var(--fg);font-weight:650}
+.sv-s b.up{color:var(--up)}
+.sv-tot{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;margin:0 -18px;padding:14px 8px 16px;border-top:1px solid var(--line)}
+.sv-tot > div{padding:0 4px;text-align:center;min-width:0}
+.sv-tot > div + div{border-left:1px solid var(--line)}
+.sv-tot b{display:block;font-size:19px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sv-tot span{font-size:12px;color:var(--muted)}
+.sv-cap{margin:0 0 -8px;font-size:12.5px;color:var(--muted);text-align:center}
+.sv-links .hl-tile{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 11px;align-items:center;padding:12px}
+.sv-links .hl-top{grid-row:1/3;width:auto}
+.sv-links .hl-tile .hl-t{margin:0;align-self:end;font-size:15px}
+.sv-links .hl-tile .hl-s{align-self:start;font-size:12px}
+.rep{padding:4px 18px}
+.rep > div{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;align-items:center;gap:10px;min-height:48px}
+.rep > div + div{border-top:1px solid var(--line)}
+.rep .l{font-size:15px;color:var(--muted)}
+.rep .l small{display:block;font-size:12px;color:var(--faint)}
+.rep b{font-size:17px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rep .d{text-align:right}
+@media (max-width:350px){.sv-v{font-size:40px}.sv-tot b{font-size:17px}.sv-tot span{font-size:11px}.sv-top .seg button{padding:0 10px}.rep{padding:4px 14px}.rep > div{grid-template-columns:minmax(0,1fr) auto 70px;gap:8px}.rep .l{font-size:14px}}
+@media (max-width:350px){.brain .hero-art .tpl-art{width:112px;height:133px}.hero-n{font-size:26px}.hero-n.long{font-size:22px}.hero-m{gap:11px}.hero-m b{font-size:18px}.mile-v{font-size:46px}.tt-m .tpl-art{width:94px;height:112px}}
 /* Programme en cours */
 .pg-l{display:flex;flex-direction:column;gap:8px}
 .pg-r{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:16px;background:var(--surface-2);font-weight:600;min-height:52px;overflow-wrap:anywhere;color:var(--muted)}
@@ -1489,7 +1472,7 @@ function mileCard(ws, sub) {
   const emo = ['🚗','🐘','🚌','🐋','🚛','🚀','🐳','🗽','🚄','🛰️','✈️','🚙','🚀','🗼','🗼'];
   const pct = next ? Math.max(3, Math.min(100, (t - p0) / (next[0] - p0) * 100)) : 100;
   return `<section class="card mile2"><div class="eyebrow">Ton total soulevé</div>
-  <div class="m2-top"><span class="m2-emo">${prev ? emo[MILES.indexOf(prev)] : '🏋️'}</span><div><div class="m2-v">${n(t)} <small>tonnes</small></div><div class="m2-s">${prev ? `Plus lourd que <b>${prev[1]}</b>` : 'Ton premier palier arrive vite'}</div></div></div>
+  <div class="m2-top"><span class="m2-emo">${prev ? emo[MILES.indexOf(prev)] : '🏋️'}</span><div><div class="m2-v">${n(t)} <small>tonnes</small></div><div class="m2-s">${prev ? `Plus lourd qu${/^[aeiou]/.test(prev[1]) ? '’' : 'e '}<b>${prev[1]}</b>` : 'Ton premier palier arrive vite'}</div></div></div>
   ${next ? `<div class="m2-bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="m2-f"><span>Objectif : ${next[1]}</span><b>${Math.floor(pct)} %</b></div><div class="m2-s">Il te reste ${n(Math.max(.1, next[0] - t))} tonnes.</div>` : ''}
   <div class="m2-h">Calculé en additionnant charge × répétitions de toutes tes séries.</div>${sub || ''}</section>`;
 }
@@ -1825,7 +1808,7 @@ let PH = [];
 PhotoDB.all().then(a => { PH = (a || []).sort((x, y) => y.t - x.t); const t = top(); if (t && t.v === 'photos' || (!t && tab === 'progress')) render(); }).catch(() => {});
 const phDate = t => fmtDate(t, { day: 'numeric', month: 'short', year: 'numeric' });
 function photosCard() {
-  return `<button class="hl-tile ph-t" data-a="open-photos"><span class="hl-deco" aria-hidden="true">${I.image}</span><span class="hl-top"><span class="hl-ic">${I.image}</span><span class="hl-go">${I.next}</span></span><span class="hl-t">Photos</span><span class="hl-s">${PH.length ? plural(PH.length, 'photo') + ' · ' + relDay(PH[0].t).toLowerCase() : 'Ajoute ta 1re photo'}</span></button>`;
+  return `<button class="hl-tile ph-t" data-a="open-photos"><span class="hl-deco" aria-hidden="true">${I.image}</span><span class="hl-top"><span class="hl-ic">${I.image}</span><span class="hl-go">${I.next}</span></span><span class="hl-t">Photos</span><span class="hl-s">${PH.length ? plural(PH.length, 'photo') + ' · ' + relDay(PH[0].t).toLowerCase() : 'Ajoute la 1re'}</span></button>`;
 }
 function viewPhotos() {
   return `<div class="topbar"><button class="icon-btn" data-a="back" aria-label="Retour">${I.back}</button><span class="title">Photos de progression</span></div>
@@ -2578,7 +2561,7 @@ function monthReport() {
   const first = Math.min(...S.workouts.map(w => w.endedAt)), fd = new Date(first);
   const canPrev = y * 12 + mo > fd.getFullYear() * 12 + fd.getMonth(), isCur = y === now.getFullYear() && mo === now.getMonth();
   const hasP = P.n > 0;
-  const tile = (v, l, d) => `<div><div class="stat-v num">${v}</div><div class="stat-l">${l} ${d || ''}</div></div>`;
+  const tile = (v, l, d) => `<div><span class="l">${l}</span><b>${v}</b><span class="d">${d || ''}</span></div>`, mv = bigVol(M.vol);
   // best progressions over the month (estimated 1RM vs everything before the month)
   const prog = [];
   const ids = new Set(); M.ws.forEach(w => w.exercises.forEach(x => ids.add(x.exId)));
@@ -2590,10 +2573,10 @@ function monthReport() {
   });
   prog.sort((p, q) => q.pct - p.pct);
   return `<section class="stack"><div class="section-head"><h2>Bilan du mois</h2><div class="row" style="gap:0"><button class="icon-btn sm" data-a="rep-nav" data-d="-1" aria-label="Mois précédent" ${canPrev ? '' : 'disabled'}>${I.back}</button><span class="small" style="font-weight:700;min-width:96px;text-align:center;white-space:nowrap">${cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</span><button class="icon-btn sm" data-a="rep-nav" data-d="1" aria-label="Mois suivant" ${isCur ? 'disabled' : ''}>${I.next}</button></div></div>
-  <div class="kv">
+  <div class="card rep">
    ${tile(M.n, M.n > 1 ? 'Séances' : 'Séance', hasP ? delta(M.n, P.n, v => v) : '')}
-   ${tile(fmtVol(M.vol), 'Volume', hasP ? delta(M.vol, P.vol, fmtVol) : '')}
-   ${tile(Math.round(M.reg * 100) + ' %', `Régularité · ${M.days}/${M.elapsed} j`, hasP ? delta(Math.round(M.reg * 100), Math.round(P.reg * 100), v => v + ' pts') : '')}
+   ${tile(mv[0] + ' ' + mv[1], 'Poids soulevé', hasP ? delta(M.vol, P.vol, fmtVol) : '')}
+   ${tile(Math.round(M.reg * 100) + ' %', `Régularité <small>${M.days}/${M.elapsed} jours</small>`, hasP ? delta(Math.round(M.reg * 100), Math.round(P.reg * 100), v => v + ' pts') : '')}
    ${tile(M.prs, M.prs > 1 ? 'Records' : 'Record', hasP ? delta(M.prs, P.prs, v => v) : '')}
    ${tile(M.sets, 'Séries', hasP ? delta(M.sets, P.sets, v => v) : '')}
    ${tile(M.n ? fmtDur(M.dur) : '–', 'Durée moyenne', hasP && M.n ? delta(M.dur / 60, P.dur / 60, v => Math.round(v) + ' min') : '')}
@@ -2616,28 +2599,30 @@ function barChart(weeks, val, label, goal) {
   const gl = goal ? `<line x1="0" x2="${W}" y1="${(base - goal / max * (base - top)).toFixed(1)}" y2="${(base - goal / max * (base - top)).toFixed(1)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>` : '';
   return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique par semaine sur ${weeks.length} semaines">${gl}${bars}</svg></div>`;
 }
-function homeProgress() {
-  const weeks = weeksBack(8);
-  const recent = weeks.slice(4).reduce((a, w) => a + w.vol, 0), prior = weeks.slice(0, 4).reduce((a, w) => a + w.vol, 0);
-  const diff = prior ? (recent - prior) / prior * 100 : null;
-  return `<section class="stack"><div class="section-head"><h2>Volume par semaine</h2>${diff == null ? '' : `<span class="pill ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '+' : ''}${Math.round(diff)} % sur 4 sem.</span>`}</div>
-  <div class="card">${barChart(weeks, w => w.vol, fmtVol)}<p class="xs muted" style="margin-top:8px">Somme charge × répétitions, du lundi au dimanche. Cette semaine : <b style="color:var(--fg)">${fmtVol(weeks[7].vol)}</b>.</p></div></section>`;
-}
-function sessionsChart() {
-  const weeks = weeksBack(8), g = S.settings.weekGoal || 3;
-  const avg = weeks.slice(0, 7).reduce((a, w) => a + w.n, 0) / 7;
-  return `<section class="stack"><div class="section-head"><h2>Séances par semaine</h2><span class="xs muted">Moyenne ${avg.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}</span></div>
-  <div class="card">${barChart(weeks, w => w.n, v => plural(v, 'séance'), g)}<p class="xs muted" style="margin-top:8px">Pointillés : ton objectif de ${plural(g, 'séance')} par semaine. Cette semaine : <b style="color:var(--fg)">${weeks[7].n}</b>.</p></div></section>`;
+// Carte du haut de « Suivi » : le mois en cours, les 8 dernières semaines, puis les totaux
+const bigVol = v => v >= 1000 ? [(v / 1000).toLocaleString('fr-FR', { maximumFractionDigits: v < 100000 ? 1 : 0 }), v < 2000 ? 'tonne' : 'tonnes'] : [Math.round(v).toLocaleString('fr-FR'), 'kg'];
+function suiviTop(ws) {
+  const now = new Date(), M = monthStats(now.getFullYear(), now.getMonth()), weeks = weeksBack(8), g = S.settings.weekGoal || 3, vol = ui.svMetric !== 'n', cur = weeks[7];
+  const sum = k => ws.reduce((a, w) => a + k(w), 0), tv = bigVol(sum(w => w.volume || 0)), n = v => v.toLocaleString('fr-FR');
+  const recent = weeks.slice(4).reduce((a, w) => a + w.vol, 0), prior = weeks.slice(0, 4).reduce((a, w) => a + w.vol, 0), diff = prior ? Math.round((recent - prior) / prior * 100) : null;
+  const avg = weeks.slice(0, 7).reduce((a, w) => a + w.n, 0) / 7, [v, u] = vol ? bigVol(M.vol) : [n(M.n), M.n > 1 ? 'séances' : 'séance'], wv = bigVol(cur.vol);
+  const sub = vol ? `<b>${wv[0]} ${wv[1]}</b> cette semaine${diff == null ? '' : ` · <b class="${diff > 0 ? 'up' : ''}">${diff > 0 ? '+' : diff < 0 ? '−' : ''}${n(Math.abs(diff))} %</b> sur 4 sem.`}` : `<b>${cur.n} sur ${g}</b> cette semaine · <b>${avg.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}</b> en moyenne`;
+  const tot = (a, l) => `<div><b>${a}</b><span>${l}</span></div>`, seg = (k, l, on) => `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-a="sv-metric" data-k="${k}">${l}</button>`;
+  return `<section class="card sv"><div class="sv-top"><span class="sv-l">${vol ? 'Soulevé ce mois-ci' : 'Ce mois-ci'}</span><div class="seg" role="group" aria-label="Indicateur">${seg('v', 'Poids', vol)}${seg('n', 'Séances', !vol)}</div></div>
+  <div><div class="sv-v">${v}<small>${u}</small></div><div class="sv-s">${sub}</div></div>
+  ${vol ? barChart(weeks, w => w.vol, fmtVol) : barChart(weeks, w => w.n, x => plural(x, 'séance'), g)}
+  <p class="sv-cap">${vol ? 'Poids × répétitions, par semaine' : `Pointillés : ton objectif de ${plural(g, 'séance')} par semaine`}</p>
+  <div class="sv-tot" aria-label="Depuis le début">${tot(tv[0], tv[1] + (tv[1] === 'kg' ? '' : ' au total'))}${tot(n(ws.length), ws.length > 1 ? 'séances' : 'séance')}${tot(n(sum(w => w.setCount || 0)), 'séries')}${tot(n(sum(w => (w.prs || []).length)), 'records')}</div></section>`;
 }
 function recordsBlock() {
   const by = new Map();
   sortedWorkouts().forEach(w => (w.prs || []).forEach(p => { const r = by.get(p.exId); if (r) r.n++; else by.set(p.exId, { exId: p.exId, name: p.name, t: w.endedAt, n: 1 }); }));
   if (!by.size) return '';
-  const rows = Array.from(by.values()), shown = ui.prAll ? rows : rows.slice(0, 5);
+  const rows = Array.from(by.values()), shown = ui.prAll ? rows : rows.slice(0, 3);
   return `<section class="stack" id="records" style="scroll-margin-top:12px"><div class="section-head"><h2>Records personnels</h2><span class="xs muted">${plural(rows.length, 'exercice')}</span></div><div class="list rec-list">${shown.map(r => {
     const b = bests(exerciseHistory(r.exId));
     return `<button class="item" data-a="open-ex" data-id="${r.exId}"><span class="ic-dot">${I.trophy}</span><div class="grow"><div style="font-weight:650;overflow-wrap:anywhere">${esc(exName(r.exId, r.name))}</div><div class="xs muted">${b.eSet ? 'Meilleure série ' + setStr(b.eSet.w, b.eSet.r) + ' · ' : ''}${plural(r.n, 'record')}</div></div><span class="rec-v num">${fmtKg(b.w)}</span></button>`;
-  }).join('')}</div>${rows.length > 5 ? `<button class="btn ghost sm" data-a="pr-all" style="align-self:center;color:var(--accent)">${ui.prAll ? 'Afficher moins' : `Voir les ${rows.length} exercices`}</button>` : ''}</section>`;
+  }).join('')}</div>${rows.length > 3 ? `<button class="btn ghost sm" data-a="pr-all" style="align-self:center;color:var(--accent)">${ui.prAll ? 'Afficher moins' : `Voir les ${rows.length} exercices`}</button>` : ''}</section>`;
 }
 // ===================== Cerveau du coach =====================
 // Objectif, priorités, volume hebdo, récupération, surcharge progressive, séance sur mesure.
@@ -3829,21 +3814,15 @@ function viewProgress() {
   const q = slug(ui.progQ || '');
   const rows = Array.from(done.values()).filter(r => !q || slug(exName(r.exId, r.name)).includes(q));
   const ws = S.workouts;
-  const totalVol = ws.reduce((a, w) => a + (w.volume || 0), 0), totalSets = ws.reduce((a, w) => a + (w.setCount || 0), 0), totalPR = ws.reduce((a, w) => a + (w.prs || []).length, 0);
   let h = `<div class="stack-lg"><div class="page-head"><h1>Suivi</h1></div>${suiviSeg()}`;
-  if (ws.length) {
-    const nw = new Date(), M = monthStats(nw.getFullYear(), nw.getMonth()), P = monthStats(nw.getFullYear(), nw.getMonth() - 1);
-    const ratio = (a, b) => b ? Math.min(1, a / b) : (a ? 1 : 0);
-    const shortVol = v => v >= 1000 ? (v / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' t' : Math.round(v) + ' kg';
-    const line = (v, l, m, r) => `<div><b class="num">${v.toLocaleString('fr-FR')}</b><span class="num">${m.toLocaleString('fr-FR')} ce mois</span><span>${l}</span><div class="goal-bar"><i style="width:${Math.round(r * 100)}%"></i></div></div>`;
-    h += `<section class="card big4">${statRing(fmtVol(totalVol), 'Volume', ratio(M.vol, P.vol), `Volume · ${shortVol(M.vol)} ce mois`)}<div class="b3">${line(ws.length, ws.length > 1 ? 'Séances' : 'Séance', M.n, ratio(M.n, P.n))}${line(totalSets, 'Séries', M.sets, ratio(M.sets, P.sets))}${line(totalPR, 'Records', M.prs, ratio(M.prs, P.prs))}</div></section>`;
-  }
-  h += `<div class="hl-grid">${photosCard()}${friendsCard()}</div>`;
+  if (ws.length) h += suiviTop(ws);
+  h += `<div class="hl-grid sv-links">${photosCard()}${friendsCard()}</div>`;
   if (!rows.length && !q) {
     return h + `<div class="empty"><h3>Pas encore de données</h3><p class="muted small">Termine une séance : chaque exercice aura sa fiche avec tes records, ton historique complet et des graphiques sur 1, 3, 6 mois ou tout l'historique.</p></div></div>`;
   }
-  h += coachBlock() + recordsBlock() + homeProgress() + sessionsChart() + monthReport();
-  h += `<section class="stack"><div class="section-head"><h2>Charges par exercice</h2><span class="xs muted">${plural(done.size, 'exercice')}</span></div><div class="search">${I.search}<input class="input" id="prog-q" type="search" enterkeyhint="search" data-bind="prog-q" placeholder="Rechercher un exercice" value="${esc(ui.progQ)}" autocomplete="off"></div><div id="prog-list">${progList(rows)}</div></section></div>`;
+  h += monthReport() + coachBlock() + recordsBlock();
+  const few = !q && !ui.progAll && rows.length > 6;
+  h += `<section class="stack"><div class="section-head"><h2>Charges par exercice</h2><span class="xs muted">${plural(done.size, 'exercice')}</span></div><div class="search">${I.search}<input class="input" id="prog-q" type="search" enterkeyhint="search" data-bind="prog-q" placeholder="Rechercher un exercice" value="${esc(ui.progQ)}" autocomplete="off"></div><div id="prog-list">${progList(few ? rows.slice(0, 5) : rows)}</div>${!q && rows.length > 6 ? `<button class="btn ghost sm" data-a="prog-all" style="align-self:center;color:var(--accent)">${few ? `Voir les ${rows.length} exercices` : 'Afficher moins'}</button>` : ''}</section></div>`;
   return h;
 }
 function progList(rows) {
@@ -4307,6 +4286,8 @@ const A = {
   'cal-collapse': () => { uiPref.set('calCollapsed', !uiPref.get('calCollapsed')); const y = appY(); render(); appScroll(y); },
   'tpl-toggle': d => { const o = ui.tplOpen || (ui.tplOpen = new Set()); o.has(d.id) ? o.delete(d.id) : o.add(d.id); const y = appY(); render(); appScroll(y); },
   'see-records': () => { setTab('progress'); const r = document.getElementById('records'); if (r) r.scrollIntoView({ block: 'start' }); },
+  'sv-metric': d => { ui.svMetric = d.k; const y = appY(); render(); appScroll(y); },
+  'prog-all': () => { ui.progAll = !ui.progAll; const y = appY(); render(); appScroll(y); },
   'pr-all': () => { ui.prAll = !ui.prAll; const y = appY(); render(); appScroll(y); },
   'cal-today': () => { ui.calMonth = null; const y = appY(); render(); appScroll(y); },
   'cal-day': d => {
