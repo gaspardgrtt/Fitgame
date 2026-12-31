@@ -1294,6 +1294,55 @@ button,.nav,.topbar,.page-head,.eyebrow,.seg{-webkit-user-select:none;user-selec
 .tt-n{font-size:17px}
 .tt-s{font-size:13px;padding-top:8px}
 @media (max-width:350px){.ht{padding:15px;min-height:136px}.ht-v{font-size:16px}.quick2 .btn{font-size:14px;padding:0 8px}.day-n{font-size:38px}.day-n.long{font-size:30px}.day-b .tpl-art{width:104px;height:125px}}
+
+/* ═════ Forme du jour, repos, semaine à venir ═════ */
+.feel{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:24px;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+:root[data-ui="light"] .feel{background:var(--surface)}
+.feel:active{opacity:.7}
+.feel b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.feel small{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:1px}
+.fr-ring{--c:#30D158;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;background:radial-gradient(closest-side,var(--rb,var(--surface)) 80%,transparent 82%),conic-gradient(var(--c) calc(var(--p)*1%),var(--surface-3) 0)}
+.fr-ring.easy{--c:#FFB340}.fr-ring.rest{--c:#FF6B5E}
+.fr-ring.xl{width:104px;height:104px;font-size:34px;--rb:var(--bg)}
+.fr-ring.q{background:var(--accent-soft);color:var(--accent);font-size:22px}
+.fq{margin-top:20px}.fq > b{display:block;font-size:15px;font-weight:600;margin-bottom:9px}
+.fq-r{display:flex;gap:7px}
+.fq-r button{flex:1;min-width:0;min-height:46px;padding:5px 2px;border-radius:16px;background:var(--surface-2);font-size:13px;font-weight:600;line-height:1.2;color:var(--fg)}
+.fq-r button i{display:block;font-style:normal;font-size:20px}
+.fq-r button.on{background:var(--accent);color:var(--accent-ink)}
+.rs-top{display:flex;align-items:center;gap:18px}
+.rs-top h2{margin-bottom:4px}
+.rs-l{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.35}
+.rs-l li{display:flex;gap:10px}
+.rs-l li::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px;background:#30D158}
+.rs-l li.m::before{background:#FFB340}
+.rs-h{font-size:17px;font-weight:650;margin:24px 0 10px}
+.wa{display:flex;flex-direction:column;gap:2px}
+.wa > div{display:grid;grid-template-columns:52px 12px minmax(0,1fr);gap:10px;align-items:start;padding:9px 0}
+.wa .d{font-size:14px;color:var(--muted);font-weight:600;line-height:20px}
+.wa .o{width:12px;height:12px;margin-top:4px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--surface-3)}
+.wa .train .o,.wa .done .o{background:var(--accent);box-shadow:none}
+.wa b{display:block;font-size:15.5px;font-weight:600;line-height:20px}
+.wa .rest b{color:var(--muted);font-weight:500}
+.wa small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.rp{display:flex;flex-direction:column;gap:10px}
+.rp-i{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border-radius:22px;background:color-mix(in srgb,var(--surface) 82%,transparent)}
+:root[data-ui="light"] .rp-i{background:var(--surface)}
+.rp-i > button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left}
+.rp-c{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line-strong)}
+.rp-c svg{width:16px;height:16px}
+.rp-i.on .rp-c{background:#30D158;color:#06260F;box-shadow:none}
+.rp-i b{display:block;font-size:16px;font-weight:600}
+.rp-i small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:2px}
+.rp-i.on b{opacity:.6}
+.rp-go{flex:none;height:36px;padding:0 14px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:650}
+.dl{padding:18px;border-radius:24px;background:color-mix(in srgb,#FFB340 14%,var(--surface));display:flex;flex-direction:column;gap:12px}
+.dl b{font-size:17px;font-weight:650}.dl p{font-size:14.5px;line-height:1.4;color:color-mix(in srgb,var(--fg) 78%,transparent)}
+.dl .row .btn{flex:1}
+.mb{text-align:center;padding:8px 0 4px}
+.mb-t{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums;margin:10px 0}
+.mb p{font-size:16px;line-height:1.45;color:var(--muted);min-height:70px}
+.fr-ring svg{width:22px;height:22px}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -1803,7 +1852,7 @@ const SUIVI = [['progress', 'Progression'], ['history', 'Historique'], ['muscles
 const navTab = () => SUIVI.some(x => x[0] === tab) ? 'suivi' : tab;
 const suiviSeg = () => `<div class="seg" role="tablist" aria-label="Suivi">${SUIVI.map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-a="suivi-seg" data-t="${k}">${l}</button>`).join('')}</div>`;
 function viewMuscles() {
-  return `<div class="stack-lg"><div class="page-head"><h1>Suivi</h1></div>${suiviSeg()}${S.workouts.length ? `<section class="stack">${recoveryCard(coachData().rec)}</section>` + muscleSplit() : `<div class="empty"><h3>Pas encore de données</h3><p class="muted small">Termine une séance : ta récupération et tes séries par muscle s’afficheront ici.</p></div>`}</div>`;
+  return `<div class="stack-lg"><div class="page-head"><h1>Suivi</h1></div>${suiviSeg()}${S.workouts.length ? `${deloadCard()}<section class="stack"><h2>Tes 7 prochains jours</h2><div class="card">${weekHtml()}</div></section><section class="stack">${recoveryCard(coachData().rec)}</section>` + muscleSplit() : `<div class="empty"><h3>Pas encore de données</h3><p class="muted small">Termine une séance : ta récupération et tes séries par muscle s’afficheront ici.</p></div>`}</div>`;
 }
 function updateNav(show) {
   const root = $('#nav-root');
@@ -1925,7 +1974,7 @@ function viewHome() {
 
   { const fresh = (SBs.cheers || []).filter(c => Date.now() - new Date(c.created_at).getTime() < DAY); if (fresh.length && !S.active) h += `<button class="banner" data-a="open-friends"><span class="cheer-e">${fresh.slice(0, 3).map(c => c.emoji).join('')}</span><div class="grow"><div style="font-weight:700">${esc(grpName(fresh[0].from_user))}${fresh.length > 1 ? ` et ${plural(fresh.length - 1, 'autre')}` : ''} t’encourage</div><div class="xs muted">Ouvre la page Amis pour répondre</div></div></button>`; }
   { const inv = GR.mine.filter(r => r.status === 'invited'); if (inv.length && !S.active) h += `<button class="banner" data-a="open-friends"><span class="pulse"></span><div class="grow"><div style="font-weight:700">${esc(grpName(inv[0].group_sessions.host))} t’invite à une séance</div><div class="xs muted">${esc(inv[0].group_sessions.name)} · à plusieurs</div></div><span class="btn sm primary">Voir</span></button>`; }
-  h += homeWeek(k);
+  h += homeWeek(k) + feelTile();
   { const b = brainCard(); h += b || (S.active ? '' : `<button class="btn primary lg block" data-a="start-pick">${I.play} Commencer une séance</button>`); }
   h += homeList(ws, last);
 
@@ -2882,7 +2931,7 @@ function globalLoad(ls) {
 function recovery() {
   const now = Date.now(), ls = sessionLoads(), g = globalLoad(ls);
   const yKey = dkey(now - DAY);
-  return STRENGTH.map(([k, l]) => {
+  return soreFix(STRENGTH.map(([k, l]) => {
     const mine = ls.filter(x => (x.load[k] || 0) > 0);
     if (!mine.length) return { k, l, none: true, pct: 1, left: 0 };
     const big = mine.filter(x => now - x.t < 42 * DAY && x.load[k] >= 2).sort((a, b) => b.load[k] - a.load[k]), hist = big.length >= 3 ? big.slice(0, Math.ceil(big.length / 2)) : big;
@@ -2895,7 +2944,7 @@ function recovery() {
     const ds = direct.slice(0, 8).map(x => x.sets[k]).sort((a, b) => b - a), top = ds.slice(0, Math.ceil(ds.length / 2)), typ = top.length ? Math.round(top.reduce((a, b) => a + b, 0) / top.length) : 0;
     return { k, l, pct: Math.max(0, 1 - f), left: f > .1 ? tau * Math.log(f / .1) : 0, t: (direct[0] || mine[0]).t, sets: direct[0] ? direct[0].sets[k] : 0,
       ySets: y.reduce((a, x) => a + (x.sets[k] || 0), 0), yKg: y.reduce((a, x) => a + (x.kg[k] || 0), 0), hab: ls.filter(x => now - x.t >= 7 * DAY && now - x.t < 28 * DAY).reduce((a, x) => a + (x.load[k] || 0), 0) / 3, typ };
-  });
+  }));
 }
 // Ce que chaque muscle peut encaisser aujourd'hui
 function capToday(r, done) {
@@ -3214,6 +3263,186 @@ async function givePdf(title, plans) {
   if (navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); toast('PDF téléchargé');
 }
+/* ═════ Récupération : forme du jour, repos, semaine à venir, semaine légère ═════
+   Gardé à part (clé « fonte-recup ») : tes séances ne sont jamais modifiées. */
+const RCK = 'fonte-recup';
+const RC = (() => { try { const o = JSON.parse(localStorage.getItem(RCK)); if (o && o.days) return o; } catch (e) {} return { days: {} }; })();
+function rcSave() { const ks = Object.keys(RC.days); if (ks.length > 120) ks.sort((a, b) => (RC.days[a].at || 0) - (RC.days[b].at || 0)).slice(0, ks.length - 120).forEach(k => delete RC.days[k]); try { localStorage.setItem(RCK, JSON.stringify(RC)); } catch (e) {} }
+const rcDay = t => RC.days[dkey(t || Date.now())];
+const feelOf = t => { const d = rcDay(t); return d && (d.s != null || d.e != null || d.m != null || d.k) ? d : null; };
+function rcSet(o) { const k = dkey(Date.now()); RC.days[k] = Object.assign({ at: Date.now() }, RC.days[k], o); rcSave(); ui.dayPlan = null; }
+const SLEEPS = [[4.5, '< 5 h'], [5.5, '5-6 h'], [6.5, '6-7 h'], [7.5, '7-8 h'], [8.5, '8 h +']];
+const ENER = [[1, '🪫', 'Vide'], [2, '😴', 'Mou'], [3, '😐', 'Normal'], [4, '🙂', 'Bien'], [5, '⚡', 'À fond']];
+const SORES = [[0, 'Aucune'], [1, 'Légères'], [2, 'Fortes']];
+// Plusieurs exercices en baisse la même semaine = fatigue générale, pas un simple mauvais jour
+function perfDrop() {
+  const now = Date.now(), ids = new Set(); let n = 0, down = 0;
+  S.workouts.forEach(w => { if (now - w.endedAt < 8 * DAY) w.exercises.forEach(x => { if (!isCardio(x)) ids.add(x.exId); }); });
+  ids.forEach(id => {
+    const h = exerciseHistory(id).filter(x => x.best1 > 0), a = h.filter(x => now - x.t < 8 * DAY), b = h.filter(x => now - x.t >= 8 * DAY && now - x.t < 45 * DAY);
+    if (!a.length || b.length < 2) return; n++; if (Math.max(...a.map(x => x.best1)) < Math.max(...b.map(x => x.best1)) * .94) down++;
+  });
+  return { n, down, on: n >= 3 && down >= 3 && down / n >= .5 };
+}
+// Nombre de semaines dures d'affilée, sans semaine calme
+function hardWeeks() {
+  const now = Date.now(), v = Array(13).fill(0);
+  S.workouts.forEach(w => { const i = Math.floor((now - w.endedAt) / (7 * DAY)); if (i >= 0 && i < 13) v[i] += w.exercises.reduce((a, x) => a + (isCardio(x) ? 0 : x.sets.length), 0); });
+  const nz = v.filter(Boolean); if (nz.length < 4) return 0; const avg = nz.reduce((a, b) => a + b, 0) / nz.length;
+  let n = 0; while (n < 13 && v[n] >= avg * .65) n++; return n;
+}
+function deloadState() {
+  const now = Date.now(); if (RC.dl && now - RC.dl < 7 * DAY) return { on: true, left: Math.max(1, Math.ceil((RC.dl + 7 * DAY - now) / DAY)) };
+  if (RC.dlNo && now - RC.dlNo < 14 * DAY) return {};
+  const w = hardWeeks(), d = perfDrop(), en = Object.values(RC.days).filter(x => x.e && now - x.at < 12 * DAY).map(x => x.e), low = en.length >= 3 && en.reduce((a, b) => a + b, 0) / en.length <= 2.4;
+  const why = [];
+  if (w >= 8) why.push(`${w >= 13 ? 'plus de 12' : w} semaines dures d’affilée`); else if (w >= 5 && (d.on || low)) why.push(`${w} semaines dures d’affilée`);
+  if (d.on) why.push(`tes performances baissent sur ${d.down} exercices en même temps`); if (low) why.push('tu te sens à plat depuis plusieurs jours');
+  return w >= 8 || (w >= 5 && (d.on || low)) || (d.on && low) ? { need: true, why } : {};
+}
+// Forme du jour sur 100, avec les raisons
+function readiness() {
+  const now = Date.now(), f = feelOf(), g = globalLoad(), rec = recovery().filter(r => !r.none), W = [], plus = []; let s = 100;
+  const hit = (n, t) => { s -= n; W.push([n, t]); };
+  const days = new Set(S.workouts.filter(w => w.exercises.some(x => !isCardio(x) && x.sets.length)).map(w => dkey(w.endedAt))); let streak = 0; for (let i = 1; i < 10; i++) { if (days.has(dkey(now - i * DAY))) streak++; else break; }
+  if (rec.length) { const fat = rec.reduce((a, r) => a + 1 - Math.min(1, r.pct), 0) / rec.length, n = Math.round(Math.min(22, fat * 45)), low = rec.filter(r => r.pct < .6).sort((a, b) => a.pct - b.pct).slice(0, 3); if (n >= 4) hit(n, low.length ? `Pas encore récupéré : ${low.map(r => r.l.toLowerCase()).join(', ')}` : 'Muscles encore un peu fatigués'); else { s -= n; plus.push('Tes muscles sont récupérés'); } }
+  if (streak >= 2) hit([0, 0, 6, 16][streak] || 28, `${streak} jours d’entraînement d’affilée`);
+  if (g.lvl === 'high') hit(12, `Grosse semaine : ${g.cur} séries contre ${g.usual} d’habitude`);
+  const d = perfDrop(); if (d.on) hit(10, `Performances en baisse sur ${d.down} exercices`);
+  if (f) {
+    if (f.s != null) { if (f.s < 5) hit(28, 'Moins de 5 h de sommeil'); else if (f.s < 6) hit(18, 'Nuit courte (5-6 h)'); else if (f.s < 7) hit(8, 'Un peu juste en sommeil (6-7 h)'); else plus.push('Bonne nuit de sommeil'); }
+    if (f.e != null) { if (f.e === 1) hit(28, 'Énergie à zéro'); else if (f.e === 2) hit(15, 'Énergie basse'); else if (f.e >= 4) { s += f.e === 5 ? 5 : 2; plus.push('Bonne énergie'); } }
+    if (f.m === 2) hit(15, 'Fortes courbatures'); else if (f.m === 1) hit(4, 'Légères courbatures');
+    if (f.st) hit(7, 'Journée stressante');
+  } else { const l = sortedWorkouts()[0]; if (l && l.journal && l.journal.forme <= 2 && l.journal.forme && now - l.endedAt < 36 * 36e5) hit(12, 'Tu t’es noté fatigué à ta dernière séance'); }
+  const nights = Object.values(RC.days).filter(x => x.s != null && now - x.at < 5 * DAY && dkey(x.at) !== dkey(now)).map(x => x.s); if (nights.length >= 2 && nights.reduce((a, b) => a + b, 0) / nights.length < 6.5) hit(6, 'Dette de sommeil sur les derniers jours');
+  s = Math.max(5, Math.min(100, Math.round(s)));
+  const v = f && f.k ? 'sick' : s >= 72 ? 'go' : s >= 48 ? 'easy' : 'rest'; if (v === 'sick') s = Math.min(s, 20);
+  return { s, v, f, streak, why: W.sort((a, b) => b[0] - a[0]).map(x => x[1]), plus, l: { go: 'Prêt à t’entraîner', easy: 'Vas-y en douceur', rest: 'Repos conseillé', sick: 'Malade : repos' }[v] };
+}
+// Même message partout : la tuile, la fiche et Max suivent la décision du jour
+function dayState() {
+  const p = dayPlan(), r = p.rd; if (r.v === 'sick') return { p, r, cls: 'rest', l: r.l, d: 'Reprends quand tu iras mieux, à environ 70 %.' };
+  if (p.trainedToday) return { p, r, cls: r.v, l: 'Séance faite, récupère', d: 'Mange, bois, dors : c’est maintenant que tu progresses.' };
+  if (p.kind === 'rest') return { p, r, cls: 'rest', l: 'Repos conseillé', d: 'Une pause aujourd’hui te fera plus progresser qu’une séance.' };
+  return { p, r, cls: r.v === 'rest' ? 'easy' : r.v, l: r.v === 'go' ? r.l : 'Vas-y en douceur', d: p.easy ? 'Fais ta séance, je l’ai allégée. Reste loin de l’échec.' : r.v === 'go' ? 'Entraîne-toi normalement.' : 'Fais ta séance, mais plus courte et loin de l’échec.' };
+}
+// Muscle signalé très courbaturé aujourd’hui : il compte comme fatigué partout
+const soreFix = L => { const f = feelOf(); return f && f.m === 2 && f.mm && f.mm.length ? L.map(r => f.mm.includes(r.k) && !r.none ? Object.assign({}, r, { pct: Math.min(r.pct, .35), left: Math.max(r.left, 36) }) : r) : L; };
+// Séance allégée : moins de séries, mêmes charges (on garde la force, on enlève la fatigue)
+function lighten(plan, k, note) {
+  plan.items = plan.items.map(i => Object.assign({}, i, { sets: Math.max((i.sets || 3) > 1 ? 2 : 1, Math.round((i.sets || 3) * k)) })); plan.notes = [note].concat(plan.notes.filter(n => !/^\+|priorit/.test(n))); return plan;
+}
+// Les 7 prochains jours : on simule la fatigue de chaque séance prévue
+function weekAhead() {
+  const p = dayPlan(), now = Date.now(), g = S.settings.weekGoal || 3, TS = p.scored || [], out = []; if (!TS.length) return out;
+  const days = new Set(S.workouts.filter(w => w.exercises.length || w.manual).map(w => dkey(w.endedAt))), dow = t => (new Date(t).getDay() + 6) % 7, at = i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d.getTime(); };
+  const hist = Array(7).fill(0); for (let i = 1; i <= 42; i++) { const t = at(-i); if (days.has(dkey(t))) hist[dow(t)]++; }
+  const first = Math.min(now, ...S.workouts.map(w => w.endedAt)), nHab = hist.filter(x => x >= 3).length, known = now - first > 28 * DAY && nHab >= Math.min(g, 2), hab = i => known && hist[i] >= 3;
+  let fat = {}; p.rec.forEach(r => { fat[r.k] = r.none ? 0 : 1 - Math.min(1, r.pct); }); const typ = Object.fromEntries(p.rec.map(r => [r.k, Math.max(6, r.typ || 0)]));
+  const last = {}; TS.forEach(x => { last[x.t.id] = -Math.min(30, x.days); });
+  const done = {}, wkey = t => dkey(startOfWeek(t)); { const w0 = startOfWeek(now); for (let i = 0; i < 7; i++) { const d = new Date(w0); d.setDate(d.getDate() + i); d.setHours(12); if (days.has(dkey(d.getTime()))) done[wkey(now)] = (done[wkey(now)] || 0) + 1; } }
+  let streak = p.streak;
+  const doIt = (o, x, i) => { if (x) { last[x.t.id] = i; const n = {}; x.t.items.forEach(it => { const e = exById(it.exId); if (e && !isCardioEx(e)) Object.entries(exContrib(it.exId, e.muscle)).forEach(([m, f]) => n[m] = (n[m] || 0) + (it.sets || 3) * f); }); Object.entries(n).forEach(([m, v]) => { fat[m] = (fat[m] || 0) + Math.min(1, v / (typ[m] || 8)); }); } streak++; o.k = o.k || 'train'; };
+  for (let i = 0; i < 7; i++) {
+    const t = at(i), di = dow(t), wk = wkey(t), o = { t, i };
+    if (i) Object.keys(fat).forEach(m => { fat[m] *= Math.exp(-24 / (TAU[m] || 24)); });
+    const best = TS.map(x => { const v = x.ms.map(m => Math.max(0, 1 - (fat[m] || 0))), r = v.reduce((a, b) => a + b, 0) / v.length, mn = Math.min(...v); return { x, r, mn, sc: r * 50 + mn * 25 + Math.min(10, i - last[x.t.id]) * 4 }; }).sort((a, b) => b.sc - a.sc)[0];
+    const rem = g - (done[wk] || 0), left = 7 - di, habLeft = Array.from({ length: left - 1 }, (_, j) => di + 1 + j).filter(hab).length;
+    if (!i) {
+      if (p.trainedToday) { o.k = 'done'; o.n = 'Séance faite'; streak++; }
+      else if (p.kind === 'rest') { o.k = 'rest'; o.why = p.rest.short || p.rest.title; streak = 0; }
+      else { const x = TS.find(q => q.t.id === (p.plan.templateId || '')) || (TS[0] || null); o.n = p.plan.name; doIt(o, x, i); done[wk] = (done[wk] || 0) + 1; }
+    } else {
+      const no = streak >= 3 ? `pause après ${streak} jours d’affilée` : p.rd.v === 'sick' && i < 3 ? 'le temps de guérir' : rem <= 0 ? 'objectif de la semaine atteint' : !best || best.r < .72 || best.mn < .5 ? 'muscles encore en récupération' : known ? (hab(di) || rem > habLeft ? '' : 'tu t’entraînes rarement ce jour-là') : streak >= 1 && rem <= Math.ceil((left - 1) / 2) ? 'un jour sur deux, idéal pour récupérer' : '';
+      if (no) { o.k = 'rest'; o.why = cap(no); streak = 0; } else { o.n = best.x.t.name; doIt(o, best.x, i); done[wk] = (done[wk] || 0) + 1; }
+    }
+    out.push(o);
+  }
+  return out;
+}
+const dayName = (o, long) => o.i === 0 ? (long ? 'Aujourd’hui' : 'Auj.') : o.i === 1 && long ? 'Demain' : cap(fmtDate(o.t, { weekday: long ? 'long' : 'short' }).replace('.', '')) + (long ? '' : ' ' + new Date(o.t).getDate());
+const weekHtml = () => S.workouts.length && weekAhead().length ? `<div class="wa">${weekAhead().map(o => `<div class="${o.k}"><span class="d">${dayName(o)}</span><span class="o"></span><span><b>${o.k === 'rest' ? 'Repos' : esc(o.n)}</b>${o.why ? `<small>${esc(o.why)}</small>` : ''}</span></div>`).join('')}</div>` : '<p class="small muted">Fais quelques séances et je te prévois ta semaine.</p>';
+// Étirements doux : [nom, consigne]
+const MOB = {
+  jambes: [['Fente basse', 'Un genou au sol, avance le bassin jusqu’à sentir l’avant de la hanche. Change de côté à mi-temps.'], ['Ischios, jambe tendue', 'Talon posé devant toi, dos droit, penche-toi à peine. Change de côté à mi-temps.']],
+  dos: [['Posture de l’enfant', 'Fesses vers les talons, bras loin devant, respire lentement dans le dos.'], ['Rotation couchée', 'Sur le dos, laisse tomber les deux genoux d’un côté. Change à mi-temps.']],
+  pecs: [['Ouverture à la porte', 'Avant-bras contre le cadre, avance doucement la poitrine. Change de côté à mi-temps.']],
+  epaules: [['Bras croisé', 'Ramène un bras tendu contre toi, épaule basse. Change de côté à mi-temps.'], ['Cercles d’épaules', 'Grands cercles lents vers l’arrière, sans forcer.']],
+  triceps: [['Coude derrière la tête', 'Main dans le haut du dos, pousse doucement le coude. Change à mi-temps.']],
+  biceps: [['Paume au mur', 'Bras tendu derrière toi, paume au mur, tourne lentement le buste. Change à mi-temps.']],
+  avantbras: [['Poignets', 'Bras tendu, tire doucement les doigts vers toi. Change de main à mi-temps.']],
+  abdos: [['Cobra doux', 'Sur le ventre, monte sur les avant-bras, bassin au sol, sans pincer le bas du dos.']]
+};
+function mobList(rec) {
+  const bad = new Set(activePains().flatMap(x => PAINS[x.z][1])), out = [['Chat-vache', 'À quatre pattes, arrondis puis creuse le dos, au rythme de ta respiration.']];
+  rec.filter(r => !r.none && !bad.has(r.k)).sort((a, b) => a.pct - b.pct).slice(0, 4).forEach(r => { (MOB[r.k] || []).slice(0, out.length < 3 ? 2 : 1).forEach(m => out.push(m)); });
+  return out.slice(0, 6).concat([['Respiration', 'Allongé, inspire 4 secondes par le nez, souffle 6 secondes. Laisse tout relâcher.']]);
+}
+// Ce que tu fais de ta journée sans muscu
+function restPlan(p) {
+  const by = p.byK, legs = by.jambes && !by.jambes.none && by.jambes.pct < .65, f = feelOf(), sick = f && f.k, after = p.trainedToday, teen = MX.age && MX.age < 18;
+  const prot = MX.w ? `${Math.round(MX.w * 1.6)} à ${Math.round(MX.w * 2)} g de protéines sur la journée` : 'une source de protéines à chaque repas', night = teen ? '8 à 10 h' : '7 à 9 h';
+  const sleep = { k: 'dodo', t: f && f.s != null && f.s < 7 ? 'Rattraper ta nuit' : 'Bien dormir', d: f && f.s != null && f.s < 7 ? `Couche-toi 45 min plus tôt ce soir, vise ${night}. Sieste de 20 min possible avant 15 h.` : `Vise ${night}, écrans loin du lit, pas de caféine après 14 h.` };
+  if (sick) return [{ k: 'off', t: 'Repos complet', d: 'Pas de sport avec de la fièvre, une toux grasse ou des courbatures partout.' }, { k: 'eau', t: 'Boire souvent', d: 'De petites quantités toute la journée, plus si tu as de la fièvre.' }, { k: 'miam', t: 'Manger simple', d: 'Ce qui passe bien. Tu ne perds pas de muscle en quelques jours.' }, sleep, { k: 'doc', t: 'Surveiller', d: 'Si ça s’aggrave, ou si ça dure plus de quelques jours, vois un médecin.' }];
+  const food = { k: 'miam', t: 'Bien manger', d: `${cap(prot)}, des glucides et de l’eau. ${after ? 'Un vrai repas dans les 2-3 h suffit.' : 'Ne saute pas de repas : c’est aujourd’hui que le muscle se construit.'}` };
+  if (after) return [food, { k: 'marche', t: 'Marcher 10 min', d: 'Tranquille, pour faire redescendre et détendre les jambes.' }, sleep];
+  if (p.rd.s < 35) return [{ k: 'marche', t: 'Marche courte, 10-20 min', d: 'Seulement si tu en as envie. Aujourd’hui, le vrai travail c’est de te reposer.' }, sleep, food, { k: 'mob', t: 'Mobilité guidée, 5 min', d: 'Très doux, idéal avant de dormir.', go: 1 }];
+  return [{ k: 'marche', t: legs ? 'Marche tranquille, 20-30 min' : 'Bouger 30-45 min', d: legs ? 'Tes jambes récupèrent encore : à plat, allure facile. Ça aide à faire passer les courbatures.' : 'Marche, vélo ou natation facile. Tu dois pouvoir parler sans être essoufflé.' }, { k: 'mob', t: 'Mobilité guidée, 5 min', d: 'Des étirements doux choisis selon tes muscles les plus fatigués.', go: 1 }, food, sleep];
+}
+const restHtml = p => { const did = (rcDay() || {}).did || {}; return `<div class="rp">${restPlan(p).map(x => `<div class="rp-i ${did[x.k] ? 'on' : ''}"><button data-a="rp-tick" data-k="${x.k}" aria-pressed="${!!did[x.k]}"><span class="rp-c">${did[x.k] ? I.check : ''}</span><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></button>${x.go && !did[x.k] ? '<button class="rp-go" data-a="mob-open">Lancer</button>' : ''}</div>`).join('')}</div>`; };
+// Petite tuile de l'accueil
+function feelTile() {
+  if (!S.workouts.length || S.active) return '';
+  const { r, cls, l, d: sub } = dayState();
+  if (!r.f) { const d = dkey(Date.now()); if (S.workouts.some(w => dkey(w.endedAt) === d)) return ''; return `<button class="feel" data-a="feel-open"><span class="fr-ring q">${I.star}</span><span class="grow"><b>Comment tu te sens ?</b><small>10 secondes, et j’adapte ta journée.</small></span>${chev()}</button>`; }
+  return `<button class="feel" data-a="recup-open"><span class="fr-ring ${cls}" style="--p:${r.s}">${r.s}</span><span class="grow"><b>${l}</b><small>${esc(r.why[0] || r.plus[0] || 'Tout est au vert')}</small></span>${chev()}</button>`;
+}
+function deloadCard() {
+  const d = deloadState(); if (d.on) return `<div class="dl"><b>Semaine légère en cours</b><p>Encore ${plural(d.left, 'jour')}. Séries réduites, mêmes charges, 3 reps en réserve. Tu repars plus fort après.</p><button class="btn" data-a="dl-stop">Arrêter la semaine légère</button></div>`;
+  return d.need ? `<div class="dl"><b>Il te faut une semaine légère</b><p>${cap(d.why.join(', et '))}. Pendant 7 jours, je réduis tes séries en gardant tes charges.</p><div class="row"><button class="btn primary" data-a="dl-go">C’est parti</button><button class="btn" data-a="dl-no">Pas maintenant</button></div></div>` : '';
+}
+function feelSheet() {
+  const f = ui.feel, q = (k, l, os) => `<div class="fq"><b>${l}</b><div class="fq-r">${os.map(([v, a, b]) => `<button data-a="feel-set" data-k="${k}" data-v="${v}" class="${f[k] === v ? 'on' : ''}" aria-pressed="${f[k] === v}">${b ? `<i>${a}</i>${b}` : a}</button>`).join('')}</div></div>`;
+  modal(`<h2>Comment tu te sens ?</h2>${q('s', 'Ta nuit', SLEEPS)}${q('e', 'Ton énergie', ENER)}${q('m', 'Tes courbatures', SORES)}<div class="fq"><b>Autre chose ?</b><div class="fq-r"><button data-a="feel-tog" data-k="st" class="${f.st ? 'on' : ''}" aria-pressed="${!!f.st}">Stressé</button><button data-a="feel-tog" data-k="k" class="${f.k ? 'on' : ''}" aria-pressed="${!!f.k}">Malade</button></div></div><button class="btn primary lg block" style="margin-top:24px" data-a="feel-ok">Adapter ma journée</button>`);
+}
+function recupSheet() {
+  const { r, cls, l, d: sub } = dayState();
+  modal(`<div class="rs-top"><span class="fr-ring xl ${cls}" style="--p:${r.s}">${r.s}</span><div class="grow"><h2>${l}</h2><p class="small muted">${sub}</p></div></div>
+  <ul class="rs-l">${r.why.map(x => `<li class="m">${esc(x)}</li>`).join('')}${r.plus.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  ${deloadCard() ? `<div style="margin-top:20px">${deloadCard()}</div>` : ''}<div class="rs-h">Ta semaine</div>${weekHtml()}
+  <p class="xs muted" style="margin-top:12px">C’est une estimation à partir de tes séances et de tes réponses. Si ton corps dit autre chose, écoute-le.</p>
+  <button class="btn block" style="margin-top:16px" data-a="feel-open">${r.f ? 'Modifier mes réponses' : 'Dire comment je me sens'}</button>`);
+}
+// Mobilité guidée : un mouvement après l'autre
+let mobT = null;
+function mobSheet() {
+  const m = ui.mob, x = m.l[m.i]; clearInterval(mobT);
+  modal(`<h2>Mobilité</h2><div class="mb"><div class="eyebrow">${m.i + 1} sur ${m.l.length}</div><h2 style="margin-top:14px">${esc(x[0])}</h2><div class="mb-t" id="mob-t">40</div><p>${esc(x[1])}</p></div><button class="btn primary lg block" data-a="mob-next">${m.i + 1 < m.l.length ? 'Suivant' : 'Terminer'}</button><p class="xs muted" style="text-align:center;margin-top:12px">Doux, jamais douloureux.</p>`);
+  const end = Date.now() + 40000;
+  mobT = setInterval(() => { const t = $('#mob-t'); if (!t) return clearInterval(mobT); const n = Math.ceil((end - Date.now()) / 1000); t.textContent = Math.max(0, n); if (n <= 0) { try { S.settings.vibrate && navigator.vibrate && navigator.vibrate(80); } catch (e) {} A['mob-next'](); } }, 250);
+}
+function rpDone(k, v) { const did = Object.assign({}, (rcDay() || {}).did); if (v) did[k] = 1; else delete did[k]; rcSet({ did }); const y = appY(); render(); appScroll(y); }
+// Max parle repos
+const restText = p => restPlan(p).map(x => `• **${x.t}** : ${x.d}`).join('\n');
+const weekText = () => weekAhead().map(o => `• **${dayName(o, true)}** : ${o.k === 'rest' ? 'repos' + (o.why ? ` (${o.why.charAt(0).toLowerCase() + o.why.slice(1)})` : '') : o.n}`).join('\n');
+function recupTalk(q, s, p) {
+  const has = re => re.test(s); if (!S.workouts.length || has(/entre (les|mes|chaque|deux|2)? ?(series?|exos?|exercices?)|temps de repos|minutes? de repos|repos entre/)) return null;
+  let m; const act = { a: 'recup-open', l: 'Voir ma forme' }, redo = () => dayPlan();
+  const verdict = x => { const r = x.rd; return `**Forme : ${r.s}/100, ${(l => l.charAt(0).toLowerCase() + l.slice(1))(dayState().l)}.**${r.why.length ? '\n' + r.why.slice(0, 4).map(w => '• ' + w).join('\n') : ''}\n\n` + (x.trainedToday ? 'Ta séance du jour est faite, place à la récup.' : x.kind === 'rest' ? `Aujourd’hui : **repos**. ${x.rest.why}` : `Aujourd’hui tu peux faire **${x.plan.name}**${x.easy ? ', en version allégée' : ''}.`); };
+  if ((m = s.match(/\bj ai (?:que |seulement |bien |mal )?dormi (?:que |seulement |environ )?(\d{1,2})(?: ?h| heures?)?/)) && +m[1] <= 14) { rcSet({ s: +m[1] }); return { strict: true, t: 'C’est noté. ' + verdict(redo()), act }; }
+  if (has(/\bj ai (tres |super |trop )?(mal|peu|pas) dormi\b/)) { rcSet({ s: 5.5 }); return { strict: true, t: 'Noté : nuit courte. ' + verdict(redo()), act }; }
+  if (has(/^(je (suis|me sens) (un peu |tres |trop )?malade|j ai (de la fievre|la grippe|la creve))\b/)) { rcSet({ k: 1 }); return { strict: true, t: 'Repos alors, c’est noté.\n' + restText(redo()) + '\n\nQuand ça ira mieux, change ta réponse dans « Voir ma forme ».', act }; }
+  if (has(/deload|decharge|semaine (legere|de repos|off)|surentrain/)) { const d = deloadState(), w = hardWeeks(); return { strict: true, t: d.on ? `Tu es déjà en semaine légère, encore ${plural(d.left, 'jour')}. Mêmes charges, moins de séries, 3 reps en réserve.` : d.need ? `**Oui, c’est le moment** : ${d.why.join(', et ')}.\nPendant 7 jours je réduis tes séries d’environ 40 % en gardant tes charges.` : `**Pas besoin pour l’instant.** ${w ? `Tu en es à ${plural(w, 'semaine dure', 'semaines dures')} d’affilée` : 'Ton rythme récent te laisse déjà récupérer'} et je ne vois pas de baisse générale de tes performances. Je te préviens quand il en faudra une.`, act: d.on ? act : { a: 'dl-go', l: 'Lancer une semaine légère' } }; }
+  if (has(/courbatur|\bdoms\b/) && has(/\bj ai\b|\bje (suis|me)\b/)) { const hard = has(/fort|grosse|enorme|enormement|trop|tres|horrible|partout|marche plus/), ms = musclesIn(s); rcSet({ m: hard ? 2 : 1, mm: hard ? ms : [] }); const x = redo(), d = ms.map(k => x.byK[k]).filter(r => r && !r.none); return { strict: true, t: `Noté, je l’ajoute à ta forme.\n• ${hard ? 'Laisse ce muscle tranquille 1 à 2 jours, tu peux travailler le reste' : 'Légères : tu peux t’entraîner si ça passe à l’échauffement'}\n• Marche et mobilité douce : c’est ce qui soulage le mieux\n${d.length && !hard ? d.map(r => `• ${r.l} : récupéré à ${Math.round(r.pct * 100)} % d’après tes séances`).join('\n') + '\n' : ''}• Douleur vive, gonflement ou urines foncées : consulte vite\n\n` + verdict(x), act: { a: 'mob-open', l: 'Lancer la mobilité' } }; }
+  if (has(/\bje suis (trop |tres |super |un peu )?(fatigue|creve|mort|epuise|ko|claque)/) && !(feelOf() || {}).e) { rcSet({ e: 2 }); return null; }
+  if (has(/\b(courir|course|footing|cardio|velo|nager|natation|foot|marcher|rando\w*)\b/) && has(/jours? (de )?(repos|off)/)) { const l = p.byK.jambes, bad = l && !l.none && l.pct < .65, low = p.rd.v === 'sick' || p.rd.s < 35; return { strict: true, t: low ? 'Pas aujourd’hui : ta forme est trop basse. Une marche courte suffit.' : bad ? `Plutôt non pour courir : tes jambes sont récupérées à ${Math.round(l.pct * 100)} %. Marche, vélo très facile ou natation, 20-30 min.` : 'Oui, **20 à 40 min à allure facile** : tu dois pouvoir parler. Garde les sprints et les matchs intenses pour un autre jour, sinon ce n’est plus du repos.', act }; }
+  if (has(/combien de jours?.*(repos\w*|off|pause)/)) { const n = S.settings.weekGoal || 3; return { strict: true, t: `Avec ton objectif de ${plural(n, 'séance')} : **${plural(Math.max(0, 7 - n), 'jour')} sans muscu par semaine**. Garde toujours 1 à 2 jours vraiment calmes, et évite plus de 3 séances d’affilée.\n\n**Tes prochains jours**\n${weekText()}`, act }; }
+  if (has(/(quoi|que|qu est ce|activite|sport|cardio|marcher|courir)\b.*\b(jours? (de )?(repos|off|sans)|pendant (le|mon) repos|repos actif)|jours? (de )?(repos|off)\b.*\b(quoi|faire|activite)|repos actif|recup(eration)? active|^conseils? repos/)) return { strict: true, t: `**Ta journée${p.trainedToday ? ' après la séance' : ' de repos'}**, selon ton état :\n${restText(p)}${feelOf() && feelOf().k ? '' : '\n\nÀ éviter : muscu lourde et cardio intense.'}`, act: { a: 'mob-open', l: 'Lancer la mobilité' } };
+  if (has(/(quand|quels? jours?|combien de jours?)\b.*\b(repos\w*|off|pause|recuperer)\b|\b(ma|la) semaine (a venir|prochaine|type)\b|^(ma semaine|mon planning)$|\b(planning|planifie|organise)\b.*\b(semaine|jours|repos)|prochains jours|planning de la semaine/)) return { strict: true, t: !weekAhead().length ? 'Crée d’abord une séance avec des exercices, et je te prévois ta semaine : repos compris.' : `**Tes 7 prochains jours**\n${weekText()}\n\nBasé sur ta récup, ton objectif de ${plural(S.settings.weekGoal || 3, 'séance')} et tes jours habituels. Ça se recalcule tous les jours.`, act };
+  if (has(/\b(dois|devrais|faut|besoin|vaut|peux|doit)\b.*\b(repos\w*|pause|lever le pied)\b|je me repose|^repos( aujourd hui)?$|\b(ma forme|mon score|suis je (pret|en forme|fatigue|recupere)|je suis (pret|recupere)|m entrainer (aujourd hui )?ou)/)) return { strict: true, t: verdict(p) + (p.kind === 'rest' ? '\n\nDemande-moi « que faire un jour de repos » pour ton programme.' : '') + (p.rd.f ? '' : '\n\nDis-moi ta nuit et ton énergie, je serai plus précis.'), act: p.rd.f ? act : { a: 'feel-open', l: 'Dire comment je me sens' } };
+  return null;
+}
 // Décision du jour : repos, ou quelle séance et comment l'adapter (ah = 1 : demain)
 function dayPlan(ah = 0) {
   const now = Date.now() + ah * DAY, strengthW = sortedWorkouts().filter(w => w.exercises.some(x => !isCardio(x) && x.sets.length));
@@ -3238,16 +3467,22 @@ function dayPlan(ah = 0) {
     return { t, ms, r, minR, def, days: d, last, score: r * 50 + minR * 25 + def * 30 + Math.min(d, 10) * 3 + turn };
   }).filter(Boolean).sort((a, b) => b.score - a.score);
   const best = scored[0];
-  const base = { rec: need, byK, streak, trainedToday, scored, pg };
+  const rd = readiness(), dl = deloadState(), base = { rec: need, byK, streak, trainedToday, scored, pg, rd, dl };
   if (!S.workouts.length) return Object.assign(base, { kind: 'start', plan: best ? tailor(best, byK) : genSession(['epaules', 'pecs']), why: ['Première séance : vas-y progressivement, garde 2–3 reps en réserve'] });
   let rest = null;
   if (trainedToday) rest = { title: 'Séance faite aujourd’hui 💪', why: 'Le muscle se construit pendant la récupération : protéines, eau, et 7 à 9 h de sommeil.' };
-  else if (streak >= 3) rest = { title: 'Jour de repos conseillé', why: `${streak} jours d’entraînement d’affilée : tes articulations et ton système nerveux ont besoin d’une pause pour que tu progresses.` };
-  else if (tired) rest = { title: 'Repos ou séance légère', why: 'Tu t’es noté fatigué à ta dernière séance. Un jour off te fera revenir plus fort.' };
+  else if (!ah && rd.v === 'sick') rest = { title: 'Repose-toi', short: 'Malade', why: 'Tu es malade : s’entraîner maintenant te ferait récupérer moins vite.' };
+  else if (!ah && rd.f && rd.v === 'rest') rest = { title: 'Jour de repos', short: 'Forme trop basse', why: `Ta forme est à ${rd.s}/100 : ${rd.why.slice(0, 2).map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', ')}.` };
+  else if (streak >= 3 && (ah || streak >= 4 || !rd.f || rd.s < 80)) rest = { title: 'Jour de repos conseillé', why: `${streak} jours d’entraînement d’affilée : tes articulations et ton système nerveux ont besoin d’une pause pour que tu progresses.` };
+  else if (tired && !(rd.f && !ah)) rest = { title: 'Repos ou séance légère', why: 'Tu t’es noté fatigué à ta dernière séance. Un jour off te fera revenir plus fort.' };
   else if (best && best.minR < .6 && best.r < .75) rest = { title: 'Repos conseillé', why: 'Les muscles de toutes tes séances ne sont pas encore récupérés.' };
   const plan = best ? tailor(best, byK) : genSession(need.filter(n => n.pct >= .85 && n.k !== 'avantbras').sort((a, b) => (b.def * (b.prio ? 1.6 : 1)) - (a.def * (a.prio ? 1.6 : 1))).slice(0, 2).map(n => n.k));
   const why = [];
   if (best) { if (pg.known) why.push('suite de ton programme'); why.push(best.r >= .97 ? 'muscles récupérés' : `muscles récupérés à ${Math.round(best.r * 100)} %`); why.push(best.last ? (best.days < 1 ? 'faite il y a moins d’un jour' : `pas faite depuis ${Math.floor(best.days)} j`) : 'jamais faite'); }
+  const easy = !ah && rd.f && rd.v === 'easy';
+  if (dl.on) lighten(plan, .6, 'Semaine légère : moins de séries, mêmes charges, garde 3 reps en réserve');
+  else if (easy) lighten(plan, .67, 'Version allégée vu ta forme du jour : moins de séries, garde 2 à 3 reps en réserve');
+  base.easy = !!(dl.on || easy);
   if (rest) return Object.assign(base, { kind: 'rest', rest, plan, why });
   return Object.assign(base, { kind: 'train', plan, why });
 }
@@ -3288,9 +3523,9 @@ function brainCard() {
   const its = p.plan.items, ms = new Set(its.map(i => (exById(i.exId) || {}).muscle).filter(Boolean)), sets = its.reduce((a, i) => a + (i.sets || 0), 0);
   const pick = `<button class="btn" data-a="start-pick">Autre séance</button>`;
   if (p.kind === 'rest') return `<section class="day"><div class="hero-top"><div class="grow"><div class="eyebrow">Aujourd’hui</div><div class="day-n long">${esc(p.rest.title)}</div><div class="small muted">${esc(p.rest.why)}</div></div><span class="brain-ic">${mascot(36, 'zz')}</span></div>
-    ${(() => { const n = dayPlan(1); return n.kind === 'train' ? `<div class="hero-why">Demain : <b>${esc(n.plan.name)}</b></div>` : ''; })()}${recMini(p.rec)}<div class="hero-act"><button class="btn lg block" data-a="brain-go">${I.play} M’entraîner quand même</button><div class="row">${pick}<button class="btn" data-a="coach-open" data-q="Que faire un jour de repos ?">Conseils repos</button></div></div></section>`;
+    ${restHtml(p)}${(() => { const n = weekAhead()[1]; return n ? `<div class="hero-why">Demain : <b>${n.k === 'rest' ? 'repos' : esc(n.n)}</b></div>` : ''; })()}<div class="day-l"><button class="link" data-a="recup-open">Ma semaine</button>${p.rd.v === 'sick' ? '' : `<button class="link" data-a="${p.trainedToday ? 'start-pick' : 'brain-go'}">${p.trainedToday ? 'Autre séance' : 'M’entraîner quand même'}</button>`}</div></section>`;
   const est = p.plan.est || Math.round(5 + sets * 2.7), nm = p.plan.name;
-  const why = [p.why.length ? cap(p.why.join(', ')) : ''].concat(p.plan.notes.slice(0, 1)).filter(Boolean).join('. '), more = its.length - 5;
+  const why = [p.why.length ? cap(p.why.join(', ')) : ''].concat(p.plan.notes.slice(0, 1)).filter(Boolean).join('. ').replace(/^(.*)\. ((?:Version all|Semaine l).*)$/, '$2'), more = its.length - 5;
   return `<section class="day"><div><div class="eyebrow">Séance du jour</div><div class="day-n ${nm.length > 14 ? 'long' : ''}">${esc(nm)}</div><div class="day-m num">${plural(its.length, 'exo')} · ${plural(sets, 'série')} · ~${est} min</div></div>
     <div class="day-b"><ul class="day-x">${its.slice(0, more > 0 ? 4 : 5).map(i => `<li>${esc(exName(i.exId))}<small class="num">${i.sets} × ${esc(i.reps || '–')}</small></li>`).join('')}${more > 0 ? `<li class="muted">et ${its.length - 4} autres</li>` : ''}</ul>${bodyArt(ms)}</div>
     ${why ? `<div class="hero-why">${esc(why)}.</div>` : ''}
@@ -3446,7 +3681,7 @@ function chSave() { try { localStorage.setItem('fonte-coach', JSON.stringify(CH.
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
 const actHtml = (m, cls) => (m.act ? `<button class="btn sm primary ${cls || ''}" style="margin-top:8px" data-a="${m.act.a}"${m.act.q ? ` data-q="${esc(m.act.q)}"` : ''}>${esc(m.act.l)}</button>` : '') + (m.act2 ? `<button class="btn sm ${cls || ''}" style="margin-top:8px" data-a="${m.act2.a}" data-q="${esc(m.act2.q || '')}">${esc(m.act2.l)}</button>` : '');
 function chMsgHtml(m) { return `<div class="cm ${m.me ? 'me' : 'bot'}">${m.me ? '' : `<span class="cm-av">${mascot(26)}</span>`}<div class="cm-b">${md(m.t)}${actHtml(m)}</div></div>`; }
-const CHIPS = ['Donne-moi des conseils', 'Séance du jour ?', 'Ma récup', 'Séance pecs triceps de 45 min', 'Comment faire un face pull ?', 'Je fais quoi demain ?', 'Programme sur 4 jours', 'Mon programme en PDF', 'Mes prochaines charges', 'Volume de la semaine', 'Exercices arrière d’épaule', 'Mon bilan', 'Je stagne'];
+const CHIPS = ['Donne-moi des conseils', 'Séance du jour ?', 'Ma récup', 'Je dois me reposer ?', 'Quoi faire un jour de repos ?', 'Ma semaine', 'Séance pecs triceps de 45 min', 'Comment faire un face pull ?', 'Je fais quoi demain ?', 'Programme sur 4 jours', 'Mon programme en PDF', 'Mes prochaines charges', 'Volume de la semaine', 'Exercices arrière d’épaule', 'Mon bilan', 'Je stagne'];
 function coachOpen(q) {
   modal(`<div class="coach-sheet"><div class="coach-hd">${mascot(42)}<div class="grow"><h2 style="margin:0">Max, ton coach</h2><div class="xs muted">${'Séances sur mesure, technique, récup, nutrition'}</div></div><button class="icon-btn sm" data-a="coach-clear" aria-label="Effacer la conversation">${I.trash}</button></div>
   <div class="coach-log" id="coach-log">${CH.log.length ? CH.log.map(chMsgHtml).join('') : chMsgHtml({ t: `Salut${S.settings.name ? ' ' + S.settings.name : ''} ! Je suis Max 👋 Je connais toutes tes séances. Objectif : **${(GOALS.find(g => g[0] === goalOf()) || GOALS[0])[1]}**, priorité **${prioOf().map(k => MUSCLE_L[k]).join(', ') || 'aucune'}**. Demande-moi ce que tu veux.` })}</div>
@@ -3510,6 +3745,8 @@ function coachContext() {
   const lines = [`Prénom: ${S.settings.name || '?'} · Objectif: ${goalOf()} · Muscles prioritaires: ${prioOf().join(', ') || 'aucun'} · Objectif hebdo: ${S.settings.weekGoal || 3} séances · ${S.workouts.length} séances au total`];
   { const pg = p.pg; if (pg && pg.known) lines.push('Programme en cours: ' + progTpls(pg).map(t => t.name).join(', ')); }
   lines.push('Décision du jour: ' + (p.kind === 'rest' ? 'REPOS — ' + p.rest.why : 'séance « ' + p.plan.name + ' »') + (p.plan.notes.length ? ' · ajustements: ' + p.plan.notes.join(' ; ') : ''));
+  lines.push(`Forme du jour: ${p.rd.s}/100 (${p.rd.l})${p.rd.f ? '' : ' sans questionnaire'} · ${p.rd.why.join(' ; ')}`); if (p.dl.on || p.dl.need) lines.push('Semaine légère: ' + (p.dl.on ? 'en cours' : 'conseillée, ' + p.dl.why.join(', ')));
+  lines.push('7 prochains jours: ' + weekAhead().map(o => dayName(o, true) + ' ' + (o.k === 'rest' ? 'repos' : o.n)).join(', '));
   lines.push('Récup/volume 7 j: ' + p.rec.map(r => `${r.l} ${r.none ? 'jamais travaillé' : Math.round(r.pct * 100) + '% récup'}, ${r.done}/${r.tgt} séries`).join(' | '));
   lines.push('Dernières séances: ' + ws.slice(0, 6).map(w => `${fmtDate(w.endedAt, { day: 'numeric', month: 'short' })} ${w.name}${w.journal && w.journal.forme ? ' (forme ' + w.journal.forme + '/5)' : ''}: ` + w.exercises.filter(x => x.sets.length).map(x => exName(x.exId, x.name) + ' ' + x.sets.map(s => isCardioSet(s) ? cardioStr(s) : `${fmtN(s.w || 0)}x${s.r}${s.rir != null ? '@R' + s.rir : ''}`).join(',')).join(' ; ')).join('\n'));
   const ids = new Set(); ws.slice(0, 20).forEach(w => w.exercises.forEach(x => ids.add(x.exId)));
@@ -3655,6 +3892,7 @@ function progTalk(s, opt) {
   }
   if (has(/\bdemain\b/) && !opt.ms.length && (has(/seance|quoi|entrain|prevu|je fais|programme|propose|conseil/) || words <= 3) && !has(/bonne nuit|^a demain/)) {
     const p = dayPlan(1); if (p.kind === 'start') return null;
+    const wa = weekAhead()[1]; if (wa && wa.k === 'rest' && p.kind !== 'rest') return { strict: true, t: `Demain, plutôt **repos** : ${wa.why.charAt(0).toLowerCase() + wa.why.slice(1)}.\nTu peux quand même faire **${p.plan.name}** si tu en as envie.` };
     if (p.kind === 'rest') return { strict: true, t: `Demain, plutôt **repos** : ${p.rest.why}\nLa séance d’après : **${p.plan.name}**.` };
     return { strict: true, t: `Demain : **${p.plan.name}** (${p.why.join(', ')}).\n${planLines(p.plan)}` };
   }
@@ -3923,6 +4161,7 @@ function localAnswer(q0) {
   const q = tidyText(q0), s = plain(q), ctx = CH.ctx, ask = CH.ask; CH.ask = null;
   const fin = a => { CH.ask = a.ask || null; return a; }, words = s.split(' ').length;
   const urg = urgentTalk(s); if (urg) return { strict: true, t: urg };
+  if (!(/seance|programme/.test(s) && !/repos/.test(s))) { const x = recupTalk(q, s, dayPlan()); if (x) return fin(x); }
   { const x = window.prepaAnswer && window.prepaAnswer(s); if (x) return fin({ strict: true, t: x }); }
   const YES = /^(oui|ouais|yes|yep|ok|okay|go|vas y|allez|carrement|volontiers|d accord|je veux bien|grave|avec plaisir|les deux|plusieurs jours)\b/, NO = /^(non|nan|nope|bof|pas (trop|vraiment|maintenant|besoin)|laisse)\b/;
   if (ask && words <= 6 && (YES.test(s) || NO.test(s))) return fin(Object.assign({ strict: true }, YES.test(s) ? ask.yes(dayPlan()) : ask.no(dayPlan())));
@@ -4298,6 +4537,17 @@ const A = {
   'tpl-open': d => { const t = S.templates.find(x => x.id === d.id); if (t) tplSheet(t); },
   'tpl-run': d => { closeModal(); startSession(d.id); },
   'tpl-fill': d => { const t = S.templates.find(x => x.id === d.id), ms = t ? tKeys(t).filter(m => VOL_BASE[m]) : []; if (!t || !ms.length) return toast('Donne-lui un nom avec les muscles, par exemple « Jambes »'); const p = buildSession({ ms, min: usualMin(), fresh: true, ban: MX.ban || [] }); if (!p.items.length) return; t.items = p.items; t.updatedAt = Date.now(); Store.touchLib(); const y = appY(); render(); appScroll(y); tplSheet(t); toast('Séance remplie, modifie ce que tu veux'); },
+  'feel-open': () => { const f = rcDay() || {}; ui.feel = { s: f.s, e: f.e, m: f.m, st: f.st, k: f.k }; if (f.s != null) ui.feel.s = SLEEPS.reduce((a, b) => Math.abs(b[0] - f.s) < Math.abs(a - f.s) ? b[0] : a, SLEEPS[0][0]); feelSheet(); },
+  'feel-set': d => { ui.feel[d.k] = +d.v; feelSheet(); },
+  'feel-tog': d => { ui.feel[d.k] = ui.feel[d.k] ? 0 : 1; feelSheet(); },
+  'feel-ok': () => { const f = ui.feel; if (f.s == null && f.e == null && f.m == null && !f.k) return toast('Réponds au moins à une question'); rcSet(f); closeModal(); const y = appY(); render(); appScroll(y); toast('Journée adaptée'); },
+  'recup-open': () => recupSheet(),
+  'rp-tick': d => rpDone(d.k, !(((rcDay() || {}).did || {})[d.k])),
+  'mob-open': () => { ui.mob = { i: 0, l: mobList(recovery()) }; mobSheet(); },
+  'mob-next': () => { if (ui.mob.i + 1 < ui.mob.l.length) { ui.mob.i++; mobSheet(); } else { clearInterval(mobT); closeModal(); rpDone('mob', 1); toast('Mobilité terminée, bien joué'); } },
+  'dl-go': () => { RC.dl = Date.now(); delete RC.dlNo; rcSave(); closeModal(); render(); toast('Semaine légère lancée pour 7 jours'); },
+  'dl-no': () => { RC.dlNo = Date.now(); rcSave(); closeModal(); const y = appY(); render(); appScroll(y); },
+  'dl-stop': () => { delete RC.dl; RC.dlNo = Date.now(); rcSave(); closeModal(); render(); toast('Retour au rythme normal'); },
   'mile-open': () => modal(mileCard(sortedWorkouts()) + '<button class="btn block" style="margin-top:16px" data-a="close">Fermer</button>'),
   'prog-sheet': () => progSheet(),
   'prog-tog': d => { const pg = programNow(), ids = pg.known ? pg.ids.slice() : [], i = ids.indexOf(d.id); if (i >= 0) ids.splice(i, 1); else ids.push(d.id); if (!ids.length) return toast('Garde au moins une séance'); S.settings.prog = { ids, at: Date.now(), name: '' }; Store.touchLib(); ui.dayPlan = null; const y = appY(); render(); appScroll(y); progSheet(); },
@@ -4616,6 +4866,7 @@ const A = {
     const ids = S.workouts.map(w => w.id);
     S.tombstones = (S.tombstones || []).concat(ids);
     PH.forEach(p => PhotoDB.del(p.id).catch(() => {})); PH = [];
+    RC.days = {}; delete RC.dl; delete RC.dlNo; rcSave();
     S.workouts = []; S.templates = []; S.customExercises = []; S.active = null;
     Store.touchLib(); Store.touchActive(true);
     if (Store.db) ids.forEach(id => Store.chain('w:' + id, () => Store.wCol().doc(id).delete()));
@@ -4967,7 +5218,7 @@ Store.connect().finally(() => {
   if (SBd.ses && SBd.pseudo) sbLoad().then(() => { bgSig = bgSigNow(); if (GR.mine.some(r => r.status === 'invited') || (SBs.cheers || []).length) render(); }).catch(() => {});
   bgWatch();
 });
-window.__fonte = { get S() { return S; }, programNow, programPdf, progPlans, planItems, wTpl, A, render, bodyArt, PRESETS, dayPlan, nextTarget, localAnswer, recovery, MX, tidyText, ctxChips, adviceList, dayPlanF: dayPlan, tidyTemplates, nameKey, tplMuscles, BUILTIN, SLOTS, TECH, KB, bid, techOf, buildSession, CH, exById, capToday, globalLoad, findExs, slug, coachAsk }; // debug hook
+window.__fonte = { get S() { return S; }, programNow, programPdf, progPlans, planItems, wTpl, A, render, bodyArt, PRESETS, dayPlan, nextTarget, localAnswer, recovery, RC, readiness, weekAhead, deloadState, restPlan, MX, tidyText, ctxChips, adviceList, dayPlanF: dayPlan, tidyTemplates, nameKey, tplMuscles, BUILTIN, SLOTS, TECH, KB, bid, techOf, buildSession, CH, exById, capToday, globalLoad, findExs, slug, coachAsk }; // debug hook
 })();
 </script>
 
