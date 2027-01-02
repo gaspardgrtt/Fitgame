@@ -1343,6 +1343,53 @@ button,.nav,.topbar,.page-head,.eyebrow,.seg{-webkit-user-select:none;user-selec
 .mb-t{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums;margin:10px 0}
 .mb p{font-size:16px;line-height:1.45;color:var(--muted);min-height:70px}
 .fr-ring svg{width:22px;height:22px}
+
+/* ═════ Mouvements animés ═════ */
+.mv{display:block;width:100%;height:100%}
+.mv-box{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,color-mix(in srgb,var(--surface-3) 75%,transparent),color-mix(in srgb,var(--surface) 90%,transparent))}
+:root[data-ui="light"] .mv-box{background:radial-gradient(120% 90% at 50% 20%,#FFFFFF,#E9ECF2)}
+.mv-big{height:min(300px,40vh)}
+.mv-big .mv{padding:10px;box-sizing:border-box}
+.chips.mus{gap:10px}
+.mf{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:68px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mf span{width:60px;height:60px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--surface-2);transition:box-shadow .2s}
+:root[data-ui="light"] .mf span{background:#fff}
+.mf .tpl-art{width:52px;height:52px}
+.mf .bm.on{fill:#EE3238}
+.mf.on{color:var(--fg)}.mf.on span{box-shadow:0 0 0 2.5px var(--accent)}
+.lib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lt{position:relative;display:flex;flex-direction:column;min-width:0;text-align:left;border-radius:24px;background:color-mix(in srgb,var(--surface) 82%,transparent);overflow:hidden;transition:scale .2s var(--ease)}
+:root[data-ui="light"] .lt{background:var(--surface)}
+.lt:active{scale:.97}
+.lt .mv-box{height:150px;border-radius:0;background:none;padding:10px 8px 0;box-sizing:border-box}
+:root[data-ui="light"] .lt .mv-box{background:linear-gradient(#F1F3F8,transparent)}
+.lt .mv-box.none{display:grid;place-items:center}.lt .mv-box.none svg{height:118px;width:auto}
+.lt-t{padding:8px 14px 15px}
+.lt-t b{display:block;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.lt-t small{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.lt.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.lt .check{position:absolute;top:12px;right:12px;border-radius:50%;z-index:1}
+.lt .lt-e{position:absolute;top:6px;right:6px;width:36px;height:36px;display:grid;place-items:center;color:var(--muted);z-index:1}
+.lt .lt-e svg{width:16px;height:16px}
+.wk-tabs.th{gap:12px;padding-block:6px 4px}
+.wk-tabs.th .wk-tab{flex-direction:column;gap:5px;width:60px;height:auto;max-width:none;padding:0;border:0;border-radius:18px;background:none;font-size:12px;font-weight:600}
+.wk-th{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:22px;background:var(--surface-2);box-shadow:0 0 0 2px transparent;transition:box-shadow .2s}
+:root[data-ui="light"] .wk-th{background:#fff}
+.wk-th .mv{padding:5px;box-sizing:border-box}.wk-th svg{width:22px;height:22px}.wk-th .tpl-art{width:auto;height:44px}
+.wk-tab.cur .wk-th{box-shadow:0 0 0 2.5px var(--accent)}
+.wk-tab.done .wk-th{box-shadow:0 0 0 2.5px #30D158}
+.wk-tabs.th .wk-tab .c{width:auto;height:auto;background:none;font-size:12px;font-weight:650;color:inherit}
+.wk-tabs.th .wk-tab.cur .c{color:var(--fg)}.wk-tabs.th .wk-tab.done .c{color:#30D158}
+.ex-hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;align-items:center}
+.ex-hero .mv-box{height:168px}.ex-hero .mv-box .mv{padding:6px;box-sizing:border-box}
+.ex-hero .ex-name{font-size:23px;margin-top:4px;text-wrap:pretty;overflow-wrap:break-word}
+.ex-hero .eyebrow{line-height:1.3}
+.ex-hero .acts{display:flex;gap:4px;margin-top:12px;align-items:center}
+.ex-hero .acts .btn{height:36px;padding:0 13px;font-size:14px;white-space:nowrap;flex:0 1 auto;min-width:0}
+.ex-hero .acts .icon-btn{width:36px;height:36px;min-width:0;flex:none}
+@media(max-width:350px){.ex-hero{gap:12px}.ex-hero .ex-name{font-size:20px}.ex-hero .mv-box{height:150px}.ex-hero .acts{gap:0}.ex-hero .acts .btn{padding:0 11px;font-size:12.5px}}
+.mv-cap{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);margin-top:12px}
+.mv-cap i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#EE3238}.mv-cap .s i{background:#F29088}
 </style>
 
 <div class="sb-shield" aria-hidden="true"></div>
@@ -1898,6 +1945,7 @@ function navBar() {
 function afterRender() {
   const f = document.querySelector('[data-autofocus]'); if (f) { f.focus(); if (f.select) f.select(); }
   const cur = document.querySelector('.wk-tab.cur'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const mf = document.querySelector('.mf.on'); if (mf) mf.parentNode.scrollLeft = mf.offsetLeft - (mf.parentNode.clientWidth - mf.offsetWidth) / 2;
 }
 
 /* ───────────── Home ───────────── */
@@ -2451,6 +2499,16 @@ function cardioGrid(list) {
     return `<button class="cardio-tile ${sel ? 'on' : ''}" data-a="${picking ? 'pick-toggle' : 'open-ex'}" data-id="${e.id}" aria-pressed="${sel}"><span class="cardio-emo">${cardioIcon(e.id)}</span>${picking && !ui.pick.replace ? `<span class="check ${sel ? 'on' : ''}">${sel ? I.check : ''}</span>` : ''}<span class="ct-n">${esc(e.name)}</span><span class="ct-s">${last ? esc(cardioStr(last.sets[0]) || relDay(last.t)) : 'Jamais fait'}</span></button>`;
   }).join('')}</div>`).join('');
 }
+/* ═════ Mouvements animés (mouv.js) ═════ */
+const mvName = id => { const M = window.Mouv, e = exById(id); if (!M || !e || isCardioEx(e)) return null; if (M.has(e.name)) return e.name; const o = String(id).replace(/^b_/, ''); return /^b_/.test(id) && M.has(o) ? o : null; };
+const MV_L = { pec: 'Pectoraux', pecu: 'Haut des pecs', fd: 'Avant d’épaule', sd: 'Côté d’épaule', rd: 'Arrière d’épaule', bi: 'Biceps', tri: 'Triceps', fa: 'Avant-bras', lat: 'Grand dorsal', tra: 'Trapèzes', rho: 'Milieu du dos', ere: 'Lombaires', abs: 'Abdos', obl: 'Obliques', glu: 'Fessiers', qua: 'Quadriceps', ham: 'Ischios', cal: 'Mollets', add: 'Adducteurs', abd: 'Abducteurs' };
+const mvArt = id => { const n = mvName(id); return n ? `<div class="mv-box">${Mouv.html(n)}</div>` : ''; };
+const mvThumb = x => { const n = mvName(x.exId), e = exById(x.exId); return `<span class="wk-th">${n ? Mouv.html(n, true) : isCardio(x) ? cardioIcon(x.exId) : e ? bodyArt(new Set([e.muscle])) : I.dumbbell}</span>`; };
+const mvLegend = id => { const n = mvName(id), h = n && Mouv.hi(n); if (!h) return ''; const l = a => Array.from(new Set(a.map(k => MV_L[k]))).join(', '); return `<div class="mv-cap"><span><i></i>${l(h[0])}</span>${h[1].length ? `<span class="s"><i></i>Aussi : ${l(h[1]).toLowerCase()}</span>` : ''}</div>`; };
+const mvBig = id => { const n = mvName(id); return n ? `<div><div class="mv-box mv-big">${Mouv.html(n)}</div>${mvLegend(id)}</div>` : ''; };
+const MUS_V = { '': '-40 0 164 196', pecs: '-34 18 68 68', dos: '50 18 68 68', epaules: '-34 10 68 68', rear: '50 10 68 68', biceps: '-38 26 76 76', triceps: '46 26 76 76', avantbras: '-40 50 80 80', jambes: '-44 86 88 106', abdos: '-34 38 68 68' };
+const musIcon = k => bodyArt(new Set([k === 'rear' ? 'epaules' : k])).replace(/viewBox="[^"]*"/, `viewBox="${MUS_V[k] || MUS_V['']}"`);
+function mvSheet(id) { const e = exById(id); if (!e) return; modal(`<h2>${esc(e.name)}</h2><p class="small muted" style="margin:4px 0 14px">${MUSCLE_L[e.muscle]} · ${EQUIP_L[e.equip] || ''}</p>${mvBig(id)}<div class="tech" style="margin-top:18px">${techHtml(id) || ''}</div>`); }
 function viewLibrary(t) {
   const picking = !!ui.pick;
   const q = slug(ui.libQ || '');
@@ -2460,7 +2518,7 @@ function viewLibrary(t) {
   let h = `<div class="topbar"><button class="icon-btn" data-a="${picking ? 'pick-cancel' : 'back'}" aria-label="Retour">${picking ? I.x : I.back}</button><span class="title">${picking ? (ui.pick.replace ? 'Remplacer « ' + esc(ui.pick.replace.name) + ' »' : 'Choisir des exercices') : 'Bibliothèque'}</span><button class="btn sm" data-a="ex-new">${I.plus} Créer</button></div>
   <div class="stack" style="margin-top:8px"><div class="seg lib-mode" role="group" aria-label="Type"><button class="${cardio ? '' : 'on'}" data-a="lib-mode" data-k="muscu">${I.dumbbell.replace('<svg', '<svg width="16" height="16"')} Musculation</button><button class="${cardio ? 'on' : ''}" data-a="lib-mode" data-k="cardio">❤️ Cardio</button></div>
   <div class="search">${I.search}<input class="input" id="lib-q" data-bind="lib-q" placeholder="${cardio ? 'Rechercher une activité' : 'Rechercher un exercice'}" value="${esc(ui.libQ)}" autocomplete="off"></div>
-  ${cardio ? '' : `<div class="chips" role="group" aria-label="Groupe musculaire"><button class="chip ${!ui.libMuscle ? 'on' : ''}" data-a="lib-m" data-k="">Tous</button>${STRENGTH.map(([k, l]) => `<button class="chip ${ui.libMuscle === k ? 'on' : ''}" data-a="lib-m" data-k="${k}">${l}</button>${k === 'epaules' ? `<button class="chip ${ui.libMuscle === 'rear' ? 'on' : ''}" data-a="lib-m" data-k="rear">Arrière d’épaule</button>` : ''}`).join('')}</div>`}
+  ${cardio ? '' : `<div class="chips mus" role="group" aria-label="Groupe musculaire">${[['', 'Tous']].concat(STRENGTH.flatMap(m => m[0] === 'epaules' ? [m, ['rear', 'Arr. d’épaule']] : [m])).map(([k, l]) => `<button class="mf ${(ui.libMuscle || '') === k ? 'on' : ''}" data-a="lib-m" data-k="${k}" aria-pressed="${(ui.libMuscle || '') === k}"><span>${musIcon(k)}</span>${l}</button>`).join('')}</div>`}
   <div class="chips" role="group" aria-label="Matériel"><button class="chip ${!ui.libEquip ? 'on' : ''}" data-a="lib-e" data-k="">Tout matériel</button>${(cardio ? EQUIP.filter(([k]) => ['machine', 'exterieur', 'pdc'].includes(k)) : EQUIP.filter(([k]) => k !== 'exterieur')).map(([k, l]) => `<button class="chip ${ui.libEquip === k ? 'on' : ''}" data-a="lib-e" data-k="${k}">${l}</button>`).join('')}</div></div>
   <div id="lib-list">${cardio ? cardioGrid(list) : libList(list)}</div>`;
   if (picking && ui.pick.replace) h = h.replace('<div id="lib-list">', `<p class="xs muted" style="margin-top:10px">Touche l'exercice de remplacement. ${ui.pick.replace.doneCount ? `${ui.pick.replace.doneCount > 1 ? `Tes ${ui.pick.replace.doneCount} séries validées restent` : 'Ta série validée reste'} sur ${esc(ui.pick.replace.name)} ; ${ui.pick.replace.left > 1 ? `les ${ui.pick.replace.left} séries restantes passent` : 'la série restante passe'} sur le nouvel exercice.` : `Il reprend ses ${plural(ui.pick.replace.left, 'série')}, ses répétitions visées et son temps de repos.`} Ta séance modèle n'est pas modifiée.</p><div id="lib-list">`);
@@ -2471,10 +2529,9 @@ function libList(list) {
   if (!list.length) return `<div class="empty center" style="margin-top:16px"><p class="muted small">Aucun exercice ne correspond.</p><button class="btn sm" data-a="ex-new">${I.plus} Créer « ${esc(ui.libQ || 'nouvel exercice')} »</button></div>`;
   const picking = !!ui.pick;
   const groups = MUSCLES.map(([k, l]) => [l, list.filter(e => e.muscle === k)]).filter(g => g[1].length);
-  return groups.map(([l, items]) => `<div class="eyebrow group-label">${l} · ${items.length}</div><div class="list">${items.map(e => {
-    const sel = picking && ui.pick.sel.includes(e.id);
-    const last = !picking ? lastPerf(e.id) : null;
-    return `<button class="lib-item" data-a="${picking ? 'pick-toggle' : 'open-ex'}" data-id="${e.id}" aria-pressed="${sel}">${picking && !ui.pick.replace ? `<span class="check ${sel ? 'on' : ''}">${sel ? I.check : ''}</span>` : ''}<div class="grow"><div style="font-weight:650;overflow-wrap:anywhere">${esc(e.name)}${e.builtin ? '' : ' <span class="pill" style="margin-left:4px">Perso</span>'}</div><div class="xs muted">${EQUIP_L[e.equip] || ''}${last ? ' · dernier : ' + setLabel(last.top) : ''}</div></div>${!picking ? `<span class="icon-btn sm" data-a="ex-edit" data-id="${e.id}" role="button" aria-label="Modifier ${esc(e.name)}">${I.edit}</span>` : ''}</button>`;
+  return groups.map(([l, items]) => `<div class="eyebrow group-label">${l} · ${items.length}</div><div class="lib-grid">${items.map(e => {
+    const sel = picking && ui.pick.sel.includes(e.id), last = !picking ? lastPerf(e.id) : null;
+    return `<button class="lt ${sel ? 'on' : ''}" data-a="${picking ? 'pick-toggle' : 'open-ex'}" data-id="${e.id}" aria-pressed="${sel}">${picking && !ui.pick.replace ? `<span class="check ${sel ? 'on' : ''}">${sel ? I.check : ''}</span>` : ''}${!picking ? `<span class="lt-e" data-a="ex-edit" data-id="${e.id}" role="button" aria-label="Modifier ${esc(e.name)}">${I.edit}</span>` : ''}${mvArt(e.id) || `<div class="mv-box none">${bodyArt(new Set([e.muscle]))}</div>`}<span class="lt-t"><b>${esc(e.name)}</b><small>${EQUIP_L[e.equip] || ''}${e.builtin ? '' : ' · Perso'}${last ? ' · ' + setLabel(last.top) : ''}</small></span></button>`;
   }).join('')}</div>`).join('');
 }
 function openPicker(target) { ui.pick = { target, sel: [] }; ui.libQ = ''; go({ v: 'library' }); }
@@ -2552,12 +2609,12 @@ function viewWorkout() {
   if (!a.exercises.length) {
     return h + `<div class="empty center" style="margin-top:24px"><h2>Séance vide</h2><p class="muted small">Ajoute les exercices que tu vas faire.</p><button class="btn primary" data-a="wk-add-ex">${I.plus} Ajouter des exercices</button></div>`;
   }
-  h += `<div class="wk-tabs" role="tablist">${a.exercises.map((e, i) => { const d = e.sets.filter(s => s.done).length; const all = d === e.sets.length && d > 0; return `<button class="wk-tab ${i === a.cur ? 'cur' : ''} ${all ? 'done' : ''}" data-a="wk-go" data-i="${i}" role="tab" aria-selected="${i === a.cur}"><span class="c num">${all ? '✓' : d + '/' + e.sets.length}</span><span class="t">${esc(e.name)}</span></button>`; }).join('')}<button class="wk-tab" data-a="wk-add-ex" aria-label="Ajouter un exercice"><span class="c">+</span><span class="t">Ajouter</span></button></div>`;
+  h += `<div class="wk-tabs th" role="tablist">${a.exercises.map((e, i) => { const d = e.sets.filter(s => s.done).length; const all = d === e.sets.length && d > 0; return `<button class="wk-tab ${i === a.cur ? 'cur' : ''} ${all ? 'done' : ''}" data-a="wk-go" data-i="${i}" role="tab" aria-selected="${i === a.cur}" aria-label="${esc(e.name)}">${mvThumb(e)}<span class="c num">${all ? '✓' : d + '/' + e.sets.length}</span></button>`; }).join('')}<button class="wk-tab" data-a="wk-add-ex" aria-label="Ajouter un exercice"><span class="wk-th">${I.plus}</span><span class="c">Ajouter</span></button></div>`;
   { const all = a.exercises.flatMap(e => e.sets), d = all.filter(s => s.done).length; h += `<div class="wk-prog" role="progressbar" aria-label="Séries validées" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${d}"><i style="width:${all.length ? d / all.length * 100 : 0}%"></i></div>`; }
   if (a.group) h += `<div id="grp-strip" class="grp-strip" aria-label="Progression du groupe">${grpStripInner()}</div>`;
   const last = lastPerf(x.exId);
   h += `<div class="stack-lg" style="margin-top:14px">
-  <div class="stack" style="gap:8px"><div class="eyebrow">Exercice ${a.cur + 1} sur ${a.exercises.length}${x.muscle ? ' · ' + MUSCLE_L[x.muscle] : ''}${x.reps ? ' · objectif ' + esc(x.reps) + (isCardio(x) ? '' : ' reps') : ''}</div><div class="row" style="align-items:flex-start;gap:4px"><div class="ex-name grow">${esc(exName(x.exId, x.name))}</div>${exById(x.exId) ? `<button class="icon-btn sm" data-a="ex-edit" data-id="${x.exId}" aria-label="Renommer ou changer le matériel de ${esc(x.name)}">${I.edit}</button>` : ''}</div>
+  <div class="stack" style="gap:12px">${mvName(x.exId) ? `<div class="ex-hero"><button data-a="mv-open" data-id="${x.exId}" aria-label="Voir le mouvement">${mvArt(x.exId)}</button><div><div class="eyebrow">Exercice ${a.cur + 1} sur ${a.exercises.length}${x.muscle ? ' · ' + MUSCLE_L[x.muscle] : ''}${x.reps ? ' · objectif ' + esc(x.reps) + (isCardio(x) ? '' : ' reps') : ''}</div><div class="ex-name">${esc(exName(x.exId, x.name))}</div><div class="acts"><button class="btn sm" data-a="mv-open" data-id="${x.exId}">Comment faire</button><button class="icon-btn sm" data-a="ex-edit" data-id="${x.exId}" aria-label="Renommer ou changer le matériel de ${esc(x.name)}">${I.edit}</button></div></div></div>` : `<div class="eyebrow">Exercice ${a.cur + 1} sur ${a.exercises.length}${x.muscle ? ' · ' + MUSCLE_L[x.muscle] : ''}${x.reps ? ' · objectif ' + esc(x.reps) + (isCardio(x) ? '' : ' reps') : ''}</div><div class="row" style="align-items:flex-start;gap:4px"><div class="ex-name grow">${esc(exName(x.exId, x.name))}</div>${exById(x.exId) ? `<button class="icon-btn sm" data-a="ex-edit" data-id="${x.exId}" aria-label="Renommer ou changer le matériel de ${esc(x.name)}">${I.edit}</button>` : ''}</div>`}
   ${x.notes ? `<p class="small muted" style="font-style:italic">${esc(x.notes)}</p>` : ''}
   ${isCardio(x) ? cardioSets(x, last) : `  ${(() => { const sg = !x.sugDone && !x.sets.some(z => z.done) ? todayTarget(x) : null; if (!sg) return ''; const lab = { up: 'Monte à', reps: 'Objectif du jour :', plateau: 'Plateau · vise', deload: 'Allège à', hold: 'Garde' }[sg.kind]; return `<div class="suggest ${sg.kind}">${(sg.kind === 'deload' ? I.down : I.up).replace('<svg', '<svg width="20" height="20" style="flex:none"')}<div class="grow small"><div>${lab} <b class="num">${sg.w ? fmtKg(sg.w) + ' × ' : ''}${sg.r}${sg.w ? '' : ' reps'}</b>${sg.kind === 'up' || sg.kind === 'deload' ? ` <span class="muted">(au lieu de ${fmtKg(sg.from)})</span>` : ''}</div><div class="xs muted">${esc(sg.why)}</div></div><button class="btn sm" data-a="apply-sug">Appliquer</button></div>`; })()}
   <div class="last-perf">${last ? `<div class="row between"><span class="eyebrow">Dernière fois · ${relDay(last.t)}</span><span class="pill">Meilleure : ${setStr(last.top.w, last.top.r)}</span></div><div class="set-chips">${last.sets.map(s => `<span class="sc">${setChip(s)}${rirTag(s)}</span>`).join('')}</div>` : `<span class="small muted">Première fois sur cet exercice : la charge saisie aujourd'hui servira de référence.</span>`}</div></div>
@@ -4295,6 +4352,7 @@ function viewExercise(t) {
   const name = ex ? ex.name : (hist[0] ? exName(t.id) : 'Exercice');
   let h = `<div class="topbar"><button class="icon-btn" data-a="back" aria-label="Retour">${I.back}</button><span class="title">${esc(name)}</span>${ex ? `<button class="icon-btn" data-a="ex-edit" data-id="${t.id}" aria-label="Modifier l'exercice">${I.edit}</button>` : ''}</div>
   <div class="stack-lg" style="margin-top:8px">${ex ? `<span class="eyebrow">${MUSCLE_L[ex.muscle]} · ${EQUIP_L[ex.equip]}</span>` : ''}`;
+  h += mvBig(t.id);
   const tk = ex && !isCardioEx(ex) ? techHtml(t.id) : '';
   if (tk) h += `<details class="card tech"${hist.length ? '' : ' open'}><summary>Comment faire</summary>${tk}</details>`;
   if (!hist.length) return h + `<div class="empty"><h3>Aucune performance enregistrée</h3><p class="muted small">Ajoute cet exercice à une séance et valide tes séries : tes records et ta courbe de progression s'afficheront ici.</p></div></div>`;
@@ -4606,6 +4664,7 @@ const A = {
     const c = S.customExercises.find(e => e.id === d.id); if (c) c.deleted = true;
     S.templates.forEach(t => { t.items = t.items.filter(i => i.exId !== d.id); });
     Store.touchLib(); closeModal(); if (top() && top().v === 'exercise') stack.pop(); render(); toast('Exercice supprimé'); } }),
+  'mv-open': d => mvSheet(d.id),
   'open-ex': d => go({ v: 'exercise', id: d.id }),
   'open-w': d => go({ v: 'wdetail', id: d.id }),
   'w-menu': d => {
@@ -5227,6 +5286,7 @@ document.head.appendChild(Object.assign(document.createElement('script'), { src:
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/prepa.js' }));
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/motiv.js' }));
 document.head.appendChild(Object.assign(document.createElement('script'), { src: '/game.js' }));
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/mouv.js', onload: () => { const t = window.__fonte && document.querySelector('.wk-tabs,.lib-grid,.tech'); if (t && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) window.__fonte.render(); } }));
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
